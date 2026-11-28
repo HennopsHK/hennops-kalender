@@ -1,0 +1,27 @@
+/* Huis Hennops-handelsmerk (bron: Handelsmerkelemente, afdeling 9). Albei bladsye gebruik hierdie kleure en lettertipe. */
+:root{
+  /* Primêre palet */
+  --hh-sand:#CBC3BA;
+  --hh-roes:#A86E53;
+  --hh-groen:#758378;
+  /* Aanvullend */
+  --hh-diepgroen:#556F6B;
+  --hh-liggrys:#C1BFB7;
+  --hh-blougroen:#174450;
+  --hh-wit:#FFFFFF;
+
+  /* Afgelei vir die skerm. Roes met wit teks daarop haal net 4.1:1, dus 'n donkerder roes vir knoppies en teks. */
+  --hh-roes-ink:#975F45;
+  --hh-roes-diep:#7A4A35;
+  --hh-papier:#EEEAE4;      /* agtergrond, ligte sand */
+  --hh-kaart:#FAF8F5;       /* kaarte en panele */
+  --hh-lyn:rgba(23,68,80,.12);
+  --hh-teks:#174450;        /* primêre teks */
+  --hh-teks-2:#556F6B;      /* sekondêre teks */
+  --hh-teks-3:#66716E;      /* stil teks */
+  --hh-gevaar:#A6463A;
+
+  /* Futura is die handelsmerk; Jost is die gratis web-weergawe daarvan. */
+  --hh-font:Futura,'Futura PT','Jost','Century Gothic','Avenir Next',system-ui,sans-serif;
+  --hh-skaduwee:0 1px 2px rgba(23,68,80,.06),0 4px 12px -6px rgba(23,68,80,.16);
+}

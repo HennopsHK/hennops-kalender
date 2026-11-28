@@ -1,0 +1,232 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "events": {
+      ".read": true,
+      ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)"
+    },
+    "eventimg": {
+      ".read": true,
+      ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)"
+    },
+    "vers": {
+      ".read": true,
+      ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)"
+    },
+
+    "settings": {
+      ".read": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      "huiskode": {
+        ".validate": "newData.child('value').isString() && newData.child('value').val().length >= 4"
+      }
+    },
+    "kodetoets": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && (!newData.exists() || (root.child('settings/huiskode/value').exists() && newData.child('kode').val() === root.child('settings/huiskode/value').val()))"
+      }
+    },
+
+    "roles": {
+      ".read": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && (root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+        "stelsel": {
+          ".validate": "root.child('roles/'+auth.uid+'/stelsel').val() === true || newData.val() === data.val()"
+        },
+        "$rol": {
+          ".validate": "newData.isBoolean()"
+        }
+      }
+    },
+
+    "profiles": {
+      ".read": "auth != null && (root.child('kodetoets/'+auth.uid).exists() || root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && (auth.uid === $uid || root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)"
+      }
+    },
+    "nood": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+        ".write": "auth != null && (auth.uid === $uid || root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)"
+      }
+    },
+    "medies": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || (root.child('noodtoegang/'+auth.uid+'/'+$uid).exists() && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)))",
+        ".write": "auth != null && (auth.uid === $uid || root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)"
+      }
+    },
+    "noodtoegang": {
+      ".read": "auth != null && (root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      "$hk": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $hk && newData.exists() && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+          ".validate": "newData.child('at').val() === now"
+        }
+      }
+    },
+    "noodnagaan": {
+      ".read": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)"
+    },
+
+    "rsvp": {
+      ".read": "auth != null && (root.child('kodetoets/'+auth.uid).exists() || root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      "$eid": {
+        ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+        "$who": {
+          ".write": "(auth != null && auth.uid === $who) || ($who.matches(/^d[a-z0-9]{6,24}$/) && !data.exists())",
+          ".validate": "!newData.exists() || (newData.child('name').isString() && newData.child('name').val().length <= 80)"
+        }
+      }
+    },
+
+    "opkoms": {
+      ".read": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      "$eid": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && ((root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true) || (auth.uid === $uid && (!newData.exists() || (root.child('kodetoets/'+auth.uid).exists() && newData.child('how').val() === 'qr' && root.child('qr/'+$eid+'/code').exists() && (newData.child('c').val() === root.child('qr/'+$eid+'/code').val() || newData.child('c').val() === root.child('qr/'+$eid+'/prev').val())))))"
+        }
+      }
+    },
+    "qr": {
+      "$eid": {
+        ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)"
+      }
+    },
+    "verskoon": {
+      ".read": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      "$eid": { "$uid": { ".read": "auth != null && auth.uid === $uid" } }
+    },
+
+    "bord": {
+      ".read": "auth != null && (root.child('kodetoets/'+auth.uid).exists() || root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      "$id": {
+        ".write": "auth != null && ((root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true) || (!data.exists() && root.child('kodetoets/'+auth.uid).exists() && newData.child('status').val() === 'wag' && newData.child('uid').val() === auth.uid) || (data.child('uid').val() === auth.uid && !newData.exists()))"
+      }
+    },
+
+    "verjaar": {
+      ".read": "auth != null && (root.child('kodetoets/'+auth.uid).exists() || root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      "$id": { ".write": "auth != null && auth.uid === $id" }
+    },
+
+    "blogs":   { ".read": "auth != null && root.child('kodetoets/'+auth.uid).exists()", ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)" },
+    "albums":  { ".read": "auth != null && root.child('kodetoets/'+auth.uid).exists()", ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)" },
+    "kennis":  { ".read": "auth != null && root.child('kodetoets/'+auth.uid).exists()", ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)" },
+    "leiers":  { ".read": "auth != null && root.child('kodetoets/'+auth.uid).exists()", ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)" },
+    "mvdw":    { ".read": "auth != null && root.child('kodetoets/'+auth.uid).exists()", ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)" },
+    "naamlys": { ".read": "auth != null && root.child('kodetoets/'+auth.uid).exists()", ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)" },
+    "info":    { ".read": "auth != null && root.child('kodetoets/'+auth.uid).exists()", ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)" },
+    "tradisie":{ ".read": "auth != null && root.child('kodetoets/'+auth.uid).exists()", ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)" },
+    "punte":   { ".read": "auth != null && root.child('kodetoets/'+auth.uid).exists()", ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)" },
+    "log":     { ".read": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)", ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)" },
+
+    "albumfoto": {
+      ".read": "auth != null && root.child('kodetoets/'+auth.uid).exists()",
+      ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      "$aid": { "$pid": {
+        ".write": "auth != null && root.child('kodetoets/'+auth.uid).exists() && ((!data.exists() && newData.child('uid').val() === auth.uid) || (data.child('uid').val() === auth.uid && !newData.exists()))"
+      } }
+    },
+    "pfoto": {
+      ".read": "auth != null && root.child('kodetoets/'+auth.uid).exists()",
+      "$uid": { ".write": "auth != null && auth.uid === $uid", ".validate": "!newData.exists() || (newData.isString() && newData.val().length < 60000)" }
+    },
+    "poot": {
+      ".read": "auth != null && root.child('kodetoets/'+auth.uid).exists()",
+      "$uid": { ".write": "auth != null && auth.uid === $uid" }
+    },
+    "ledegids": {
+      ".read": "auth != null && root.child('kodetoets/'+auth.uid).exists()",
+      "$uid": { ".write": "auth != null && auth.uid === $uid" }
+    },
+    "modules": {
+      "$uid": { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid" }
+    },
+    "rooster": {
+      "$uid": { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid" }
+    },
+    "mvnom": {
+      ".read": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      "$uid": { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid" }
+    },
+    "betrokke": {
+      ".read": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+        "$id": { ".write": "auth != null && auth.uid === $uid && (!newData.exists() || newData.child('st').val() !== 'bevestig')" }
+      }
+    },
+    "instand": {
+      ".read": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      "$uid": { ".read": "auth != null && auth.uid === $uid", "$id": { ".write": "auth != null && auth.uid === $uid && !data.exists()" } }
+    },
+    "gedagtes": {
+      ".read": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      "$id": {
+        ".write": "auth != null && root.child('kodetoets/'+auth.uid).exists() && ((!data.exists() && (newData.child('uid').val() === auth.uid || newData.child('uid').val() === '')) || (data.child('uid').val() === auth.uid && !newData.exists()))"
+      }
+    },
+    "mygedagtes": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && (auth.uid === $uid || root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)"
+      }
+    },
+    "aansoeke": {
+      ".read": "auth != null && (root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true)",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && (auth.uid === $uid || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true)"
+      }
+    },
+
+    "kamers": {
+      ".read": "auth != null && (root.child('kodetoets/'+auth.uid).exists() || root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      "men": {
+        "$id": {
+          "uid": {
+            ".write": "auth != null && root.child('kodetoets/'+auth.uid).exists() && !data.exists() && newData.val() === auth.uid"
+          }
+        }
+      },
+      "beds": {
+        "$bed": {
+          ".write": "auth != null && root.child('kodetoets/'+auth.uid).exists() && root.child('kamers/lock').val() !== true && ((!data.exists() && !newData.hasChild('reservedFor') && newData.child('uid').val() === auth.uid && root.child('kamers/men/'+newData.child('manId').val()+'/uid').val() === auth.uid && root.child('kamers/phases/'+root.child('kamers/men/'+newData.child('manId').val()+'/group').val()).val() === true && !root.child('kamers/pick/'+auth.uid).exists()) || (!data.exists() && newData.hasChild('reservedFor') && newData.child('uid').val() === auth.uid && root.child('kamers/men/'+newData.child('byId').val()+'/uid').val() === auth.uid) || (data.child('uid').val() === auth.uid && (!newData.exists() || newData.child('uid').val() === auth.uid || root.child('kamers/swaps/s_'+newData.child('manId').val()+'/toUid').val() === auth.uid)) || (data.hasChild('reservedFor') && root.child('kamers/men/'+data.child('reservedFor').val()+'/uid').val() === auth.uid && newData.child('manId').val() === data.child('reservedFor').val() && newData.child('uid').val() === auth.uid && !root.child('kamers/pick/'+auth.uid).exists()) || (root.child('kamers/swaps/s_'+data.child('manId').val()+'/toUid').val() === auth.uid && newData.child('uid').val() === auth.uid))"
+        }
+      },
+      "pick": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && root.child('kamers/lock').val() !== true"
+        }
+      },
+      "swaps": {
+        "$k": {
+          ".write": "auth != null && ((!data.exists() && newData.child('fromUid').val() === auth.uid) || (data.exists() && !newData.exists() && (data.child('fromUid').val() === auth.uid || data.child('toUid').val() === auth.uid)))"
+        }
+      }
+    },
+    "kamerlog": {
+      ".read": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)",
+      "$id": {
+        ".write": "auth != null && root.child('kodetoets/'+auth.uid).exists() && !data.exists()",
+        ".validate": "newData.child('t').isString() && newData.child('t').val().length <= 300"
+      }
+    }
+  }
+}
