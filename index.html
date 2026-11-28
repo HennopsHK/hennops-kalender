@@ -2404,7 +2404,6 @@ function huisHtml(){
       ${row('infpage','📶','WiFi','Naam en kode','wifi')}
       ${row('infpage','🚨','Nood-nommers','Wie om te bel','nood')}
       ${row('infpage','🌱','Hulp vir eerstejaars','Alles wat \'n nuwe man moet weet','fontie')}
-      ${row('infopen','ℹ️','Alle inligting','Instandhouding, gangpunte en meer','')}
     </div>`;
 }
 function ekHtml(){
@@ -2420,13 +2419,13 @@ function ekHtml(){
     ${statsCardHtml()}${kentHtml()}<div class="sec-h">My kalender</div>${miniCalHtml()}
     <div class="inf-list">
       ${infRow('nomopen','⭐','Nomineer man van die week','Een nominasie op \'n slag','')}
-      ${infRow('oormy','🐘','Oor my','Wat ander lede in die ledegids sien','')}
+      ${infRow('oormy','🐘','Wat ander van my sien','Jou kaart in die ledegids','')}
       ${infRow('rstopen','📚','My rooster','Toetse en eksamens','')}
       ${infRow('aansopen','🛏','Oorslaap of kuier','My aansoeke','')}
-      ${infRow('meopen','⚙️','My profiel en rekening','Wysig, wagwoord, uitteken','')}
+      ${infRow('meopen','⚙️','Instellings en teken uit','Wysig profiel, wagwoord, rekening','')}
     </div>
     ${pushOk() ? `<div class="sec-h">Kennisgewings</div>${pushAan() ? `<p class="hint">Jy kry kennisgewings op hierdie foon.</p>` : `<button class="btn btn-secondary" style="width:100%" data-act="pushon">Kry kennisgewings op my foon</button>`}` : ''}
-    <div class="sec-h">My rekening</div><button class="btn btn-secondary" style="width:100%" data-act="meopen">Rekening, wysig profiel en teken uit</button>`;
+`;
 }
 
 function renderKalender(){
@@ -4042,7 +4041,7 @@ function nuweId(){ return 'b' + Date.now().toString(36) + Math.random().toString
 // ----- Oor my (wat ander lede sien) -----
 function openOorMy(){
   const p = myProfile || {}, g = myGids || {};
-  modalBody.innerHTML = `<h3>Oor my</h3>
+  modalBody.innerHTML = `<h3>Wat ander van my sien</h3>
     <p class="hint" style="margin:-8px 0 12px">Dit sien ander lede in die ledegids. Jou selfoon en nood-kontakte wys nooit.</p>
     <label class="chk"><input type="checkbox" id="om-lys" ${(!myGids || myGids.naam) ? 'checked' : ''}> Wys my in die ledegids</label>
     <div class="field"><label for="om-gang">Gang</label><select id="om-gang"><option value="">Nog nie seker</option>${GANGE.map(([k,n])=>`<option value="${k}" ${g.gang===k?'selected':''}>${n}</option>`).join('')}</select></div>
@@ -4280,8 +4279,8 @@ async function openWerk(){
     if(el.length) S.push(aaSec('nood', 'Mediese lêers wat oopgemaak is', el.length, el.slice(0, 6).map(x=>row(`${escapeHtml(x.wie || nm(x.hk))} het ${escapeHtml(x.vir || nm(x.u))} se lêer oopgemaak`, `${aaAge(Math.floor((Date.now() - x.at) / 864e5))}`, `<button class="mini-btn" data-act="aannok" data-k="${escapeHtml(x.k)}">Nagegaan</button>`)).join(''), true, 'Jy moet dit kan verantwoord'));
   }
   // 9. Profiele
-  const geenK = Object.keys(pr).filter(u=>!pr[u].kamer);
-  if(!oo) S.push(aaSec('userplus', 'Onvolledige profiele', geenK.length || '', `${geenK.length ? geenK.slice(0, 6).map(u=>row(escapeHtml(nm(u)), 'Geen kamer ingevul nie', `<button class="mini-btn" data-act="aaperson" data-uid="${u}">Sien</button>`)).join('') + (geenK.length > 6 ? `<p class="hint">En ${geenK.length - 6} meer.</p>` : '') : '<p class="hint" style="margin:6px 0">Almal het hul kamer ingevul.</p>'}<button class="btn btn-secondary" style="width:100%;margin-top:8px" data-act="aanood">Kontroleer noodkontakte</button><div id="aaNood"></div>`, false, 'Kamer en noodkontak'));
+  const geenK = Object.keys(pr).filter(u=>!kamerOf(pr[u]));
+  if(!oo) S.push(aaSec('userplus', 'Onvolledige profiele', geenK.length || '', `${geenK.length ? geenK.slice(0, 6).map(u=>row(escapeHtml(nm(u)), 'Nog nie \'n kamer gekies nie', `<button class="mini-btn" data-act="aaperson" data-uid="${u}">Sien</button>`)).join('') + (geenK.length > 6 ? `<p class="hint">En ${geenK.length - 6} meer.</p>` : '') : '<p class="hint" style="margin:6px 0">Almal het hul kamer ingevul.</p>'}<button class="btn btn-secondary" style="width:100%;margin-top:8px" data-act="aanood">Kontroleer noodkontakte</button><div id="aaNood"></div>`, false, 'Kamer en noodkontak'));
   // 10. Verjaarsdae
   const bt = bdOn(t), bs = bdSoon(7);
   if(!oo && (bt.length || bs.length)) S.push(aaSec('cake', 'Verjaarsdae', bt.length + bs.length, bt.map(b=>row(`<b>${bdLabel(b)}</b> is vandag`, '', `<button class="mini-btn" data-act="aawens" data-n="${escapeHtml(bdPlain(b))}">Wens</button>`)).join('') + bs.map(x=>row(bdLabel(x.b), formatDateLabel(x.d), `<button class="mini-btn" data-act="aawens" data-n="${escapeHtml(bdPlain(x.b))}">Wens</button>`)).join(''), false, 'Vandag en hierdie week'));
@@ -5014,7 +5013,6 @@ function quickHtml(){
     <button data-act="aansopen"><span class="qe">🛏</span><b>Oorslaap of kuier</b>${wag ? `<small>${wag} wag</small>` : (dec ? '<small>Nuwe antwoord</small>' : '')}</button>
     <button data-act="gedopen"><span class="qe">💬</span><b>Stuur gedagte</b></button>
     <button data-act="rstopen"><span class="qe">📚</span><b>My rooster</b></button>
-    <button data-act="ptopen"><span class="qe">🏆</span><b>Gangbeker</b></button>
   </div>${ex ? `<div class="quick-ex">📚 Volgende: <b>${escapeHtml(ex.vak)}</b> · ${n === 0 ? 'vandag' : n === 1 ? 'môre' : 'oor ' + n + ' dae'}</div>` : ''}`;
 }
 function staffBannerHtml(){
