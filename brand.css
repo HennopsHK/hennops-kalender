@@ -23,5 +23,18 @@
 
   /* Futura is die handelsmerk; Jost is die gratis web-weergawe daarvan. */
   --hh-font:Futura,'Futura PT','Jost','Century Gothic','Avenir Next',system-ui,sans-serif;
-  --hh-skaduwee:0 1px 2px rgba(23,68,80,.06),0 4px 12px -6px rgba(23,68,80,.16);
+  /* Groot opskrifte, soos in die ontwerp-doek */
+  --hh-kop:'Fraunces',Georgia,serif;
+  --hh-skaduwee:0 1px 2px rgba(51,41,31,.08),0 8px 22px rgba(51,41,31,.1);
+
+  /* App-oppervlakke uit die ontwerp-doek (Huis Hennops: ontwerpe) */
+  --hh-room:#EFE9DF;        /* agtergrond */
+  --hh-kaart:#FDFBF7;       /* kaarte */
+  --hh-room-2:#F5F0E7;      /* vlak binne 'n kaart */
+  --hh-lyn:#E7E0D4;         /* skeidslyne */
+  --hh-ink:#2B2A27;         /* teks */
+  --hh-ink-2:#6B665E;       /* sekondêre teks (4.7:1 op room) */
+  --hh-roes-teks:#8A5640;   /* roes as teks op room (5:1) */
+  --hh-r-kaart:20px;
+  --hh-r-beheer:12px;
 }

@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Hennops">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="brand.css">
 <style>
 :root{
@@ -368,12 +368,12 @@ main{padding-top:12px;}
 .verse blockquote{font-weight:500;font-size:17.5px;}
 .vtabs{background:rgba(23,68,80,.09);padding:3px;gap:2px;}
 .vtab{min-height:40px;font-size:13px;border-radius:10px;}
-.vtab.active{box-shadow:0 1px 4px rgba(23,68,80,.18);}
+.vtab.active{box-shadow:0 1px 4px rgba(51,41,31,.18);}
 .search input{box-shadow:var(--shadow);border-color:transparent;}
 /* filters: pak netjies in, geen afgesnyde chips nie */
 .filterbar{display:block;margin:0 0 12px;padding:0;}
 .filterbar .chips{display:flex;flex-wrap:wrap;overflow:visible;gap:6px;margin:0;padding:0;}
-.chip{height:34px;padding:0 13px;font-size:13px;border-color:transparent;box-shadow:0 1px 2px rgba(23,68,80,.08);}
+.chip{height:34px;padding:0 13px;font-size:13px;border-color:transparent;box-shadow:0 1px 2px rgba(51,41,31,.08);}
 .chip .dot{margin-right:6px;}
 .chip.pf{border:1.5px solid var(--ink);box-shadow:none;background:transparent;color:var(--ink);font-weight:500;}
 .chip.pf.active{background:var(--accent);border-color:var(--accent);color:#fff;}
@@ -405,7 +405,7 @@ main{padding-top:12px;}
 .mv-nav button:active{background:rgba(23,68,80,.1);}
 .day-head{font-size:19px;margin:18px 2px 10px;}
 /* week */
-.wband{box-shadow:0 1px 2px rgba(23,68,80,.1);margin-bottom:5px;}
+.wband{box-shadow:0 1px 2px rgba(51,41,31,.1);margin-bottom:5px;}
 .wband.bz{box-shadow:none;}
 /* bord */
 .post{box-shadow:var(--shadow);}
@@ -736,7 +736,7 @@ html,body{max-width:100%;overflow-x:clip;} .app{min-width:0;} .app *{overflow-wr
 .spoorv svg{display:block;width:100%;max-width:300px;margin:6px auto 4px}.spoorpad{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px dashed var(--line)}.spoorpad li{display:flex;gap:12px;align-items:center;padding:8px 0 8px 12px;position:relative}.spoorpad .sp{position:absolute;left:-26px;width:22px;height:22px;background:var(--bg);color:var(--accent-dark);display:grid;place-items:center;border-radius:50%}.spoorpad b{display:block;font-size:14px}.spoorpad small{color:var(--ink-soft);font-size:12px}
 /* ontwerp-opknapping */
 .quick{grid-template-columns:repeat(3,1fr)}.quick button:first-child{grid-column:span 3}.quick button:nth-child(n+2){min-height:78px;border-radius:16px}.quick button:nth-child(n+2) b{font-size:12.5px}
-.hero h2.hg{max-width:62%;color:#FFF6E6!important;text-shadow:0 1px 14px rgba(60,25,10,.55)}
+.hero h2.hg{max-width:62%;color:#FFF6E6!important;text-shadow:0 1px 10px rgba(0,0,0,.35)}
 .hero .hin::before{content:'';position:absolute;left:-18px;right:-18px;top:-18px;height:190px;background:linear-gradient(to bottom,rgba(60,25,10,.28),transparent);pointer-events:none;z-index:-1}
 .hero .hchip{background:rgba(43,35,27,.78)}
 @media (prefers-reduced-motion:no-preference){
@@ -767,7 +767,7 @@ button.hrow b{font-weight:600;font-size:14px;line-height:1.25}button.hrow small{
 :root{--bg:#D9D2C6;--surface:#F5F1E9;--line:#C2B8A8;--accent:#975F45;--accent-dark:#7A4A35;--sage:#758378;--teal:#556F6B;--deep:#174450;--radius:12px;--shadow:0 1px 0 rgba(23,68,80,.06),0 6px 16px -8px rgba(23,68,80,.22)}
 body{background:var(--bg)}
 body::before{opacity:.06!important}
-.bnav{background:var(--deep)!important;box-shadow:0 12px 28px -10px rgba(23,68,80,.6)!important}
+.bnav{background:var(--deep)!important;box-shadow:0 12px 28px -10px rgba(51,41,31,.6)!important}
 .bn.on{background:#EFE9DD!important;color:var(--deep)!important}
 .vandag{background:var(--deep)!important;border-radius:20px!important;position:relative;overflow:hidden}
 .vandag::after{content:'';position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;border:18px solid rgba(255,255,255,.05)}
@@ -895,7 +895,7 @@ summary:has(> .ai)::-webkit-details-marker{display:none}
 
 /* Tuis: hero + Vandag-kaart oorvleuel, wiel daarna */
 .hero:not(.calhero){border-radius:0 0 30px 30px}
-.hero:not(.calhero) + .vandag{margin:-92px 0 8px!important;position:relative;z-index:3;box-shadow:0 10px 28px rgba(23,68,80,.28)}
+.hero:not(.calhero) + .vandag{margin:-92px 0 8px!important;position:relative;z-index:3;box-shadow:0 10px 28px rgba(51,41,31,.28)}
 .wheelwrap{margin:4px -4px 6px!important}
 .wheelwrap svg{max-width:300px!important}
 
@@ -917,7 +917,7 @@ summary:has(> .ai)::-webkit-details-marker{display:none}
 .bl-grid{margin-top:8px}
 
 /* terug-knoppies */
-.evfs-x{width:auto!important;height:44px!important;padding:0 18px 0 12px!important;border-radius:999px!important;display:inline-flex;align-items:center;gap:6px;font:600 14px var(--hh-font)!important;color:var(--deep,#174450)!important;background:var(--surface);box-shadow:0 2px 0 rgba(23,68,80,.08),0 8px 20px rgba(23,68,80,.14)!important}
+.evfs-x{width:auto!important;height:44px!important;padding:0 18px 0 12px!important;border-radius:999px!important;display:inline-flex;align-items:center;gap:6px;font:600 14px var(--hh-font)!important;color:var(--deep,#174450)!important;background:var(--surface);box-shadow:0 2px 0 rgba(51,41,31,.08),0 8px 20px rgba(51,41,31,.14)!important}
 .evfs-x:active{transform:translateY(1px)}
 .bki{width:20px;height:20px;flex:0 0 20px;display:block}
 .link-btn:has(.bki){display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 14px 0 8px;border-radius:999px;background:rgba(117,131,120,.16);color:var(--deep,#174450);font-weight:600;text-decoration:none}
@@ -938,8 +938,8 @@ body[data-pg=huis] .pgin::after,body[data-pg=ek] .pgin::after{content:none}
 .vandag{background:var(--wm-ele) no-repeat right -14px bottom -18px/170px auto,radial-gradient(circle at 12% 0,rgba(255,255,255,.12),transparent 50%),linear-gradient(140deg,#1D5262,#123A47)!important;box-shadow:var(--sh-2)!important}
 .ptile{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 84%,#fff),var(--c) 60%,color-mix(in srgb,var(--c) 82%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 20px -8px color-mix(in srgb,var(--c) 80%,#000)}
 .quick>*{background:linear-gradient(180deg,#FDFBF7,#F3EDE3)!important;box-shadow:var(--sh-1)!important;border:1px solid rgba(23,68,80,.07)!important;border-radius:16px}
-.vtabs{box-shadow:inset 0 2px 5px rgba(23,68,80,.12)!important}
-.vtabs .on,.vtabs [aria-selected=true]{box-shadow:0 4px 10px -2px rgba(23,68,80,.5)}
+.vtabs{box-shadow:inset 0 2px 5px rgba(51,41,31,.12)!important}
+.vtabs .on,.vtabs [aria-selected=true]{box-shadow:0 4px 10px -2px rgba(51,41,31,.5)}
 .greet{font-size:34px!important;letter-spacing:-.02em;margin-bottom:12px!important}
 .sec-h .ai.aih{width:26px;height:26px;margin:0 2px 0 0;border-radius:8px;background:rgba(117,131,120,.22);display:inline-grid;place-items:center;vertical-align:middle;color:var(--deep,#174450)}
 .sec-h .ai.aih svg{width:15px;height:15px}
@@ -1067,24 +1067,155 @@ body[data-pg=huis] .pgin::after,body[data-pg=ek] .pgin::after{content:none}
 
 .kent .kent-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
 .kb{width:62px;text-align:center}
-.kb span{width:58px;height:58px;border-radius:50%;margin:0 auto;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 3px var(--surface),0 6px 14px rgba(23,68,80,.2)}
+.kb span{width:58px;height:58px;border-radius:50%;margin:0 auto;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 3px var(--surface),0 6px 14px rgba(51,41,31,.2)}
 .kb.off span{background:#E3DACB;color:#A59D91;box-shadow:0 0 0 3px var(--surface)}
 .kb small{display:block;font-size:11px;margin-top:6px;line-height:1.2}
 
-/* ---------- HANDELSMERK: laaste laag (kleure en lettertipe uit brand.css) ---------- */
-:root{--bg:var(--hh-papier);--surface:var(--hh-kaart);--room:#F3F0EB;--line:#D6CFC6;--ink:var(--hh-teks);--ink-soft:var(--hh-teks-2);--accent:var(--hh-roes-ink);--accent-dark:var(--hh-roes-diep);--sage:var(--hh-groen);--teal:var(--hh-diepgroen);--deep:var(--hh-blougroen);--danger:var(--hh-gevaar);--groen-diep:var(--hh-diepgroen);--roes-diep:#8A5640;--shadow:var(--hh-skaduwee);--sh-1:var(--hh-skaduwee);--sh-2:0 2px 4px rgba(23,68,80,.08),0 12px 24px -12px rgba(23,68,80,.3)}
+/* ---------- ONTWERP-LAAG: kleure, lettertipes en vorms uit brand.css en die ontwerp-doek ---------- */
+:root{--bg:var(--hh-room);--surface:var(--hh-kaart);--room:var(--hh-room-2);--line:var(--hh-lyn);--ink:var(--hh-ink);--ink-soft:var(--hh-ink-2);--accent:var(--hh-roes-ink);--accent-dark:var(--hh-roes-diep);--sage:var(--hh-groen);--teal:var(--hh-diepgroen);--deep:var(--hh-blougroen);--danger:var(--hh-gevaar);--groen-diep:var(--hh-diepgroen);--roes-diep:var(--hh-roes-teks);--radius:var(--hh-r-kaart);--radius-sm:var(--hh-r-beheer);--shadow:var(--hh-skaduwee);--sh-1:var(--hh-skaduwee);--sh-2:var(--hh-skaduwee)}
+html,body{background:var(--hh-room)!important;color:var(--hh-ink)}
 body{font-family:var(--hh-font)}
-h1,h2,h3,h4{font-family:var(--hh-font);letter-spacing:0}
+.topbar{background:var(--hh-room)!important;border-bottom-color:var(--hh-lyn)!important}
 b,strong{font-weight:600}
 em{font-style:normal}
-.countdown-banner{background:var(--accent)}
-.inf-list,.inf-card,.stcard,.minical,.event-card,.quick>*,.aand-s{background:var(--surface)!important;border:1px solid var(--hh-lyn)!important}
-.btn-primary,.quick button:first-child{background:var(--accent)!important;border-color:var(--accent)!important;box-shadow:none!important}
-.ptile{background:var(--c);box-shadow:none}
+/* Groot opskrifte in Fraunces, die res in Jost */
+h1,h2,h3,.bday .big,.bl-card h4,.bl-lead h4,.bl-view .bl-h,.day-head,.day-num,.ek-poot .tx b,.event-title,.evn-card h2,.evn-cd b,.gb .gn,.gb .gp,.gb .gt b,.gbk .gh b,.greet,.hero h2.hg,.kt-top b,.month-label,.nw-big p,.nw-gang b,.nw-next b,.nw-plaat p,.nw-q b,.ph .pt b,.post h3,.stcard h3,.vandag h3,.verse blockquote{font-family:var(--hh-kop)!important;font-weight:700!important;letter-spacing:-.005em}
+h4{font-family:var(--hh-font)}
+/* Kaarte: room-wit, sagte skaduwee, geen rand */
+.inf-list,.inf-card,.stcard,.minical,.event-card,.quick>*,.aand-s,.today-box,.post{background:var(--hh-kaart)!important;border:0!important;border-radius:var(--hh-r-kaart)!important;box-shadow:var(--hh-skaduwee)!important}
+.btn-primary,.quick button:first-child{background:var(--accent)!important;border-color:var(--accent)!important;box-shadow:none!important;border-radius:var(--hh-r-beheer)!important}
+.btn-secondary{border-radius:var(--hh-r-beheer)}
+.countdown-banner{background:var(--accent);border-radius:var(--hh-r-kaart)}
+.ptile{background:var(--c);box-shadow:none;border-radius:var(--hh-r-kaart)}
 .ek-poot{background:var(--wm-ele) no-repeat right -20px bottom -22px/190px auto,var(--hh-roes-ink)!important}
-.vandag{background:var(--wm-ele) no-repeat right -14px bottom -18px/170px auto,var(--hh-blougroen)!important}
+.vandag{background:var(--wm-ele) no-repeat right -14px bottom -18px/170px auto,var(--hh-blougroen)!important;border-radius:var(--hh-r-kaart)!important}
+.chip{border:0;background:var(--hh-lyn);color:var(--hh-ink)} .chip.active{background:var(--hh-blougroen);color:#fff}
 .bdp-cake,.mv-l,.mv-r{animation:none}
 :focus-visible{outline:2px solid var(--hh-blougroen);outline-offset:2px}
+/* Navigasie onderaan: ligte swewende balk, ikoon met etiket, aktiewe blad in Donkerblougroen */
+.bnav{left:12px!important;right:12px!important;transform:none!important;max-width:536px;margin:0 auto;justify-content:space-around;gap:2px;padding:6px!important;background:var(--hh-kaart)!important;border-radius:24px!important;box-shadow:0 1px 2px rgba(51,41,31,.1),0 12px 30px rgba(51,41,31,.2)!important}
+.bn{flex:1;flex-direction:column;gap:3px;height:54px;min-width:0;padding:6px 4px;border-radius:16px;color:var(--hh-ink-2);font-size:11.5px;font-weight:500}
+.bn svg{width:22px;height:22px;flex:0 0 22px}
+.bn span{display:inline}
+.bn.on{background:var(--hh-blougroen)!important;color:#fff!important;animation:none} .bn.on svg{animation:none} .bn.on span{display:inline;font-weight:600}
+.bn:focus-visible{outline:2px solid var(--hh-blougroen);outline-offset:2px}
+/* Tuis (ontwerp-doek, skerm 4) */
+.t2-card{background:var(--hh-kaart);border-radius:var(--hh-r-kaart);box-shadow:var(--hh-skaduwee);padding:16px;display:flex;flex-direction:column;gap:12px;margin:0 0 14px}
+.t2-vandag{position:relative;z-index:2;margin-top:-56px}
+.t2-top,.t2-wh,.t2-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.t2-kick{font-size:13px;font-weight:600;color:var(--hh-roes-teks)}
+.t2-cnt{font-size:12px;background:var(--hh-room);border-radius:10px;padding:3px 10px;color:var(--hh-ink-2);white-space:nowrap}
+.t2-ev{display:flex;gap:12px;align-items:center;border:0;background:none;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.t2-dt{width:56px;height:62px;flex:0 0 56px;border-radius:14px;background:var(--hh-blougroen);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.t2-dt small{font-size:11px;opacity:.85}
+.t2-dt b{font:700 24px/1 var(--hh-kop)}
+.t2-et{display:flex;flex-direction:column;gap:2px;min-width:0}
+.t2-et b{font:700 20px/1.15 var(--hh-kop)}
+.t2-et small,.t2-meer small{font-size:13px;color:var(--hh-ink-2)}
+.t2-pills{display:flex;gap:6px;flex-wrap:wrap}
+.t2-pill{font-size:11.5px;font-weight:600;background:var(--hh-lyn);color:var(--hh-ink);border-radius:8px;padding:4px 9px}
+.t2-bar{height:6px;border-radius:3px;background:var(--hh-lyn);overflow:hidden}
+.t2-bar i{display:block;height:100%;background:var(--hh-roes)}
+.t2-barl{display:flex;justify-content:space-between;font-size:12px;color:var(--hh-ink-2);margin-top:-6px}
+.t2-q{margin:0;font:italic 400 14.5px/1.45 var(--hh-kop);color:#3B3A36;border-top:1px solid var(--hh-lyn);padding-top:10px}
+.t2-meer{display:flex;flex-direction:column;gap:2px;border:0;border-top:1px solid var(--hh-lyn);background:none;padding:10px 0 0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.t2-meer b{font-weight:600;font-size:15px}
+.t2-vers{margin:0;font-size:13.5px;line-height:1.45;color:var(--hh-ink-2);border-top:1px solid var(--hh-lyn);padding-top:10px}
+.t2-vers small{display:block;margin-top:2px;font-size:12px}
+.t2-leeg{margin:0;font-size:14px;color:var(--hh-ink-2)}
+.t2-aftel{width:100%;display:flex;align-items:center;gap:14px;background:var(--hh-sand);border:0;border-radius:var(--hh-r-kaart);padding:16px;margin:0 0 18px;text-align:left;color:var(--hh-ink);font:inherit;cursor:pointer;box-shadow:0 8px 22px rgba(51,41,31,.12)}
+.t2-n{font:700 52px/1 var(--hh-kop);color:var(--hh-blougroen);font-variant-numeric:tabular-nums}
+.t2-at{flex:1;display:flex;flex-direction:column;min-width:0}
+.t2-at small{font-size:12.5px;color:#4A443C}
+.t2-at b{font:700 19px/1.2 var(--hh-kop)}
+.t2-chev{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:var(--hh-kaart);display:grid;place-items:center;color:var(--hh-blougroen)}
+.t2-chev svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.t2-h{margin:0 0 10px}
+.t2-h h3{margin:0;font:700 22px var(--hh-kop)}
+.t2-link{border:0;background:none;padding:6px 0;font:600 14px var(--hh-font);color:var(--hh-roes-teks);cursor:pointer}
+.t2-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.t2-tile{height:92px;border:0;border-radius:var(--hh-r-kaart);padding:14px;background:var(--c);color:var(--tc);display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;text-align:left;font:inherit;cursor:pointer;box-shadow:0 8px 20px rgba(51,41,31,.14)}
+.t2-tile svg{width:22px;height:22px}
+.t2-tile span{display:flex;justify-content:space-between;align-items:flex-end;gap:6px}
+.t2-tile b{font-size:15px;font-weight:600;line-height:1.15}
+.t2-tile i{font:700 26px/1 var(--hh-kop);font-style:normal;font-variant-numeric:tabular-nums}
+.t2-wh h3{margin:0;font:700 19px var(--hh-kop)}
+.t2-wh small{font-size:12.5px;color:var(--hh-ink-2)}
+.t2-dae{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:11px;color:var(--hh-ink-2)}
+.t2-nrs{font-size:14px;font-weight:600;color:var(--hh-ink);margin-top:-6px}
+.t2-nrs span{height:40px;border-radius:12px;display:grid;place-items:center;background:var(--hh-room-2);position:relative}
+.t2-nrs span.het::after{content:'';position:absolute;bottom:6px;width:4px;height:4px;border-radius:50%;background:var(--hh-roes)}
+.t2-nrs span.on{background:var(--hh-blougroen);color:#fff}
+.t2-nrs span.on.het::after{background:#fff}
+.t2-wr{display:flex;gap:10px;align-items:center;padding:9px 0;border:0;border-top:1px solid var(--hh-lyn);background:none;font:inherit;font-size:14px;color:inherit;text-align:left;cursor:pointer}
+.t2-tag{font-size:11px;font-weight:600;background:var(--hh-room);border-radius:6px;padding:3px 7px;white-space:nowrap}
+.t2-tag.on{background:var(--hh-blougroen);color:#fff}
+/* Kalender (ontwerp-doek, skerms 5 tot 7) */
+.calhero{height:150px!important;margin-bottom:0!important}
+.calhero .calt{position:absolute;left:18px;top:14px;margin:0;font:700 34px/1.05 var(--hh-kop)!important;z-index:2}
+.calhero .calt span{font-weight:500}
+.calhero .calcnt{left:auto!important;right:16px;bottom:16px!important;background:var(--hh-kaart)!important;color:var(--hh-ink)!important;font:600 12px var(--hh-font)!important}
+.vtabs{background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0 2px!important;gap:0!important;margin:0 -14px 12px!important;padding-left:14px!important;border-bottom:1px solid #E1D9CB;overflow-x:auto;scrollbar-width:none}
+.vtabs::-webkit-scrollbar{display:none}
+.vtab{flex:0 0 auto!important;min-height:46px!important;padding:10px 13px!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--hh-ink-2)!important;font:500 14.5px var(--hh-font)!important;border-bottom:3px solid transparent!important}
+.vtab.active{background:transparent!important;color:var(--hh-blougroen)!important;font-weight:600!important;border-bottom-color:var(--hh-blougroen)!important}
+.mband{background:var(--mc);color:#fff;border-radius:22px;padding:16px 16px 14px;margin:18px 0 12px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.mband small{font-size:12.5px;opacity:.85}
+.mband .month-label{display:block!important;margin:6px 0 0!important;font:700 32px/1 var(--hh-kop)!important;color:#fff!important}
+.mband .month-label::after{display:none}
+.mband-f{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;margin-top:6px}
+.mband-f span{opacity:.88;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mband-f b{font-weight:600;white-space:nowrap;background:rgba(255,255,255,.16);border-radius:8px;padding:3px 9px}
+.section-label{font:600 13px var(--hh-font)!important;color:var(--hh-roes-teks)!important;text-transform:none!important;letter-spacing:0!important}
+.event-card{border-left:0!important;border-radius:16px!important;padding:14px!important}
+.event-card .event-title{font-family:var(--hh-font)!important;font-weight:600!important;font-size:16px!important;line-height:1.3}
+.meta-pill{background:var(--hh-room-2)!important;border:0!important;border-radius:8px!important;color:var(--hh-ink)!important}
+.cat-tag{border-radius:8px!important;font:600 11px var(--hh-font)!important;text-transform:none!important;letter-spacing:0!important;padding:4px 9px!important}
+.card-actions{display:flex!important;gap:8px!important;margin-top:12px!important;flex-wrap:nowrap}
+.card-actions .link-btn{flex:1 1 0!important;min-width:0;width:auto!important;height:42px!important;border-radius:12px!important;border:1px solid var(--hh-sand)!important;background:transparent!important;color:var(--hh-ink)!important;font:600 14px var(--hh-font)!important;display:flex;align-items:center;justify-content:center;padding:0 8px!important;text-decoration:none!important}
+.card-actions .link-btn[data-act=rsvp]{background:var(--hh-roes-ink)!important;border-color:var(--hh-roes-ink)!important;color:#fff!important}
+.card-actions .link-btn[data-act=rsvp].on{background:var(--hh-blougroen)!important;border-color:var(--hh-blougroen)!important}
+.day-num{font:700 24px/1 var(--hh-kop)!important}
+.mv-nav button{border-radius:12px!important}
+.evn-k{display:block;font:600 12.5px var(--hh-font);color:var(--hh-roes-teks);margin:0 0 4px}
+.evfs,.evfs-in{background:var(--hh-room)!important}
+/* Huis (ontwerp-doek, skerm 8) */
+.h2-kop{padding:14px 4px 6px}
+.h2-kop small{display:block;font:600 12.5px var(--hh-font);color:var(--hh-roes-teks)}
+.h2-kop .greet{margin:2px 0 0!important;font-size:38px!important;line-height:1.05}
+.h2-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;background:var(--hh-kaart);border-radius:var(--hh-r-kaart);box-shadow:var(--hh-skaduwee);padding:14px 4px;margin:12px 0 16px}
+.h2-stats b{display:block;font:700 22px/1.1 var(--hh-kop);font-variant-numeric:tabular-nums}
+.h2-stats small{font-size:12px;color:var(--hh-ink-2)}
+.h2-bord{display:flex;gap:12px;overflow-x:auto;margin:0 -14px 16px;padding:4px 14px 10px;scrollbar-width:none}
+.h2-bord::-webkit-scrollbar{display:none}
+.h2-note{flex:0 0 210px;background:var(--nb);border:0;border-radius:6px;padding:14px;text-align:left;color:#3B3A36;font:inherit;cursor:pointer;box-shadow:0 8px 18px rgba(51,41,31,.16);transform:rotate(var(--rot));display:flex;flex-direction:column;gap:4px}
+.h2-note small{font-size:11px;font-weight:600;color:var(--hh-roes-teks)}
+.h2-note b{font:700 18px/1.2 var(--hh-kop);color:var(--hh-ink)}
+.h2-note span{font-size:13px;line-height:1.4}
+.gbk{background:#1F2E2C!important;border-radius:22px!important;box-shadow:0 10px 24px rgba(0,0,0,.18)!important;color:#fff!important}
+.gbk .gr span small{display:block;font:400 12px var(--hh-font);opacity:.7}
+.h2-wie .inf-row .ic{width:44px!important;height:44px!important;border-radius:14px!important;display:grid!important;place-items:center;color:#fff!important}
+.h2-wie .inf-row:nth-child(1) .ic{background:#758378!important}
+.h2-wie .inf-row:nth-child(2) .ic{background:#174450!important}
+.h2-wie .inf-row:nth-child(3) .ic{background:#556F6B!important}
+.h2-wie .inf-row:nth-child(4) .ic{background:#5F6E63!important}
+.h2-wie .inf-row:nth-child(5) .ic{background:#975F45!important}
+.h2-wie .inf-row .ic svg,.h2-wie .inf-row .ic .emi svg{color:#fff;stroke:#fff}
+.h2-quote{margin:16px 6px 12px;font:italic 400 15px/1.5 var(--hh-kop);color:#3B3A36}
+.h2-vier{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.h2-vier button{background:var(--c);color:var(--tc);border:0;border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px;text-align:left;font:inherit;cursor:pointer;box-shadow:0 6px 14px rgba(51,41,31,.14)}
+.h2-vier b{font:700 26px/1 var(--hh-kop)}
+.h2-vier span{font-size:13.5px;font-weight:600}
+/* Ek (ontwerp-doek, skerm 10) en Wat verg aandag (skerm 11) */
+.ek2-hero{position:relative;height:170px;margin:-12px -14px 0;overflow:hidden;background:#EFE5D3}
+.ek2-hero .sc{position:absolute;inset:0;width:100%;height:100%}
+.ek2-row{display:flex;align-items:flex-end;justify-content:space-between;margin:-44px 2px 0;position:relative;z-index:2}
+.ek2-row .ekav{border-radius:50%;box-shadow:0 0 0 5px var(--hh-room),0 10px 22px rgba(0,0,0,.18)}
+.ek2-wys{height:40px;padding:0 16px;border-radius:20px;border:1.5px solid var(--hh-ink);background:var(--hh-kaart);color:var(--hh-ink);font:600 14px var(--hh-font);cursor:pointer}
+.ek2-naam{margin:12px 2px 0!important;font-size:30px!important;line-height:1.1}
+.ek2-chips{margin:8px 2px 16px}
+.aand-s.bad{border-left:5px solid #B84A3E!important}
+.aand h3{font-size:32px!important;line-height:1.05}
 </style>
 </head>
 <body>
@@ -1569,8 +1700,8 @@ function cardHtml(e, today){
       </div>` : ''}
     </div>
     <div class="event-side">
-      ${isCancelled ? `<span class="cat-tag" style="background:#B84A3E">GEKANSELLEER</span>` : `<span class="cat-tag" style="background:${cat.hex}">${cat.label}</span>`}
-      ${isNew && !isCancelled ? `<span class="cat-tag" style="background:var(--accent-dark)">NUUT</span>` : ''}
+      ${isCancelled ? `<span class="cat-tag" style="background:#B84A3E">Gekanselleer</span>` : `<span class="cat-tag" style="background:${cat.hex}">${cat.label}</span>`}
+      ${isNew && !isCancelled ? `<span class="cat-tag" style="background:var(--accent-dark)">Nuut</span>` : ''}
       ${isOngoing && !isCancelled ? `<span class="cat-tag" style="background:var(--sage)">Nou aan die gang</span>` : ''}
       ${unlocked && !isConfirming ? `<button class="menu-btn" data-open-confirm="${e.id}" title="Opsies" aria-label="Opsies">⋯</button>` : ''}
     </div>
@@ -1611,6 +1742,10 @@ function buildListHtml(){
     ongoing.forEach(e=>{ html += cardHtml(e, today); });
   }
 
+  // Maandkaarte soos in die ontwerp: kleur wissel per maand, met die aantal events en die eerste twee titels.
+  const MKLR = ['#174450','#975F45','#556F6B','#5F6E63'];
+  const mInfo = {};
+  dateKeys.forEach(k=>{ const q = parseDate(k), mk = q.y + '-' + q.m; (mInfo[mk] = mInfo[mk] || []).push(...groups[k]); });
   let lastMonth = '';
   let anchorSet = false;
   dateKeys.forEach(dateKey=>{
@@ -1618,7 +1753,8 @@ function buildListHtml(){
     const monthKey = p.y + '-' + p.m;
     if(monthKey !== lastMonth){
       lastMonth = monthKey;
-      html += `<div class="month-label">${AF_MAANDE[p.m-1]}${p.y !== currentYear ? ' ' + p.y : ''}</div>`;
+      const me2 = mInfo[monthKey] || [], tl = me2.slice(0,2).map(x=>escapeHtml(x.title)).join(' · ');
+      html += `<div class="mband" style="--mc:${MKLR[(p.m-1) % 4]}"><small>${p.y}</small><h3 class="month-label">${AF_MAANDE[p.m-1]}</h3><div class="mband-f"><span>${tl}</span><b>${me2.length} ${me2.length === 1 ? 'event' : 'events'}</b></div></div>`;
     }
     const isToday = dateKey === today;
     const wdLabel = isToday ? 'Vandag' : (dateKey === tomorrow ? 'Môre' : AF_DAE_KORT[p.wd]);
@@ -1728,13 +1864,13 @@ function bannerHtmlFn(){
 let page = window.__startPage || 'tuis';
 function navIcon(k){
   const P = {
-    tuis:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+    tuis:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>',
     kal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-    huis:'<path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/>',
+    huis:'<path d="M3 21V9l9-6 9 6v12M9 21v-7h6v7"/>',
     ek:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
     hk:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
   };
-  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
 }
 function renderNav(){
   let nav = document.getElementById('bnav');
@@ -1772,23 +1908,61 @@ function heroHtml(){
     <h2 class="hg">${g}${myProfile && myProfile.naam ? ',<br>' + escapeHtml(myProfile.naam) : ''}</h2>
     ${me ? `<div class="hchips"><span class="hchip"><b>${pt}</b>${pt === 1 ? 'spoor' : 'spore'}</span></div>` : ''}</div></section>`;
 }
+// ===== Tuis (ontwerp-doek, skerm 4) =====
+function t2Pill(e){ const c = CATEGORIES[e.category]; return c ? `<span class="t2-pill" style="background:${c.hex};color:#fff">${escapeHtml(c.label)}</span>` : ''; }
 function wheelHtml(){
   const t = todayStr();
   const n = k => events.filter(e=>!e.isCancelled && e.date >= t && getPorts(e).includes(k)).length;
-  const defs = [['sport','Sport','sport','#975F45'],['sosiaal','Sosiaal','sosiaal','#7A4A35'],['kultuur','Kuns en Kultuur','kuns','#556F6B'],['gemeenskap','Gemeenskap','gem','#174450']];
-  return `<div class="sec-h">Kies 'n portefeulje</div><div class="ptiles" role="group" aria-label="Die vier hoof-portefeuljes">${defs.map(([k,l,ic,c])=>{ const x = n(k); return `<button class="ptile" style="--c:${c}" data-act="wheel" data-k="${k}"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-${ic}"/></svg></span><span class="pt2"><b>${l}</b><small>${x ? x + (x === 1 ? ' event' : ' events') : 'niks nou'}</small></span></button>`; }).join('')}</div>`;
+  // [sleutel, naam, ikoon, agtergrond, teks]
+  const defs = [['sport','Sport','sport','#975F45','#fff'],['sosiaal','Sosiaal','sosiaal','#5F6E63','#fff'],['kultuur','Kuns en Kultuur','kuns','#CBC3BA','#2B2A27'],['gemeenskap','Gemeenskap','gem','#174450','#fff']];
+  return `<div class="t2-h"><h3>Kies ’n portefeulje</h3><button class="t2-link" data-act="nav" data-p="kalender">Kalender ›</button></div>
+  <div class="t2-tiles" role="group" aria-label="Die vier hoof-portefeuljes">${defs.map(([k,l,ic,c,tc])=>`<button class="t2-tile" style="--c:${c};--tc:${tc}" data-act="wheel" data-k="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${ic}"/></svg><span><b>${l}</b><i>${n(k)}</i></span></button>`).join('')}</div>`;
 }
 function vandagHtml(){
-  const t = todayStr(), w = wx && wx[t], items = events.filter(e=>!e.isCancelled && (e.isPeriod && e.endDate ? (e.date <= t && t <= e.endDate) : e.date === t)).sort((a,b)=>sortKey(a).localeCompare(sortKey(b)));
-  const nxt = events.filter(e=>!e.isCancelled && e.date > t).sort((a,b)=>sortKey(a).localeCompare(sortKey(b)))[0];
-  const v = activeVerse();
-  const d = parseDate(t);
-  return `<section class="vandag" aria-label="Vandag by Hennops"><h3>Vandag by Hennops<small>${escapeHtml(evDateText({date:t}))}</small></h3>
-    <div class="vrow">${w ? `<div class="vt">${icn('weer',34)}${w.max}°</div>` : ''}<div class="vs"><b>${items.length} ${items.length===1?'event':'events'}</b>vandag</div>${nxt ? `<button class="vs vnext" data-act="evopen" data-id="${nxt.id}"><b>Oor ${daysBetween(t, nxt.date)} dae</b>${escapeHtml(nxt.title).slice(0,22)}</button>` : ''}</div>
-    ${items.slice(0,3).map(e=>`<button class="tevt" data-act="evopen" data-id="${e.id}"><b>${escapeHtml(e.title)}</b><small>${escapeHtml(whenText(e))}</small></button>`).join('')}
-    ${v ? `<div class="vv">${icn('vers',22)}<div>${escapeHtml(v.text)}<small>${escapeHtml(v.ref||'')}${v.version ? ' · ' + escapeHtml(v.version) : ''}</small></div></div>` : ''}</section>`;
+  const t = todayStr(), w = wx && wx[t], d = parseDate(t);
+  const items = events.filter(e=>!e.isCancelled && (e.isPeriod && e.endDate ? (e.date <= t && t <= e.endDate) : e.date === t)).sort((a,b)=>sortKey(a).localeCompare(sortKey(b)));
+  const v = activeVerse(), e = items[0];
+  let body;
+  if(e){
+    const s = parseDate(e.date), lopend = e.isPeriod && e.endDate;
+    const sub = (lopend ? `${formatShortDate(e.date)} – ${formatShortDate(e.endDate)}` : (e.time || 'Heeldag')) + (e.location ? ' · ' + escapeHtml(e.location) : '');
+    let bar = '';
+    if(lopend){
+      const tot = Math.max(1, daysBetween(e.date, e.endDate)), gedaan = daysBetween(e.date, t), oor = daysBetween(t, e.endDate);
+      bar = `<div class="t2-bar" role="img" aria-label="${gedaan} van ${tot} dae verby"><i style="width:${Math.min(100, Math.round(100 * gedaan / tot))}%"></i></div><div class="t2-barl"><span>${formatShortDate(e.date)}</span><span>${oor ? 'Nog ' + oor + (oor === 1 ? ' dag' : ' dae') : 'Laaste dag'}</span><span>${formatShortDate(e.endDate)}</span></div>`;
+    }
+    body = `<button class="t2-ev" data-act="evopen" data-id="${e.id}"><span class="t2-dt"><small>${AF_MAANDE_KORT[s.m-1]}</small><b>${s.d}</b></span><span class="t2-et"><b>${escapeHtml(e.title)}</b><small>${sub}</small></span></button>
+    <div class="t2-pills">${t2Pill(e)}${lopend ? '<span class="t2-pill">Nou aan die gang</span>' : ''}</div>${bar}
+    ${e.notes ? `<p class="t2-q">“${escapeHtml(e.notes)}”</p>` : ''}
+    ${items.slice(1,3).map(x=>`<button class="t2-meer" data-act="evopen" data-id="${x.id}"><b>${escapeHtml(x.title)}</b><small>${escapeHtml(whenText(x))}</small></button>`).join('')}`;
+  } else {
+    body = `<p class="t2-leeg">Niks op die kalender vandag nie.</p>`;
+  }
+  return `<section class="t2-card t2-vandag" aria-label="Vandag by Hennops">
+    <div class="t2-top"><span class="t2-kick">Vandag by Hennops</span><span class="t2-cnt">${AF_DAE[d.wd]} ${d.d} ${AF_MAANDE[d.m-1]}${w ? ' · ' + w.max + '°' : ''}</span></div>
+    ${body}
+    ${v ? `<p class="t2-vers">${escapeHtml(v.text)}<small>${escapeHtml(v.ref||'')}${v.version ? ' · ' + escapeHtml(v.version) : ''}</small></p>` : ''}</section>`;
 }
-
+function aftelHtml(){
+  const t = todayStr();
+  const nxt = events.filter(e=>!e.isCancelled && e.date > t).sort((a,b)=>sortKey(a).localeCompare(sortKey(b)))[0];
+  if(!nxt) return '';
+  const n = daysBetween(t, nxt.date), p = parseDate(nxt.date);
+  return `<button class="t2-aftel" data-act="evopen" data-id="${nxt.id}"><b class="t2-n">${n}</b><span class="t2-at"><small>${n === 1 ? 'dag tot' : 'dae tot'}</small><b>${escapeHtml(nxt.title)}</b><small>${AF_MAANDE[p.m-1]} ${p.y}</small></span><span class="t2-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>`;
+}
+function t2WeekHtml(){
+  const t = todayStr(), wd = parseDate(t).wd, ma = addDaysToDateStr(t, -((wd + 6) % 7)), so = addDaysToDateStr(ma, 6);
+  const dae = Array.from({length:7}, (_, i) => addDaysToDateStr(ma, i));
+  const evs = events.filter(e=>!e.isCancelled && (e.isPeriod && e.endDate ? (e.date <= so && e.endDate >= ma) : (e.date >= ma && e.date <= so))).sort((a,b)=>sortKey(a).localeCompare(sortKey(b)));
+  const het = d => evs.some(e=> e.isPeriod && e.endDate ? (e.date <= d && d <= e.endDate) : e.date === d);
+  const pm = parseDate(ma), ps = parseDate(so);
+  const rng = pm.m === ps.m ? `${pm.d} – ${ps.d} ${AF_MAANDE_KORT[ps.m-1]}` : `${pm.d} ${AF_MAANDE_KORT[pm.m-1]} – ${ps.d} ${AF_MAANDE_KORT[ps.m-1]}`;
+  const tag = e => { if(e.isPeriod && e.endDate && e.date < ma) return 'Hele week'; const p = parseDate(e.date); return `${AF_DAE_KORT[p.wd]} ${p.d}`; };
+  return `<section class="t2-card t2-week" aria-label="Hierdie week"><div class="t2-wh"><h3>Hierdie week</h3><small>${rng}</small></div>
+    <div class="t2-dae" aria-hidden="true">${['Ma','Di','Wo','Do','Vr','Sa','So'].map(x=>`<span>${x}</span>`).join('')}</div>
+    <div class="t2-dae t2-nrs">${dae.map(d=>`<span class="${d === t ? 'on' : ''}${het(d) ? ' het' : ''}">${parseDate(d).d}</span>`).join('')}</div>
+    ${evs.length ? evs.slice(0,6).map(e=>`<button class="t2-wr" data-act="evopen" data-id="${e.id}"><span class="t2-tag${e.date === t ? ' on' : ''}">${tag(e)}</span><span>${!e.isPeriod && e.time ? e.time + ' · ' : ''}${escapeHtml(e.title)}</span></button>`).join('') : '<p class="t2-leeg">Niks hierdie week nie.</p>'}</section>`;
+}
 
 // ===== Simbole in plaas van emojis =====
 const EMO = {'🏠':'kamer','🛏':'kamer','🔧':'herstel','🛠':'herstel','📶':'wifi','📍':'plek','📌':'plek','⛺':'plek','🚨':'nood','🌱':'eerste','🐘':'poot','🐾':'poot','🌿':'tradisie','🎶':'lied','🎵':'lied','👥':'leiers','👤':'ek','🧭':'pyl','↗':'pyl','⚽':'sport','🏆':'sport','🏉':'sport','📣':'bell','🔔':'bell','🤝':'gem','🎭':'kuns','🎨':'kuns','🎉':'sosiaal','📖':'vers','🗓':'kal','📅':'kal','🕐':'klok','⏰':'klok','🔍':'filter','📚':'akademia','🎓':'akademia','☀':'weer','🌤':'weer','⛈':'weer','🌦':'weer','🌧':'weer','☁':'weer','❄':'weer','🌫':'weer','ℹ':'tradisie','⚙':'herstel','🖼':'kaart','💭':'bell','💬':'bell','✏':'herstel','✓':'tel','🎒':'akademia','🐥':'eerste','🫂':'mense','🧾':'kaart','📊':'tel','🔎':'zoek','📷':'foto','⭐':'ster','🏛':'tuis','📰':'doc'};
@@ -1859,9 +2033,9 @@ function calHeroHtml(){
   const cur = (view === 'maand' && mCur) ? mCur : { y:p.y, m:p.m };
   const i = cur.m - 1, pre = cur.y + '-' + pad2(cur.m);
   const n = events.filter(e=>!e.isCancelled && (e.date||'').startsWith(pre)).length;
-  const name = MAANDE_NAAM[i].toUpperCase(), ink = HERO_INK[i];
+  const ink = HERO_INK[i];
   return `<section class="hero calhero" style="--hink:${ink}" aria-label="${MAANDE_NAAM[i]} ${cur.y}"><svg class="sc" viewBox="0 0 390 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${HERO[i]}</svg><svg class="hgrain" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
-    <div class="hin"><div class="calyr" style="color:${ink}">${cur.y}</div><svg class="calname" viewBox="0 0 340 62" role="heading" aria-level="2" aria-label="${MAANDE_NAAM[i]}"><text x="0" y="52" textLength="${Math.min(330, name.length*30)}" lengthAdjust="spacingAndGlyphs" fill="${ink}" style="font:600 62px Jost,Arial,sans-serif">${name}</text></svg></div>
+    <h2 class="calt" style="color:${ink}">${MAANDE_NAAM[i]} <span>${cur.y}</span></h2>
     <span class="calcnt">${n} ${n===1?'event':'events'}</span></section>`;
 }
 
@@ -2347,13 +2521,7 @@ async function makeKontrolXl(){
 
 function whenText(e){ return evDateText(e) + (!e.isPeriod && e.time ? ' · ' + e.time : ''); }
 function tuisHtml(){
-  const t = todayStr();
-  const upcoming = events.filter(e=>!e.isCancelled && (e.isPeriod && e.endDate ? e.endDate : e.date) >= t).sort((a,b)=>sortKey(a).localeCompare(sortKey(b)));
-  let h = heroHtml() + vandagHtml() + wheelHtml() + (me ? mvdwHtml() : '') + nuutHtml();
-  const rest = upcoming.slice(1).filter(e=>daysBetween(t, e.date) <= 7).slice(0,3);
-  if(rest.length){
-    h += `<div class="sec-h">Hierdie week</div><div class="week-list">${rest.map(e=>`<button class="wk-row" data-act="evopen" data-id="${e.id}"><span class="wd"><b>${parseDate(e.date).d}</b></span><span class="wt"><b>${escapeHtml(e.title)}</b><small>${escapeHtml(whenText(e))}</small></span></button>`).join('')}</div>`;
-  }
+  let h = heroHtml() + vandagHtml() + aftelHtml() + wheelHtml() + t2WeekHtml() + (me ? mvdwHtml() : '') + nuutHtml();
   if(me && myProfile){
     const hasRoom = !!kamerOf(myProfile);
     h += staffBannerHtml() + bevestigHtml();
@@ -2363,20 +2531,39 @@ function tuisHtml(){
   h += a2hsHtml();
   return h;
 }
+function huisStatsHtml(){
+  const manne = Object.keys((kam && kam.men) || {}).length || Object.keys(nl || {}).length;
+  const s = [[manne || '–','manne'],[GANGE.length,'gange'],[57,'kamers'],[2022,'sedert']];
+  return `<div class="h2-stats">${s.map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join('')}</div>`;
+}
+function huisBordHtml(){
+  const ps = activePosts().slice(0,4);
+  if(!ps.length) return '';
+  const kl = ['#FBF3D9','#EAF0EA','#F3E4DC','#E6EEF0'];
+  return `<div class="t2-h"><h3>Op die bord</h3><button class="t2-link" data-act="bordopen">Alles ›</button></div>
+  <div class="h2-bord">${ps.map((p,i)=>`<button class="h2-note" data-act="bordopen" style="--nb:${kl[i % 4]};--rot:${i % 2 ? '1deg' : '-1.2deg'}"><small>${escapeHtml(BCATS[p.cat] || 'Mededeling')}</small><b>${escapeHtml(p.title)}</b><span>${escapeHtml((p.text || '').slice(0,110))}</span></button>`).join('')}</div>`;
+}
+function huisVierHtml(){
+  const v = [['V','Verantwoordelikheid','#975F45','#fff'],['I','Integriteit','#5F6E63','#fff'],['E','Eerlikheid','#CBC3BA','#2B2A27'],['R','Respek','#174450','#fff']];
+  return `<p class="h2-quote">“’n Hennops-man sê waar is as die duiwel daar is, doen wat reg is as die regter weg is.”</p>
+  <div class="h2-vier">${v.map(([l,w,c,tc])=>`<button data-act="infpage" data-k="kultuur" style="--c:${c};--tc:${tc}"><b>${l}</b><span>${w}</span></button>`).join('')}</div>`;
+}
 function huisHtml(){
   if(!me || !myProfile) return `<h2 class="greet">Die huis</h2><div class="notice"><p>Teken in om die huis se inligting te sien.</p><button class="btn btn-primary" data-act="signin" style="width:100%">Teken in</button></div>`;
   const row = (act, ic, t, sub, k) => infRow(act, ic, t, sub, k);
-  return `<h2 class="greet">Die huis</h2>${bdCardHtml()}${mvdwHtml()}
+  return `<div class="h2-kop"><small>Sedert 2022</small><h2 class="greet">Die huis</h2></div>${huisStatsHtml()}${bdCardHtml()}${mvdwHtml()}
     ${quickHtml()}
+    ${huisBordHtml()}
     <div id="gbHome"></div>
     <button class="inf-row" data-act="bladopen" style="margin:0 0 4px"><span class="ic" aria-hidden="true">📰</span><span class="tx"><b>Die Slurp</b><small>Die nuus van Huis Hennops sedert 2022</small></span><span class="chev" aria-hidden="true">›</span></button>
-    <div class="sec-h">Wie ons is</div><div class="inf-list">
+    <div class="sec-h">Wie ons is</div><div class="inf-list h2-wie">
       ${row('infpage','🏛','Oor Huis Hennops','Ons storie en leuse','oor')}
       ${row('infpage','🎓','Oor Akademia','Bestaansrede, visie en waardes','oora')}
       ${row('infpage','🌿','Ons kultuur en waardes','V.I.E.R., gange en titels','kultuur')}
       ${row('infpage','🎶','Koshuislied','Die woorde van ons lied','lied')}
       ${row('albums','📷','Foto\'s','Albums van events en wedstryde','')}
     </div>
+    ${huisVierHtml()}
     <div class="sec-h">Ons mense</div><div class="inf-list">
       ${row('leiers','👥','Ons leiers','Prim, HK, Koshuispa en gang-leiers','')}
       ${row('gidsopen','🫂','Lede van die huis','Wie is wie, en waarvoor jy hulle kan vra','')}
@@ -2399,9 +2586,13 @@ function ekHtml(){
   const nb = Object.values(myBet).filter(b=>b && b.st === 'bevestig').length, nw = Object.values(myBet).filter(b=>b && b.st !== 'bevestig').length;
   const gl = myGids && myGids.gang ? (GANGE.find(x=>x[0]===myGids.gang) || [])[1] : '';
   const ini2 = (fullName(p)||'?').split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
-  return `<div class="ekhead"><button class="ekav" data-act="pfoto" aria-label="Verander my foto">${avatarHtml(me.uid, ini2, 'avp big')}<span class="cam">${icn('ek',16)}</span></button><h2 class="greet" style="margin:0">${escapeHtml(fullName(p) || 'Ek')}</h2></div>
+  const gRow = myGids && myGids.gang ? GANGE.find(x=>x[0]===myGids.gang) : null, m0 = new Date().getMonth();
+  return `<div class="ek2-hero" aria-hidden="true"><svg class="sc" viewBox="0 0 390 330" preserveAspectRatio="xMidYMax slice">${HERO[m0]}</svg></div>
+    <div class="ek2-row"><button class="ekav" data-act="pfoto" aria-label="Verander my foto">${avatarHtml(me.uid, ini2, 'avp big')}<span class="cam">${icn('ek',16)}</span></button><button class="ek2-wys" data-act="meedit">Wysig profiel</button></div>
+    <h2 class="greet ek2-naam">${escapeHtml(fullName(p) || 'Ek')}</h2>
+    <div class="t2-pills ek2-chips">${gRow ? `<span class="t2-pill" style="background:${gRow[2]};color:#fff">${escapeHtml(gRow[1])}</span>` : ''}${kamerOf(p) ? `<span class="t2-pill">Kamer ${escapeHtml(kamerOf(p))}</span>` : ''}${p.jaar ? `<span class="t2-pill">${escapeHtml(p.jaar)}</span>` : ''}</div>
     <button class="ek-poot" data-act="kontopen"><span class="pt">${pootSvg(pv.t)}</span><span class="tx"><b>${POOT[pv.t].n}${pv.r ? ' · ' + ROL[pv.r] : ''}</b><small>${sporeTxt(pt)} gelaat · ${nb} bevestig${nw ? ', ' + nw + ' wag vir HK' : ''}</small><i>Kontrole en betrokkenheid ›</i></span></button>
-    <div class="inf-card"><small>Studie</small><b>${escapeHtml(p.studie || '–')}${p.jaar ? ' · ' + escapeHtml(p.jaar) : ''}</b><small style="margin-top:8px">Kamer</small><b>${kamerOf(p) ? escapeHtml(kamerOf(p)) : 'Nog nie gekies nie'}</b>${gl ? `<small style="margin-top:8px">Gang</small><b>${escapeHtml(gl)}</b>` : ''}${studieInner()}</div>
+    <div class="inf-card"><small>Studie</small><b>${escapeHtml(p.studie || '–')}</b>${kamerOf(p) ? '' : `<small style="margin-top:8px">Kamer</small><b>Nog nie gekies nie</b>`}${studieInner()}</div>
     ${statsCardHtml()}${kentHtml()}<div class="sec-h">My kalender</div>${miniCalHtml()}
     <div class="inf-list">
       ${infRow('nomopen','⭐','Nomineer man van die week','Een nominasie op \'n slag','')}
@@ -3029,9 +3220,7 @@ function monthHtml(){
   }
   const dayEvs = applyFilters(events, true).filter(e => e.date === selDay || (e.isPeriod && e.endDate && e.date <= selDay && selDay <= e.endDate)).sort((a,b)=> sortKey(a).localeCompare(sortKey(b)));
   const sp = parseDate(selDay);
-  return `<div class="mv-top"><div class="mv-name">${AF_MAANDE_KORT[mCur.m-1].toUpperCase()}</div>
-      <div class="mv-meta"><div class="mv-year">${mCur.y}</div><div class="mv-full">${AF_MAANDE[mCur.m-1]}</div>
-      </div></div>
+  return `
     <div class="mv-nav" style="margin:0 0 10px;justify-content:space-between"><button data-act="mnav" data-d="-1" aria-label="Vorige maand">‹</button><button data-act="mtoday" style="flex:1">Vandag</button><button data-act="mnav" data-d="1" aria-label="Volgende maand">›</button></div>
     <div class="mhk"><div class="mhk-l">Hittekaart</div><div class="mgrid">${['Ma','Di','Wo','Do','Vr','Sa','So'].map(h=>`<div class="mh">${h}</div>`).join('')}${cells}</div><div class="mhk-k"><span><i class="k-per"></i>Tydperk</span><span><i class="k-1"></i>1 event</span><span><i class="k-2"></i>2+ events</span><span><i class="k-t"></i>Vandag</span></div></div>
     <div class="day-head">${AF_DAE[sp.wd]} ${sp.d} ${AF_MAANDE[sp.m-1]}</div>
@@ -3328,6 +3517,7 @@ document.addEventListener('click', async (ev)=>{
     case 'rstopen': openRstModal(); break;
     case 'kamerkaart': location.href = 'kamers.html'; break;
     case 'nav': if(t.dataset.p === 'hk') openHKMenu(); else setPage(t.dataset.p); break;
+    case 'bordopen': view = 'bord'; setPage('kalender'); break;
     case 'signin': openAuthModal('up'); break;
     case 'oormy': openOorMy(); break;
     case 'pootset': await pootSet(t.dataset.uid, t.dataset.t); break;
@@ -4218,7 +4408,7 @@ async function aaNood(){
 }
 async function openWerk(){
   if(!unlocked) return;
-  modalBody.innerHTML = `<div class="aand"><h3>Wat verg aandag</h3><p class="hint">Laai…</p></div>`; openModal();
+  modalBody.innerHTML = `<div class="aand"><small class="evn-k">Vir die HK</small><h3>Wat verg aandag</h3><p class="hint">Laai…</p></div>`; openModal();
   const G = async k => { try{ return (await get(ref(db, k))).val() || {}; }catch(e){ return {}; } };
   const [pr, op, vk, rl, inst, nt, nn] = await Promise.all([G('profiles'), G('opkoms'), G('verskoon'), G('roles'), G('instand'), isPrim ? G('noodtoegang') : {}, isPrim ? G('noodnagaan') : {}]);
   ppl.profiles = pr; ppl.roles = rl;
@@ -4274,7 +4464,7 @@ async function openWerk(){
   const w = werkTelling();
   const urgent = S.filter(x=>x.includes('aand-s bad')).length;
   const busy = S.filter(x=>!x.includes('Onvolledige profiele') && !x.includes('Verjaarsdae')).length;
-  modalBody.innerHTML = `<div class="aand"><h3>Wat verg aandag</h3>
+  modalBody.innerHTML = `<div class="aand"><small class="evn-k">Vir die HK</small><h3>Wat verg aandag</h3>
     <p class="hint" style="margin:-8px 0 12px">${busy ? `${busy} ${busy === 1 ? 'ding' : 'dinge'} verg aandag${urgent ? ', ' + urgent + ' dringend' : ''}.` : 'Alles is in orde. Mooi so.'}</p>
     ${S.join('')}
     ${w.bet ? `<button class="inf-row" data-act="betlys" style="width:100%"><span class="ic" aria-hidden="true">🐾</span><span class="tx"><b>Betrokkenheid <span class="cnt">${w.bet}</span></b><small>Inskrywings wat jy moet bevestig</small></span><span class="chev" aria-hidden="true">›</span></button>` : ''}
@@ -4646,8 +4836,8 @@ function renderEv(){
   const weeks = Math.ceil(n / 7), segs = Math.min(8, Math.max(1, weeks));
   const cdCard = (!isP && n > 0 && !e.isCancelled) ? `<div class="evn-cd"><small>Aftelling</small><div><b>${n}</b><span>${n === 1 ? 'dag' : 'dae'}${n >= 7 ? ' · ' + weeks + (weeks === 1 ? ' week' : ' weke') : ''}</span></div><div class="segs">${Array.from({length: segs}, (_, i)=>`<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div><div class="ends"><span>Vandag</span><span>${formatShortDate(e.date)}</span></div></div>` : (isToday && !e.isCancelled ? `<div class="evn-cd"><small>Vandag</small><div><b>Nou</b><span>aan die gang</span></div></div>` : '');
   evfs.innerHTML = `<div class="evfs-in evn">
-    <div class="evn-hero">${hbg}<div class="evn-shade"></div><div class="evfs-top"><button class="evfs-x" data-act="evx" aria-label="Terug">${BACK_I}<span>Terug</span></button><span class="cat-tag" style="background:${e.isCancelled ? '#B84A3E' : cat.hex}">${e.isCancelled ? 'GEKANSELLEER' : cat.label}</span></div></div>
-    <div class="evn-card">
+    <div class="evn-hero">${hbg}<div class="evn-shade"></div><div class="evfs-top"><button class="evfs-x" data-act="evx" aria-label="Terug">${BACK_I}<span>Terug</span></button><span class="cat-tag" style="background:${e.isCancelled ? '#B84A3E' : cat.hex}">${e.isCancelled ? 'Gekanselleer' : cat.label}</span></div></div>
+    <div class="evn-card"><small class="evn-k">Op die kalender</small>
       <h2 style="${e.isCancelled ? 'text-decoration:line-through' : ''}">${escapeHtml(e.title)}</h2>
       <div class="evn-chips">${(!isP && n > 0 && !e.isCancelled) ? `<span class="c1">Oor ${n} ${n === 1 ? 'dag' : 'dae'}</span>` : ''}${isToday && !e.isCancelled ? '<span class="c1">Vandag</span>' : ''}<span>${new Date(e.date + 'T00:00').toLocaleDateString('af-ZA', { month: 'long', year: 'numeric' })}</span></div>
       <div class="evn-rows">
@@ -5039,13 +5229,14 @@ function nwHero(kicker, title){
 }
 function nwNext(k, t, sub, c){ return `<button class="nw-next" data-act="infpage" data-k="${k}" style="${c ? 'background:' + c : ''}"><span class="t"><small>${sub}</small><b>${t}</b></span><span class="c" aria-hidden="true">›</span></button>`; }
 
+const GKAM = { tetra:'Kamers 1–20', forte:'Kamers 21–39', sesmyl:'Kamers 40–57' };
 async function fillGbHome(){
   const box = document.getElementById('gbHome'); if(!box) return;
   const lg = await infGet('punte') || {};
   const tot = {}; GANGE.forEach(g=>tot[g[0]]=0); Object.values(lg).forEach(x=>{ if(x && tot[x.gang] != null) tot[x.gang] += +x.pt || 0; });
   const rank = GANGE.slice().sort((a,b)=>tot[b[0]]-tot[a[0]]);
   const box2 = document.getElementById('gbHome'); if(!box2) return;
-  box2.innerHTML = `<button class="gbk" data-act="ptopen"><div class="gh"><div><small>Gangbeker ${new Date().getFullYear()}</small><b>${tot[rank[0][0]] > 0 ? rank[0][1] + ' lei' : 'Nog geen punte nie'}</b></div><span aria-hidden="true">›</span></div>${rank.map((g,i)=>`<div class="gr" style="--g:${g[2]}"><i>${i+1}</i><span>${g[1]}</span><em>${tot[g[0]]}</em></div>`).join('')}</button>`;
+  box2.innerHTML = `<button class="gbk" data-act="ptopen"><div class="gh"><div><small>Gangbeker ${new Date().getFullYear()}</small><b>${tot[rank[0][0]] > 0 ? rank[0][1] + ' lei' : 'Nog geen punte nie'}</b></div><span aria-hidden="true">›</span></div>${rank.map((g,i)=>`<div class="gr" style="--g:${g[2]}"><i>${i+1}</i><span>${g[1]}${GKAM[g[0]] ? `<small>${GKAM[g[0]]}</small>` : ''}</span><em>${tot[g[0]]}</em></div>`).join('')}</button>`;
 }
 function infBack(to){ return `<button class="link-btn" data-act="infhome" style="margin:0 0 6px">${BACK_I}Inligting</button>`; }
 async function infGet(path){ try{ const s = await get(ref(db, path)); return s.val(); }catch(e){ return null; } }
