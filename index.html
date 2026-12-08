@@ -634,7 +634,7 @@ html,body{max-width:100%;overflow-x:clip;} .app{min-width:0;} .app *{overflow-wr
 .bet-add{display:flex;flex-direction:column;gap:8px;margin-top:10px;} .bet-add .fl2{display:flex;gap:8px;} .bet-add select,.bet-add input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;background:#fff;} .bet-add .fl2 select{flex:1;}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;} .chk input{width:20px;height:20px;}
 .gid{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:8px;} .gid summary{display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer;list-style:none;min-height:56px;} .gid summary::-webkit-details-marker{display:none;}
-.gid .gp{flex:0 0 38px;display:grid;place-items:center;} .gid .gt b{display:block;font-size:15px;} .gid .gt small{color:var(--ink-soft);font-size:13px;} .gid .gb{padding:0 14px 12px 62px;font-size:14px;} .gid .gb p{margin:6px 0;} .gid .gb small{color:var(--ink-soft);}
+.gid .gp{flex:0 0 38px;display:grid;place-items:center;} .gid .gt b{display:block;font-size:15px;} .gid .gt small{color:var(--ink-soft);font-size:13px;} .gid .gid-b{color:var(--hh-ink);padding:0 14px 12px 62px;font-size:14px;} .gid .gid-b p{margin:6px 0;} .gid .gid-b small{color:var(--ink-soft);}
 
 /* r9-merker: werklys en oorsig */
 .bn{position:relative;} .bdg{position:absolute;top:2px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#B5333B;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;line-height:1;}
@@ -1299,6 +1299,52 @@ h4{font-family:var(--hh-font)}
 .kt-det h3{margin:8px 0 2px}
 .kt-vt{font:700 18px var(--hh-kop);color:var(--hh-roes-teks)}
 h4 small{font:500 12px var(--hh-font);color:var(--hh-ink-2);margin-left:4px}
+/* Rondte 4: skermskoot-regmakings */
+.card-actions .link-btn{white-space:nowrap;font-size:13.5px!important;padding:0 6px!important;gap:5px}
+.card-actions .link-btn[data-share-event]{flex:0 0 auto!important;padding:0 12px!important}
+.rs-n{font-style:normal;font-size:11px;font-weight:600;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:rgba(255,255,255,.25);display:inline-grid;place-items:center}
+/* Foto-koppe: een skaduwee oor die hele foto, nie 'n strook wat die foto deur die middel sny nie */
+.hero::after,.ph::after,.ek2-hero::after{inset:0!important;height:auto!important;background:linear-gradient(180deg,rgba(18,22,21,.5) 0%,rgba(18,22,21,.1) 40%,rgba(18,22,21,.55) 100%)!important}
+.ph .pt small{opacity:1;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+/* Rondte 5 */
+.aa-dts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* Ou Poot-kaart: die amptelike olifantkop, dof in die hoek, in plaas van die ou olifant-prent */
+.ek-poot{background:var(--hh-roes-ink)!important;position:relative;overflow:hidden}
+.ek-poot::after{content:'';position:absolute;right:-14px;bottom:-26px;width:132px;height:132px;background:url(assets/logo-kop-wit.png) no-repeat center/contain;opacity:.14;pointer-events:none}
+/* Ons leiers */
+.leier{background:var(--hh-kaart)!important;box-shadow:var(--hh-skaduwee);border-radius:18px!important;padding:14px 10px!important;gap:6px!important}
+.leier img,.leier .avi{width:72px!important;height:72px!important;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--hh-kaart),0 0 0 5px var(--hh-sand)}
+.leier b{font:600 15px/1.2 var(--hh-font)}
+.leiers.groot{grid-template-columns:1fr}
+.leiers.groot .leier{flex-direction:row;text-align:left;gap:14px!important;padding:14px!important}
+.leiers.groot .leier img,.leiers.groot .leier .avi{width:84px!important;height:84px!important;flex:0 0 84px;box-shadow:0 0 0 3px var(--hh-kaart),0 0 0 5px var(--hh-roes)}
+.leiers.groot .leier b{font:700 20px/1.15 var(--hh-kop);display:block}
+.leiers.groot .leier small{font-size:13px;color:var(--hh-roes-teks);font-weight:600}
+/* Kampus en klasse */
+.pl-r{cursor:default}
+.pl-k{display:flex;gap:8px;margin-top:8px}
+.pl-b{height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--hh-sand);display:inline-flex;align-items:center;font:600 13px var(--hh-font);color:var(--hh-ink);text-decoration:none;background:var(--hh-kaart)}
+/* Koshuislied */
+.lied{background:var(--hh-kaart);border-radius:var(--hh-r-kaart);box-shadow:var(--hh-skaduwee);padding:18px 16px;text-align:center;margin:0 0 12px}
+.lied small{display:block;font:italic 600 13px var(--hh-kop);color:var(--hh-roes-teks);margin-bottom:10px}
+.lied p{margin:0 0 14px;font-size:15.5px;line-height:1.55}
+.lied p.koor{font-weight:700;color:var(--hh-blougroen)}
+/* Akademia-logo */
+.ak-logo{background:#fff;border-radius:var(--hh-r-kaart);box-shadow:var(--hh-skaduwee);padding:18px;margin:0 0 12px;text-align:center}
+.ak-logo img{width:min(260px,80%);height:auto}
+/* Rooster */
+.rst-tabs{display:flex;gap:4px;background:var(--hh-room-2);border-radius:12px;padding:4px;margin:0 0 14px}
+.rst-tabs button{flex:1;height:38px;border:0;border-radius:9px;background:transparent;font:600 14px var(--hh-font);color:var(--hh-ink-2);cursor:pointer}
+.rst-tabs button.on{background:var(--hh-kaart);color:var(--hh-blougroen);box-shadow:var(--hh-skaduwee)}
+.rst-dag{margin:0 0 10px}
+.rst-dag>b{display:block;font:700 13px var(--hh-font);color:var(--hh-ink-2);margin:0 0 4px}
+.rst-dag.nou>b{color:var(--hh-roes-teks)}
+.rst-dag.nou>b::after{content:' · vandag'}
+/* Terug na HK-opsies */
+.hk-terug{margin:0 0 8px}
+/* Wie ons is: vyf kleure */
+.h2-wie .inf-row:nth-child(4) .ic{background:#5F6E63!important}
+.h2-wie .inf-row:nth-child(5) .ic{background:#975F45!important}
 </style>
 </head>
 <body>
@@ -1404,8 +1450,8 @@ const PORTFOLIOS = {
   argiewe:     { label:'Argiewe',     emoji:'🗄️' },
   geloofslewe: { label:'Geloofslewe', emoji:'✝️' }
 };
-const AUDIENCES = { eerstejaars:'Eerstejaars', seniors:'Seniors' };
-const AUD_EMOJI = { eerstejaars:'🌱', seniors:'🎓' };
+const AUDIENCES = { eerstejaars:'Eerstejaars', seniors:'Seniors', hk:'Net die HK' };
+const AUD_EMOJI = { eerstejaars:'🌱', seniors:'🎓', hk:'🔒' };
 function rawPorts(e){
   const p = e && e.portfolios;
   if(!p) return [];
@@ -1588,15 +1634,21 @@ async function downloadBackup(){
   }
 }
 
+// WhatsApp-boodskappe: een vaste, netjiese uitleg vir die hele huis.
+const WA_KOP = '🐘 *HUIS HENNOPS*';
+function waLink(id){ const u = location.href.split('#')[0].split('?')[0]; return id ? `${u}#e=${id}` : u; }
 function shareOnWhatsApp(e){
   const cat = CATEGORIES[e.category] || CATEGORIES.hennops;
-  const dateText = e.isPeriod && e.endDate ? `${formatDateLabel(e.date)} tot ${formatDateLabel(e.endDate)}` : formatDateLabel(e.date);
-  const pl = getPorts(e).map(k=>PORTFOLIOS[k].emoji+' '+PORTFOLIOS[k].label).concat(getAudience(e)?[AUD_EMOJI[getAudience(e)]+' '+AUDIENCES[getAudience(e)]]:[]).join(', ');
-  let text = `*${e.title}*\n${cat.label}${pl ? ' · '+pl : ''}\n📅 ${dateText}`;
-  if(e.time) text += `\n🕐 ${e.time}${e.endTime ? '–'+e.endTime : ''}`;
+  const p = parseDate(e.date);
+  const dateText = e.isPeriod && e.endDate ? `${formatDateLabel(e.date)} tot ${formatDateLabel(e.endDate)}` : `${AF_DAE[p.wd]} ${formatDateLabel(e.date)}`;
+  const etiket = [cat.label].concat(getPorts(e).map(k=>PORTFOLIOS[k].label)).join(' · ');
+  let text = `${WA_KOP}\n\n*${e.title}*\n\n📅 ${dateText}`;
+  if(e.time) text += `\n🕐 ${e.time}${e.endTime ? '–' + e.endTime : ''}`;
   if(e.location) text += `\n📍 ${e.location}`;
+  text += `\n🏷 ${etiket}`;
+  if(e.verpl) text += `\n❗ *Verpligtend*`;
   if(e.notes) text += `\n\n${e.notes}`;
-  text += `\n\n🔗 ${location.href.split('#')[0].split('?')[0]}#e=${e.id}`;
+  text += `\n\n👉 Sê of jy gaan: ${waLink(e.id)}`;
   window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
 }
 
@@ -1604,22 +1656,22 @@ function shareWeek(){
   const today = todayStr();
   const end = addDaysToDateStr(today, 6);
   const evs = events.filter(e => {
-    if(e.isCancelled) return false;
+    if(e.isCancelled || e.audience === 'hk') return false;   // HK-events gaan nie na die groep nie
     const endC = (e.isPeriod && e.endDate) ? e.endDate : e.date;
     return endC >= today && e.date <= end && (activePortfolio === 'all' || getPorts(e).includes(activePortfolio));
   }).sort((a,b)=> sortKey(a).localeCompare(sortKey(b)));
   if(evs.length === 0){ showToast('Niks op die kalender vir die volgende 7 dae nie'); return; }
-  const pf = activePortfolio !== 'all' ? ` (${PORTFOLIOS[activePortfolio].label})` : '';
-  let text = `*Hierdie week by Hennops*${pf} 📅\n${formatShortDate(today)} – ${formatShortDate(end)}\n`;
-  evs.forEach(e=>{
-    const p = parseDate(e.date);
-    const when = (e.isPeriod && e.endDate)
-      ? `${formatShortDate(e.date)}–${formatShortDate(e.endDate)}`
-      : `${AF_DAE_KORT[p.wd]} ${p.d} ${AF_MAANDE_KORT[p.m-1]}${e.time ? ' '+e.time : ''}`;
-    const em = getPorts(e).map(k=>PORTFOLIOS[k].emoji).join('');
-    text += `\n• ${when} — ${e.title}${e.location ? ' 📍'+e.location : ''}${em ? ' '+em : ''}`;
+  const pf = activePortfolio !== 'all' ? ` · ${PORTFOLIOS[activePortfolio].label}` : '';
+  let text = `${WA_KOP}\n*Hierdie week${pf}*\n_${formatShortDate(today)} – ${formatShortDate(end)}_\n`;
+  const lopend = evs.filter(e=>e.isPeriod && e.endDate && e.date <= today);
+  if(lopend.length) text += `\n🗓 *Die hele week*\n` + lopend.map(e=>`• ${e.title} (tot ${formatShortDate(e.endDate)})`).join('\n') + '\n';
+  const perDag = {};
+  evs.filter(e=>!lopend.includes(e)).forEach(e=>{ (perDag[e.date] = perDag[e.date] || []).push(e); });
+  Object.keys(perDag).sort().forEach(d=>{
+    const p = parseDate(d);
+    text += `\n*${AF_DAE[p.wd]} ${p.d} ${AF_MAANDE_KORT[p.m-1]}*\n` + perDag[d].map(e=>`• ${e.time ? e.time + ' ' : ''}${e.title}${e.isPeriod && e.endDate ? ' (tot ' + formatShortDate(e.endDate) + ')' : ''}${e.location ? ' · 📍' + e.location : ''}${e.verpl ? ' ❗' : ''}`).join('\n') + '\n';
   });
-  text += `\n\nKalender: ${location.href.split('#')[0]}`;
+  text += `\n❗ = verpligtend\n📲 Volle kalender: ${waLink()}`;
   window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
 }
 
@@ -1638,6 +1690,10 @@ function todayBoxHtml(){
 }
 
 // ---------- FIREBASE ----------
+// Die laaste events word op die foon onthou, sodat die kalender ook sonder sein oopmaak.
+// Events "net vir die HK" (audience 'hk') wys net vir die HK. shortcut: die data self is nog leesbaar vir almal; skuif dit na 'n eie pad as dit geheim moet wees.
+let _rawEvents = [];
+function stelEvents(){ events = _rawEvents.filter(e=>e && (e.audience !== 'hk' || unlocked)); }
 function initApp(){
   if(!db){
     firebaseError = firebaseError || 'Firebase kon nie begin nie.';
@@ -1648,14 +1704,18 @@ function initApp(){
     return;
   }
 
+  try{ const c = JSON.parse(lsGet('hennops-events') || 'null'); if(Array.isArray(c) && c.length){ _rawEvents = c; stelEvents(); loading = false; liveBadge.innerHTML = `Laai…`; render(); } }catch(e){}
   // As niks binne 10 sekondes terugkom nie (swak sein / vliegtuig-modus), wys 'n vriendelike boodskap.
   setTimeout(()=>{
     if(!connected && loading){ slowConnection = true; loading = false; liveBadge.innerHTML = `⚠️ Geen verbinding`; render(); }
+    else if(!connected){ liveBadge.innerHTML = `⚠️ Geen sein · laaste kopie`; }
   }, 10000);
 
   onValue(ref(db,'events'), (snapshot)=>{
     const val = snapshot.val();
-    events = val ? Object.values(val) : [];
+    _rawEvents = val ? Object.values(val) : [];
+    stelEvents();
+    lsSet('hennops-events', JSON.stringify(_rawEvents));
     loading = false;
     connected = true;
     slowConnection = false;
@@ -1769,7 +1829,7 @@ function cardHtml(e, today){
       ${e.notes ? `<div class="event-notes">${escapeHtml(e.notes)}</div>` : ''}
       <div class="card-actions">
         <button class="link-btn" data-act="evopen" data-id="${e.id}">Meer ›</button>
-        ${canRsvp ? `<button class="link-btn ${iGo?'on':''}" data-act="rsvp" data-id="${e.id}">${iGo?'✋ Ek gaan ✓':'✋ Ek gaan'}${rsCount?` (${rsCount})`:''}</button>` : ''}
+        ${canRsvp ? `<button class="link-btn ${iGo?'on':''}" data-act="rsvp" data-id="${e.id}">${iGo?'Jy gaan ✓':'Ek gaan'}${rsCount?`<i class="rs-n">${rsCount}</i>`:''}</button>` : ''}
         ${unlocked ? `<button class="link-btn" data-share-event="${e.id}">↗ Deel</button>` : ''}
       </div>
       ${unlocked && rsCount ? `<div class="event-notes" style="margin-top:2px">Gaan: ${Object.values(rs).map(x=>escapeHtml(x.name||'(sonder naam)')).join(', ')}</div>` : ''}
@@ -1972,7 +2032,7 @@ function greetHtml(){
 }
 
 // ===== Fase 1: nuwe Tuis =====
-const SYMDEFS = "<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\"><defs><symbol id=\"i-tuis\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 11 12 4l8.5 7M5.5 9.5V20h5v-5.5h3V20h5V9.5\"/></symbol><symbol id=\"i-kal\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"15\" rx=\"3\"/><path d=\"M4 10h16M8 3v4M16 3v4\"/><circle cx=\"9\" cy=\"14.5\" r=\".9\" fill=\"currentColor\"/><circle cx=\"13\" cy=\"14.5\" r=\".9\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"14.5\" r=\".9\" fill=\"currentColor\"/></symbol><symbol id=\"i-huis\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7.5 6.5C4 6 2.5 10 3.5 13.5c.8 2.7 3 3.3 4.2 1.7M16.5 6.5c3.5-.5 5 3.5 4 7-.8 2.7-3 3.3-4.200 1.700M8 6c2.5-1.500 5.500-1.500 8 0v6c0 3-.8 5-2 7.200-.7 1.300-1.900 1.300-2.600 0C10.200 17 8 15 8 12Z\"/><circle cx=\"10.300\" cy=\"10\" r=\".8\" fill=\"currentColor\"/><circle cx=\"13.700\" cy=\"10\" r=\".8\" fill=\"currentColor\"/></symbol><symbol id=\"i-ek\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4.500 20c0-4.500 3.500-7 7.500-7s7.500 2.500 7.500 7\"/></symbol><symbol id=\"i-sport\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 4h8v6c0 2.500-1.700 4-4 4s-4-1.500-4-4ZM8 6H5c0 3 1 4 3 4M16 6h3c0 3-1 4-3 4M12 14v4M8.500 20h7M9.500 18h5\"/></symbol><symbol id=\"i-sosiaal\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v4.500M12 16.500V21M3 12h4.500M16.500 12H21M5.800 5.800l3 3M15.200 15.200l3 3M18.200 5.800l-3 3M8.800 15.200l-3 3\"/><circle cx=\"12\" cy=\"12\" r=\"1.500\"/></symbol><symbol id=\"i-zoek\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\"><circle cx=\"10.500\" cy=\"10.500\" r=\"6\"/><path d=\"M15 15l5 5\"/></symbol><symbol id=\"i-mense\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"9\" r=\"2.4\"/><path d=\"M3.500 19c.4-3.200 2.700-5 5.500-5s5.100 1.800 5.500 5M15 14.400c2.700-.4 5 1 5.500 4.600\"/></symbol><symbol id=\"i-foto\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8h3l1.500-2.500h7L17 8h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.500\"/></symbol><symbol id=\"i-ster\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1.100 5.800L12 16.700l-5.300 2.900 1.100-5.800L3.500 9.700l5.900-.8z\"/></symbol><symbol id=\"i-kuns\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3C7 3 3 7 3 12s4 9 9 9c2 0 2.600-1.600 1.600-2.600s-.4-2.400 1.100-2.400H17c2.500 0 4-1.500 4-4 0-5-4-9-9-9Z\"/><circle cx=\"8\" cy=\"11.500\" r=\"1\" fill=\"currentColor\"/><circle cx=\"11\" cy=\"7.500\" r=\"1\" fill=\"currentColor\"/><circle cx=\"15.500\" cy=\"8.500\" r=\"1\" fill=\"currentColor\"/></symbol><symbol id=\"i-gem\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"7\" r=\"2.600\"/><circle cx=\"5.500\" cy=\"10\" r=\"2.100\"/><circle cx=\"18.500\" cy=\"10\" r=\"2.100\"/><path d=\"M7.500 20c0-3.500 2-6 4.500-6s4.500 2.500 4.500 6M1.800 18.500c0-2.500 1.700-4 3.700-4M22.200 18.500c0-2.500-1.700-4-3.700-4\"/></symbol><symbol id=\"i-poot\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"5.500\" cy=\"10.500\" r=\"1.900\"/><circle cx=\"9.500\" cy=\"6.500\" r=\"1.900\"/><circle cx=\"14.500\" cy=\"6.500\" r=\"1.900\"/><circle cx=\"18.500\" cy=\"10.500\" r=\"1.900\"/><path d=\"M12 12c3.500 0 5.500 3 5.500 5 0 2-2 2-5.500 1-3.500 1-5.500 1-5.500-1 0-2 2-5 5.500-5Z\"/></symbol><symbol id=\"i-bell\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 17v-6a6 6 0 0 1 12 0v6l2 2H4ZM10 21.500h4\"/></symbol><symbol id=\"i-wifi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 9c6-5.500 14-5.500 20 0M5 12.500c4-3.500 10-3.500 14 0M8.500 16c2-1.500 5-1.500 7 0\"/><circle cx=\"12\" cy=\"19.500\" r=\"1\" fill=\"currentColor\"/></symbol><symbol id=\"i-plek\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21C7 15 5 12 5 9a7 7 0 0 1 14 0c0 3-2 6-7 12Z\"/><circle cx=\"12\" cy=\"9\" r=\"2.500\"/></symbol><symbol id=\"i-nood\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 20 6v6c0 4.500-3.500 7.500-8 9-4.500-1.500-8-4.500-8-9V6Z\"/><path d=\"M12 8.500v6M9 11.500h6\"/></symbol><symbol id=\"i-eerste\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21V11M12 11c0-4-3-6-7-6 0 4 3 6 7 6ZM12 14c0-3.500 3-5.500 7-5.500 0 3.500-3 5.500-7 5.500Z\"/></symbol><symbol id=\"i-lied\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18V6l10-2v12\"/><circle cx=\"6.500\" cy=\"18\" r=\"2.500\"/><circle cx=\"16.500\" cy=\"16\" r=\"2.500\"/></symbol><symbol id=\"i-leiers\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 18 3 7l5.500 4L12 5l3.500 6L21 7l-1 11ZM5 21h14\"/></symbol><symbol id=\"i-kamer\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 21V4h10v17M4 21h16\"/><circle cx=\"14\" cy=\"12.500\" r=\".9\" fill=\"currentColor\"/></symbol><symbol id=\"i-herstel\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.500 6.500a4 4 0 0 0-4.500 5L4 17.500A2 2 0 0 0 6.500 20l6-6a4 4 0 0 0 5-4.500L15 12l-3-3Z\"/></symbol><symbol id=\"i-vers\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2ZM5 18a2 2 0 0 1 2-2h12M12 7v6M9.500 9.500h5\"/></symbol><symbol id=\"i-weer\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800\"/></symbol><symbol id=\"i-tetra\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 21 19H3ZM12 3v16M7.500 11h9\"/></symbol><symbol id=\"i-forte\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2 5 14h6l-1 8 9-13h-6Z\"/></symbol><symbol id=\"i-sesmyl\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2.500 20 7v10l-8 4.500L4 17V7ZM12 8v8M8.500 10l7 4M15.500 10l-7 4\"/></symbol><symbol id=\"i-pyl\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></symbol><symbol id=\"i-kaart\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2ZM9 4v14M15 6v14\"/></symbol><symbol id=\"i-akademia\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 9l10-5 10 5-10 5ZM6 11v5c0 1.500 3 3 6 3s6-1.500 6-3v-5M22 9v6\"/></symbol><symbol id=\"i-tel\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z\"/></symbol><symbol id=\"i-tradisie\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6ZM6 3v18M10 8h5M10 12h5\"/></symbol><symbol id=\"i-filter\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16M7 12h10M10 18h4\"/></symbol><symbol id=\"eleph\" viewBox=\"0 0 320 220\"><g fill=\"currentColor\"><path d=\"M40 112C36 74 70 56 118 56C160 56 190 62 208 78C216 90 216 110 214 132C212 152 200 160 184 160L84 160C58 160 42 140 40 112Z\"/><path d=\"M196 74C196 40 236 30 262 46C284 60 286 92 274 112L252 134L214 128C202 118 196 98 196 74Z\"/><path d=\"M258 100C286 100 304 124 298 150C294 166 280 168 276 158C282 150 284 142 278 134C270 124 256 124 250 112Z\"/><path d=\"M52 138H92C96 138 98 144 98 150L96 194C96 202 92 206 86 206H64C58 206 52 202 52 196Z\"/><path d=\"M106 142H140L142 194C142 202 138 206 132 206H116C110 206 106 202 106 196Z\"/><path d=\"M150 142H184L186 194C186 202 182 206 176 206H160C154 206 150 202 150 196Z\"/><path d=\"M188 138H214L220 192C220 202 216 206 208 206H196C190 206 188 202 188 196Z\"/><path d=\"M42 96C26 110 24 138 34 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M34 160l-6 14M34 160l1 16M34 160l8 13\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><path d=\"M52 138C60 164 90 160 150 160C190 160 206 156 214 132L214 150C212 160 200 160 184 160L84 160C60 160 48 150 52 138Z\" fill=\"#000\" fill-opacity=\".16\"/><path d=\"M200 56C156 40 128 88 146 134C158 160 202 150 218 112C224 90 218 66 200 56Z\" fill=\"currentColor\" stroke=\"#FBF6EC\" stroke-opacity=\".5\" stroke-width=\"3\"/><path d=\"M196 72C170 72 160 104 170 128C190 136 208 118 210 96C210 86 204 76 196 72Z\" fill=\"#FBF6EC\" fill-opacity=\".16\"/><path d=\"M262 108C278 114 292 126 296 142C286 134 274 126 258 122Z\" fill=\"#FBF6EC\"/><circle cx=\"252\" cy=\"68\" r=\"3.600\" fill=\"#FBF6EC\"/><path d=\"M264 124C270 134 272 146 268 156\" fill=\"none\" stroke=\"#FBF6EC\" stroke-opacity=\".28\" stroke-width=\"2.500\" stroke-linecap=\"round\"/></symbol><filter id=\"torn\" x=\"-5%\" y=\"-5%\" width=\"110%\" height=\"110%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"3\" seed=\"7\" result=\"n\"/><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"8\"/></filter><filter id=\"torn2\" x=\"-5%\" y=\"-5%\" width=\"110%\" height=\"110%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.06\" numOctaves=\"3\" seed=\"3\" result=\"n\"/><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"5\"/></filter><filter id=\"grain\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.9\" numOctaves=\"2\" seed=\"2\"/><feColorMatrix values=\"0 0 0 0 0.2  0 0 0 0 0.16  0 0 0 0 0.12  0 0 0 0.55 0\"/></filter><symbol id=\"i-plus\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14M5 12h14\"/></symbol><symbol id=\"i-edit\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"M13.5 6.5l4 4\"/></symbol><symbol id=\"i-bin\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 11v6M14 11v6\"/></symbol><symbol id=\"i-check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></symbol><symbol id=\"i-close\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></symbol><symbol id=\"i-doc\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 3h7l4 4v14H7z\"/><path d=\"M14 3v4h4M10 12h5M10 16h5\"/></symbol><symbol id=\"i-lock\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"11\" width=\"12\" height=\"9\" rx=\"2\"/><path d=\"M8.5 11V8a3.5 3.5 0 0 1 7 0v3\"/></symbol><symbol id=\"i-shield\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z\"/><path d=\"M9 12l2 2 4-4\"/></symbol><symbol id=\"i-sheet\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M4 9h16M4 14h16M10 4v16\"/></symbol><symbol id=\"i-chart\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4v16h16\"/><path d=\"M8 16v-5M12 16V8M16 16v-3\"/></symbol><symbol id=\"i-qr\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z\"/><path d=\"M14 14h3v3M20 14v6h-4M14 20v-.01\"/></symbol><symbol id=\"i-camera\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8h3l2-3h6l2 3h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/></symbol><symbol id=\"i-mega\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 10v4h3l8 4V6L7 10z\"/><path d=\"M18 9c1.5 1 1.5 5 0 6\"/></symbol><symbol id=\"i-key\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"8\" cy=\"15\" r=\"3.5\"/><path d=\"M10.5 12.5L19 4M16 7l2.5 2.5\"/></symbol><symbol id=\"i-mail\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"6\" width=\"17\" height=\"12\" rx=\"2\"/><path d=\"M4 7l8 6 8-6\"/></symbol><symbol id=\"i-link\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/></symbol><symbol id=\"i-list\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01\"/></symbol><symbol id=\"i-clip\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"5\" width=\"12\" height=\"16\" rx=\"2\"/><path d=\"M9 5V4h6v1M9 11h6M9 15h4\"/></symbol><symbol id=\"i-gear\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/></symbol><symbol id=\"i-down\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14\"/></symbol><symbol id=\"i-up\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 15V4M7.5 8.5L12 4l4.5 4.5M5 20h14\"/></symbol><symbol id=\"i-eye\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6S2.5 12 2.5 12z\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/></symbol><symbol id=\"i-refresh\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 8a8 8 0 0 0-14-2L4 8M4 4v4h4M4 16a8 8 0 0 0 14 2l2-2M20 20v-4h-4\"/></symbol><symbol id=\"i-exit\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 4H5v16h5M14 8l4 4-4 4M18 12H9\"/></symbol><symbol id=\"i-heart\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.5 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z\"/></symbol><symbol id=\"i-flag\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 21V4M6 5h11l-2 4 2 4H6\"/></symbol><symbol id=\"i-bulb\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.8c.6.5 1 1.2 1 2V16h5v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z\"/></symbol><symbol id=\"i-hist\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 12a8.5 8.5 0 1 0 2.5-6M3.5 4v4.5H8M12 8v4l3 2\"/></symbol><symbol id=\"i-send\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12l16-8-6 16-3-7z\"/></symbol><symbol id=\"i-ban\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M6.5 6.5l11 11\"/></symbol><symbol id=\"i-cake\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 20h14v-7H5zM5 16c2 1.5 3.5 1.5 4.5 0s3-1.5 5 0 3.5 1.5 4.5 0M12 13V9.5M12 8c-.9-1 0-2.2 0-2.2s.9 1.2 0 2.2z\"/></symbol><symbol id=\"i-hulp\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.01\"/></symbol><symbol id=\"i-bus\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"4\" width=\"14\" height=\"13\" rx=\"3\"/><path d=\"M5 11h14M8 20v-3M16 20v-3M8.5 14h.01M15.5 14h.01\"/></symbol><symbol id=\"i-trophy2\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 4h8v6a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 14v4M9 20h6\"/></symbol><symbol id=\"i-swap\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h12l-3-3M17 17H5l3 3\"/></symbol><symbol id=\"i-userplus\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"10\" cy=\"8.5\" r=\"3.5\"/><path d=\"M3.5 20c.5-3.6 3-5.5 6.5-5.5s6 1.9 6.5 5.5M18 7v6M15 10h6\"/></symbol><symbol id=\"eleph2\" viewBox=\"0 0 320 220\"><g fill=\"currentColor\"><path d=\"M26 88C26 58 62 42 112 42C152 42 182 48 200 62L216 78L216 120C196 128 168 128 148 126L92 126C52 126 26 112 26 88Z\"/><path d=\"M184 62C186 26 214 10 242 16C266 22 276 44 274 68C272 90 262 108 254 124L228 130C204 124 188 100 184 62Z\"/><path d=\"M250 70C272 68 288 88 288 116C288 144 278 168 280 188C282 200 294 204 300 196C304 190 298 184 298 176C300 150 306 126 300 100C294 74 276 52 252 56Z\"/><path d=\"M198 44C158 32 136 70 146 114C150 134 168 146 180 130C190 116 210 104 212 82C214 62 210 50 198 44Z\"/><path d=\"M54 108L86 108L88 198C88 206 85 209 79 209L64 209C58 209 54 206 54 198Z\"/><path d=\"M88 112L120 112L122 198C122 206 119 209 113 209L99 209C93 209 89 206 89 198Z\"/><path d=\"M142 114L170 114L170 198C170 206 167 209 161 209L149 209C143 209 141 206 141 198Z\"/><path d=\"M172 112L202 112L203 198C203 206 200 209 194 209L180 209C174 209 171 206 171 198Z\"/></g><path d=\"M28 76C10 92 10 124 18 152M18 152l-5 10M18 152l5 10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M198 44C158 32 136 70 146 114C150 134 168 146 180 130C190 116 210 104 212 82C214 62 210 50 198 44Z\" fill=\"#000\" fill-opacity=\".14\"/><path d=\"M256 98C268 114 286 114 296 100\" fill=\"none\" stroke=\"#EFE5D3\" stroke-width=\"6\" stroke-linecap=\"round\"/></symbol><symbol id=\"i-back\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 5l-7 7 7 7\"/></symbol><symbol id=\"i-x\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></symbol><symbol id=\"i-klok\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/></symbol></defs></svg>";
+const SYMDEFS = "<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\"><defs><symbol id=\"i-tuis\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 11 12 4l8.5 7M5.5 9.5V20h5v-5.5h3V20h5V9.5\"/></symbol><symbol id=\"i-kal\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"15\" rx=\"3\"/><path d=\"M4 10h16M8 3v4M16 3v4\"/><circle cx=\"9\" cy=\"14.5\" r=\".9\" fill=\"currentColor\"/><circle cx=\"13\" cy=\"14.5\" r=\".9\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"14.5\" r=\".9\" fill=\"currentColor\"/></symbol><symbol id=\"i-huis\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7.5 6.5C4 6 2.5 10 3.5 13.5c.8 2.7 3 3.3 4.2 1.7M16.5 6.5c3.5-.5 5 3.5 4 7-.8 2.7-3 3.3-4.200 1.700M8 6c2.5-1.500 5.500-1.500 8 0v6c0 3-.8 5-2 7.200-.7 1.300-1.900 1.300-2.600 0C10.200 17 8 15 8 12Z\"/><circle cx=\"10.300\" cy=\"10\" r=\".8\" fill=\"currentColor\"/><circle cx=\"13.700\" cy=\"10\" r=\".8\" fill=\"currentColor\"/></symbol><symbol id=\"i-ek\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4.500 20c0-4.500 3.500-7 7.500-7s7.500 2.500 7.500 7\"/></symbol><symbol id=\"i-sport\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 4h8v6c0 2.500-1.700 4-4 4s-4-1.500-4-4ZM8 6H5c0 3 1 4 3 4M16 6h3c0 3-1 4-3 4M12 14v4M8.500 20h7M9.500 18h5\"/></symbol><symbol id=\"i-sosiaal\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v4.500M12 16.500V21M3 12h4.500M16.500 12H21M5.800 5.800l3 3M15.200 15.200l3 3M18.200 5.800l-3 3M8.800 15.200l-3 3\"/><circle cx=\"12\" cy=\"12\" r=\"1.500\"/></symbol><symbol id=\"i-zoek\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\"><circle cx=\"10.500\" cy=\"10.500\" r=\"6\"/><path d=\"M15 15l5 5\"/></symbol><symbol id=\"i-mense\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"9\" r=\"2.4\"/><path d=\"M3.500 19c.4-3.200 2.700-5 5.500-5s5.100 1.800 5.500 5M15 14.400c2.700-.4 5 1 5.500 4.600\"/></symbol><symbol id=\"i-foto\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8h3l1.500-2.500h7L17 8h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.500\"/></symbol><symbol id=\"i-ster\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1.100 5.800L12 16.700l-5.300 2.900 1.100-5.800L3.500 9.700l5.900-.8z\"/></symbol><symbol id=\"i-kuns\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3C7 3 3 7 3 12s4 9 9 9c2 0 2.600-1.600 1.600-2.600s-.4-2.400 1.100-2.400H17c2.500 0 4-1.500 4-4 0-5-4-9-9-9Z\"/><circle cx=\"8\" cy=\"11.500\" r=\"1\" fill=\"currentColor\"/><circle cx=\"11\" cy=\"7.500\" r=\"1\" fill=\"currentColor\"/><circle cx=\"15.500\" cy=\"8.500\" r=\"1\" fill=\"currentColor\"/></symbol><symbol id=\"i-gem\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"7\" r=\"2.600\"/><circle cx=\"5.500\" cy=\"10\" r=\"2.100\"/><circle cx=\"18.500\" cy=\"10\" r=\"2.100\"/><path d=\"M7.500 20c0-3.500 2-6 4.500-6s4.500 2.500 4.500 6M1.800 18.500c0-2.500 1.700-4 3.700-4M22.200 18.500c0-2.500-1.700-4-3.700-4\"/></symbol><symbol id=\"i-poot\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"5.500\" cy=\"10.500\" r=\"1.900\"/><circle cx=\"9.500\" cy=\"6.500\" r=\"1.900\"/><circle cx=\"14.500\" cy=\"6.500\" r=\"1.900\"/><circle cx=\"18.500\" cy=\"10.500\" r=\"1.900\"/><path d=\"M12 12c3.500 0 5.500 3 5.500 5 0 2-2 2-5.500 1-3.500 1-5.500 1-5.500-1 0-2 2-5 5.500-5Z\"/></symbol><symbol id=\"i-bell\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 17v-6a6 6 0 0 1 12 0v6l2 2H4ZM10 21.500h4\"/></symbol><symbol id=\"i-wifi\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 9c6-5.500 14-5.500 20 0M5 12.500c4-3.500 10-3.500 14 0M8.500 16c2-1.500 5-1.500 7 0\"/><circle cx=\"12\" cy=\"19.500\" r=\"1\" fill=\"currentColor\"/></symbol><symbol id=\"i-plek\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21C7 15 5 12 5 9a7 7 0 0 1 14 0c0 3-2 6-7 12Z\"/><circle cx=\"12\" cy=\"9\" r=\"2.500\"/></symbol><symbol id=\"i-nood\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 20 6v6c0 4.500-3.500 7.500-8 9-4.500-1.500-8-4.500-8-9V6Z\"/><path d=\"M12 8.500v6M9 11.500h6\"/></symbol><symbol id=\"i-eerste\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21V11M12 11c0-4-3-6-7-6 0 4 3 6 7 6ZM12 14c0-3.500 3-5.500 7-5.500 0 3.500-3 5.500-7 5.500Z\"/></symbol><symbol id=\"i-lied\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18V6l10-2v12\"/><circle cx=\"6.500\" cy=\"18\" r=\"2.500\"/><circle cx=\"16.500\" cy=\"16\" r=\"2.500\"/></symbol><symbol id=\"i-leiers\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 18 3 7l5.500 4L12 5l3.500 6L21 7l-1 11ZM5 21h14\"/></symbol><symbol id=\"i-kamer\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 21V4h10v17M4 21h16\"/><circle cx=\"14\" cy=\"12.500\" r=\".9\" fill=\"currentColor\"/></symbol><symbol id=\"i-herstel\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14.500 6.500a4 4 0 0 0-4.500 5L4 17.500A2 2 0 0 0 6.500 20l6-6a4 4 0 0 0 5-4.500L15 12l-3-3Z\"/></symbol><symbol id=\"i-vers\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2ZM5 18a2 2 0 0 1 2-2h12M12 7v6M9.500 9.500h5\"/></symbol><symbol id=\"i-weer\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800\"/></symbol><symbol id=\"i-tetra\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 21 19H3ZM12 3v16M7.500 11h9\"/></symbol><symbol id=\"i-forte\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2 5 14h6l-1 8 9-13h-6Z\"/></symbol><symbol id=\"i-sesmyl\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2.500 20 7v10l-8 4.500L4 17V7ZM12 8v8M8.500 10l7 4M15.500 10l-7 4\"/></symbol><symbol id=\"i-pyl\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></symbol><symbol id=\"i-kaart\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2ZM9 4v14M15 6v14\"/></symbol><symbol id=\"i-akademia\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 9l10-5 10 5-10 5ZM6 11v5c0 1.500 3 3 6 3s6-1.500 6-3v-5M22 9v6\"/></symbol><symbol id=\"i-tel\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z\"/></symbol><symbol id=\"i-tradisie\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6ZM6 3v18M10 8h5M10 12h5\"/></symbol><symbol id=\"i-filter\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16M7 12h10M10 18h4\"/></symbol><symbol id=\"eleph\" viewBox=\"0 0 320 220\"><g fill=\"currentColor\"><path d=\"M40 112C36 74 70 56 118 56C160 56 190 62 208 78C216 90 216 110 214 132C212 152 200 160 184 160L84 160C58 160 42 140 40 112Z\"/><path d=\"M196 74C196 40 236 30 262 46C284 60 286 92 274 112L252 134L214 128C202 118 196 98 196 74Z\"/><path d=\"M258 100C286 100 304 124 298 150C294 166 280 168 276 158C282 150 284 142 278 134C270 124 256 124 250 112Z\"/><path d=\"M52 138H92C96 138 98 144 98 150L96 194C96 202 92 206 86 206H64C58 206 52 202 52 196Z\"/><path d=\"M106 142H140L142 194C142 202 138 206 132 206H116C110 206 106 202 106 196Z\"/><path d=\"M150 142H184L186 194C186 202 182 206 176 206H160C154 206 150 202 150 196Z\"/><path d=\"M188 138H214L220 192C220 202 216 206 208 206H196C190 206 188 202 188 196Z\"/><path d=\"M42 96C26 110 24 138 34 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M34 160l-6 14M34 160l1 16M34 160l8 13\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><path d=\"M52 138C60 164 90 160 150 160C190 160 206 156 214 132L214 150C212 160 200 160 184 160L84 160C60 160 48 150 52 138Z\" fill=\"#000\" fill-opacity=\".16\"/><path d=\"M200 56C156 40 128 88 146 134C158 160 202 150 218 112C224 90 218 66 200 56Z\" fill=\"currentColor\" stroke=\"#FBF6EC\" stroke-opacity=\".5\" stroke-width=\"3\"/><path d=\"M196 72C170 72 160 104 170 128C190 136 208 118 210 96C210 86 204 76 196 72Z\" fill=\"#FBF6EC\" fill-opacity=\".16\"/><path d=\"M262 108C278 114 292 126 296 142C286 134 274 126 258 122Z\" fill=\"#FBF6EC\"/><circle cx=\"252\" cy=\"68\" r=\"3.600\" fill=\"#FBF6EC\"/><path d=\"M264 124C270 134 272 146 268 156\" fill=\"none\" stroke=\"#FBF6EC\" stroke-opacity=\".28\" stroke-width=\"2.500\" stroke-linecap=\"round\"/></symbol><filter id=\"torn\" x=\"-5%\" y=\"-5%\" width=\"110%\" height=\"110%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"3\" seed=\"7\" result=\"n\"/><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"8\"/></filter><filter id=\"torn2\" x=\"-5%\" y=\"-5%\" width=\"110%\" height=\"110%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.06\" numOctaves=\"3\" seed=\"3\" result=\"n\"/><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"5\"/></filter><filter id=\"grain\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.9\" numOctaves=\"2\" seed=\"2\"/><feColorMatrix values=\"0 0 0 0 0.2  0 0 0 0 0.16  0 0 0 0 0.12  0 0 0 0.55 0\"/></filter><symbol id=\"i-plus\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14M5 12h14\"/></symbol><symbol id=\"i-edit\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"M13.5 6.5l4 4\"/></symbol><symbol id=\"i-bin\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 11v6M14 11v6\"/></symbol><symbol id=\"i-check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></symbol><symbol id=\"i-close\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></symbol><symbol id=\"i-doc\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 3h7l4 4v14H7z\"/><path d=\"M14 3v4h4M10 12h5M10 16h5\"/></symbol><symbol id=\"i-lock\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"11\" width=\"12\" height=\"9\" rx=\"2\"/><path d=\"M8.5 11V8a3.5 3.5 0 0 1 7 0v3\"/></symbol><symbol id=\"i-shield\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z\"/><path d=\"M9 12l2 2 4-4\"/></symbol><symbol id=\"i-sheet\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M4 9h16M4 14h16M10 4v16\"/></symbol><symbol id=\"i-chart\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4v16h16\"/><path d=\"M8 16v-5M12 16V8M16 16v-3\"/></symbol><symbol id=\"i-qr\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z\"/><path d=\"M14 14h3v3M20 14v6h-4M14 20v-.01\"/></symbol><symbol id=\"i-camera\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8h3l2-3h6l2 3h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/></symbol><symbol id=\"i-mega\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 10v4h3l8 4V6L7 10z\"/><path d=\"M18 9c1.5 1 1.5 5 0 6\"/></symbol><symbol id=\"i-key\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"8\" cy=\"15\" r=\"3.5\"/><path d=\"M10.5 12.5L19 4M16 7l2.5 2.5\"/></symbol><symbol id=\"i-mail\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"6\" width=\"17\" height=\"12\" rx=\"2\"/><path d=\"M4 7l8 6 8-6\"/></symbol><symbol id=\"i-link\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/></symbol><symbol id=\"i-list\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01\"/></symbol><symbol id=\"i-clip\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"5\" width=\"12\" height=\"16\" rx=\"2\"/><path d=\"M9 5V4h6v1M9 11h6M9 15h4\"/></symbol><symbol id=\"i-gear\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/></symbol><symbol id=\"i-down\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14\"/></symbol><symbol id=\"i-up\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 15V4M7.5 8.5L12 4l4.5 4.5M5 20h14\"/></symbol><symbol id=\"i-eye\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6S2.5 12 2.5 12z\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/></symbol><symbol id=\"i-refresh\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 8a8 8 0 0 0-14-2L4 8M4 4v4h4M4 16a8 8 0 0 0 14 2l2-2M20 20v-4h-4\"/></symbol><symbol id=\"i-exit\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 4H5v16h5M14 8l4 4-4 4M18 12H9\"/></symbol><symbol id=\"i-heart\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.5 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z\"/></symbol><symbol id=\"i-flag\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 21V4M6 5h11l-2 4 2 4H6\"/></symbol><symbol id=\"i-bulb\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.8c.6.5 1 1.2 1 2V16h5v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z\"/></symbol><symbol id=\"i-hist\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 12a8.5 8.5 0 1 0 2.5-6M3.5 4v4.5H8M12 8v4l3 2\"/></symbol><symbol id=\"i-send\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12l16-8-6 16-3-7z\"/></symbol><symbol id=\"i-ban\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M6.5 6.5l11 11\"/></symbol><symbol id=\"i-cake\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 20h14v-7H5zM5 16c2 1.5 3.5 1.5 4.5 0s3-1.5 5 0 3.5 1.5 4.5 0M12 13V9.5M12 8c-.9-1 0-2.2 0-2.2s.9 1.2 0 2.2z\"/></symbol><symbol id=\"i-hulp\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.01\"/></symbol><symbol id=\"i-bus\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"4\" width=\"14\" height=\"13\" rx=\"3\"/><path d=\"M5 11h14M8 20v-3M16 20v-3M8.5 14h.01M15.5 14h.01\"/></symbol><symbol id=\"i-trophy2\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 4h8v6a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 14v4M9 20h6\"/></symbol><symbol id=\"i-swap\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h12l-3-3M17 17H5l3 3\"/></symbol><symbol id=\"i-userplus\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"10\" cy=\"8.5\" r=\"3.5\"/><path d=\"M3.5 20c.5-3.6 3-5.5 6.5-5.5s6 1.9 6.5 5.5M18 7v6M15 10h6\"/></symbol><symbol id=\"eleph2\" viewBox=\"0 0 320 220\"><g fill=\"currentColor\"><path d=\"M26 88C26 58 62 42 112 42C152 42 182 48 200 62L216 78L216 120C196 128 168 128 148 126L92 126C52 126 26 112 26 88Z\"/><path d=\"M184 62C186 26 214 10 242 16C266 22 276 44 274 68C272 90 262 108 254 124L228 130C204 124 188 100 184 62Z\"/><path d=\"M250 70C272 68 288 88 288 116C288 144 278 168 280 188C282 200 294 204 300 196C304 190 298 184 298 176C300 150 306 126 300 100C294 74 276 52 252 56Z\"/><path d=\"M198 44C158 32 136 70 146 114C150 134 168 146 180 130C190 116 210 104 212 82C214 62 210 50 198 44Z\"/><path d=\"M54 108L86 108L88 198C88 206 85 209 79 209L64 209C58 209 54 206 54 198Z\"/><path d=\"M88 112L120 112L122 198C122 206 119 209 113 209L99 209C93 209 89 206 89 198Z\"/><path d=\"M142 114L170 114L170 198C170 206 167 209 161 209L149 209C143 209 141 206 141 198Z\"/><path d=\"M172 112L202 112L203 198C203 206 200 209 194 209L180 209C174 209 171 206 171 198Z\"/></g><path d=\"M28 76C10 92 10 124 18 152M18 152l-5 10M18 152l5 10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M198 44C158 32 136 70 146 114C150 134 168 146 180 130C190 116 210 104 212 82C214 62 210 50 198 44Z\" fill=\"#000\" fill-opacity=\".14\"/><path d=\"M256 98C268 114 286 114 296 100\" fill=\"none\" stroke=\"#EFE5D3\" stroke-width=\"6\" stroke-linecap=\"round\"/></symbol><symbol id=\"i-back\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 5l-7 7 7 7\"/></symbol><symbol id=\"i-x\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></symbol><symbol id=\"i-klok\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/></symbol><symbol id=\"i-kruis\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v18M6.5 8.5h11\"/></symbol><symbol id=\"i-argief\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"4\" width=\"17\" height=\"5\" rx=\"1.5\"/><path d=\"M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9M10 13h4\"/></symbol></defs></svg>";
 const HERO_INK = Array(12).fill('#FBF8F2');   // teks op die groepfoto is altyd lig
 const WHEEL = "<svg viewBox=\"0 0 360 360\" role=\"group\" aria-label=\"Die vier hoof-portefeuljes\"><circle cx=\"180\" cy=\"180\" r=\"174\" fill=\"none\" stroke=\"#975F45\" stroke-opacity=\".45\" stroke-dasharray=\"2 7\" stroke-linecap=\"round\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"180\" r=\"166\" fill=\"#EFE5D3\"/><g class=\"wseg\" role=\"button\" tabindex=\"0\" data-act=\"wheel\" data-k=\"sport\" aria-label=\"Sport\"><path d=\"M137.1 135.3L70.6 66.0A158 158 0 0 1 289.4 66.0L222.9 135.3A62 62 0 0 0 137.1 135.3Z\" fill=\"#975F45\"/><use href=\"#i-sport\" x=\"167\" y=\"50\" width=\"26\" height=\"26\" style=\"color:#FBF6EC\"/><text x=\"180\" y=\"98\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#FBF6EC\">Sport</text><text data-wc=\"sport\" x=\"180\" y=\"112\" text-anchor=\"middle\" font-size=\"11\" fill=\"#FBF6EC\" fill-opacity=\".85\"></text></g><g class=\"wseg\" role=\"button\" tabindex=\"0\" data-act=\"wheel\" data-k=\"sosiaal\" aria-label=\"Sosiaal\"><path d=\"M224.7 137.1L294.0 70.6A158 158 0 0 1 294.0 289.4L224.7 222.9A62 62 0 0 0 224.7 137.1Z\" fill=\"#B4501E\"/><use href=\"#i-sosiaal\" x=\"279\" y=\"162\" width=\"26\" height=\"26\" style=\"color:#FBF6EC\"/><text x=\"292\" y=\"210\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#FBF6EC\">Sosiaal</text><text data-wc=\"sosiaal\" x=\"292\" y=\"224\" text-anchor=\"middle\" font-size=\"11\" fill=\"#FBF6EC\" fill-opacity=\".85\"></text></g><g class=\"wseg\" role=\"button\" tabindex=\"0\" data-act=\"wheel\" data-k=\"kultuur\" aria-label=\"Kuns en Kultuur\"><path d=\"M222.9 224.7L289.4 294.0A158 158 0 0 1 70.6 294.0L137.1 224.7A62 62 0 0 0 222.9 224.7Z\" fill=\"#758378\"/><g transform=\"translate(0,-14)\"><use href=\"#i-kuns\" x=\"167\" y=\"274\" width=\"26\" height=\"26\" style=\"color:#FBF6EC\"/><text x=\"180\" y=\"314\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#FBF6EC\">Kuns en</text><text x=\"180\" y=\"328\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#FBF6EC\">Kultuur</text><text data-wc=\"kultuur\" x=\"180\" y=\"346\" text-anchor=\"middle\" font-size=\"11\" fill=\"#FBF6EC\" fill-opacity=\".85\"></text></g></g><g class=\"wseg\" role=\"button\" tabindex=\"0\" data-act=\"wheel\" data-k=\"gemeenskap\" aria-label=\"Gemeenskap\"><path d=\"M135.3 222.9L66.0 289.4A158 158 0 0 1 66.0 70.6L135.3 137.1A62 62 0 0 0 135.3 222.9Z\" fill=\"#4B6F66\"/><use href=\"#i-gem\" x=\"55\" y=\"162\" width=\"26\" height=\"26\" style=\"color:#FBF6EC\"/><text x=\"68\" y=\"210\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"800\" fill=\"#FBF6EC\">Gemeenskap</text><text data-wc=\"gemeenskap\" x=\"68\" y=\"224\" text-anchor=\"middle\" font-size=\"11\" fill=\"#FBF6EC\" fill-opacity=\".85\"></text></g><circle cx=\"180\" cy=\"180\" r=\"56\" fill=\"#FBF6EC\"/><use href=\"#eleph\" x=\"146\" y=\"152\" width=\"68\" height=\"47\" style=\"color:#8A6347\"/><text x=\"180\" y=\"218\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"800\" fill=\"#174450\">HENNOPS</text></svg>";
 document.body.insertAdjacentHTML('afterbegin', SYMDEFS);
@@ -2047,7 +2107,7 @@ function t2WeekHtml(){
 }
 
 // ===== Simbole in plaas van emojis =====
-const EMO = {'🏠':'kamer','🛏':'kamer','🔧':'herstel','🛠':'herstel','📶':'wifi','📍':'plek','📌':'plek','⛺':'plek','🚨':'nood','🌱':'eerste','🐘':'poot','🐾':'poot','🌿':'tradisie','🎶':'lied','🎵':'lied','👥':'leiers','👤':'ek','🧭':'pyl','↗':'pyl','⚽':'sport','🏆':'sport','🏉':'sport','📣':'bell','🔔':'bell','🤝':'gem','🎭':'kuns','🎨':'kuns','🎉':'sosiaal','📖':'vers','🗓':'kal','📅':'kal','🕐':'klok','⏰':'klok','🔍':'filter','📚':'akademia','🎓':'akademia','☀':'weer','🌤':'weer','⛈':'weer','🌦':'weer','🌧':'weer','☁':'weer','❄':'weer','🌫':'weer','ℹ':'tradisie','⚙':'herstel','🖼':'kaart','💭':'bell','💬':'bell','✏':'herstel','✓':'tel','🎒':'akademia','🐥':'eerste','🫂':'mense','🧾':'kaart','📊':'tel','🔎':'zoek','📷':'foto','⭐':'ster','🏛':'tuis','📰':'doc'};
+const EMO = {'✝':'kruis','🗄':'argief','🏠':'kamer','🛏':'kamer','🔧':'herstel','🛠':'herstel','📶':'wifi','📍':'plek','📌':'plek','⛺':'plek','🚨':'nood','🌱':'eerste','🐘':'poot','🐾':'poot','🌿':'tradisie','🎶':'lied','🎵':'lied','👥':'leiers','👤':'ek','🧭':'pyl','↗':'pyl','⚽':'sport','🏆':'sport','🏉':'sport','📣':'bell','🔔':'bell','🤝':'gem','🎭':'kuns','🎨':'kuns','🎉':'sosiaal','📖':'vers','🗓':'kal','📅':'kal','🕐':'klok','⏰':'klok','🔍':'filter','📚':'akademia','🎓':'akademia','☀':'weer','🌤':'weer','⛈':'weer','🌦':'weer','🌧':'weer','☁':'weer','❄':'weer','🌫':'weer','ℹ':'tradisie','⚙':'herstel','🖼':'kaart','💭':'bell','💬':'bell','✏':'herstel','✓':'tel','🎒':'akademia','🐥':'eerste','🫂':'mense','🧾':'kaart','📊':'tel','🔎':'zoek','📷':'foto','⭐':'ster','🏛':'tuis','📰':'doc'};
 const EMO_RE = /(?:\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*|[\u2600-\u27BF]\uFE0F?)\s?/gu;
 function emoSwap(root){
   if(!root) return;
@@ -2097,7 +2157,7 @@ function autoIcons(root){
     const lead = el.firstElementChild;
     if(tile && k && lead && lead.classList.contains('emi')) lead.remove();
     else if(tile && !k && lead && lead.classList.contains('emi')){ lead.classList.add('ai','ait'); return; }
-    if(el.querySelector('svg,.emi,.ic,.pt,.ai')) return;
+    if(el.querySelector('svg,img,.emi,.ic,.pt,.ai,.gp')) return;   // het reeds 'n ikoon of foto
     if(!k && tile) k = 'doc';   // elke teël kry 'n ikoon, sodat die lys netjies in een lyn staan
     if(!k){ AI_MISS.push(txt.trim().slice(0,40)); return; }
     const sp = document.createElement('span'); sp.className = 'ai' + (tile ? ' ait' : ''); sp.setAttribute('aria-hidden','true');
@@ -2531,8 +2591,11 @@ function changeMyPhoto(){
 // --- Ons leiers ---
 function openLeiers(){
   const l = Object.entries(leiers || {}).map(([id,x])=>({ id, ...x })).sort((a,b)=>(a.o||99) - (b.o||99) || a.naam.localeCompare(b.naam));
-  const grp = {}; l.forEach(x=>{ (grp[x.grp || 'Ander'] = grp[x.grp || 'Ander'] || []).push(x); });
-  modalBody.innerHTML = `${nwHero('Huis Hennops', 'Ons leiers')}${l.length ? Object.entries(grp).map(([g, xs])=>`<div class="sec-h" style="margin-top:12px">${escapeHtml(g)}</div><div class="leiers">${xs.map(x=>`<${unlocked ? 'button data-act="leieredit" data-id="' + x.id + '"' : 'div'} class="leier">${x.foto ? `<img src="${x.foto}" alt="">` : `<span class="avp avi">${escapeHtml((x.naam||'?')[0])}</span>`}<b>${escapeHtml(x.naam)}</b><small>${escapeHtml(x.rol || '')}</small></${unlocked ? 'button' : 'div'}>`).join('')}</div>`).join('') : '<p class="hint">Die HK voeg die leiers binnekort by.</p>'}<div class="modal-actions">${unlocked ? `<button class="btn btn-secondary" data-act="leiernew">Voeg 'n leier by</button>` : ''}<button class="btn btn-primary" data-act="mclose">Toe</button></div>`; openModal();
+  const GORDE = ['Koshuispa en personeel','Prim en Onderprim','HK','Gangleiers','Ander'];   // Koshuispa, dan Prim, Onderprim, dan die HK
+  const rang = x => /onder/i.test(x.rol || '') ? 1 : /prim|\bpa\b|koshuispa/i.test(x.rol || '') ? 0 : 2;
+  const grp = {}; l.sort((a,b)=>rang(a) - rang(b)).forEach(x=>{ (grp[x.grp || 'Ander'] = grp[x.grp || 'Ander'] || []).push(x); });
+  const groepe = Object.entries(grp).sort((a,b)=>(GORDE.indexOf(a[0]) + 99) % 99 - (GORDE.indexOf(b[0]) + 99) % 99);
+  modalBody.innerHTML = `${nwHero('Huis Hennops', 'Ons leiers')}${l.length ? groepe.map(([g, xs])=>`<div class="sec-h" style="margin-top:12px">${escapeHtml(g)}</div><div class="leiers${g === 'HK' || g === 'Gangleiers' ? '' : ' groot'}">${xs.map(x=>`<${unlocked ? 'button data-act="leieredit" data-id="' + x.id + '"' : 'div'} class="leier">${x.foto ? `<img src="${x.foto}" alt="">` : `<span class="avp avi">${escapeHtml((x.naam||'?')[0])}</span>`}<b>${escapeHtml(x.naam)}</b><small>${escapeHtml(x.rol || '')}</small></${unlocked ? 'button' : 'div'}>`).join('')}</div>`).join('') : '<p class="hint">Die HK voeg die leiers binnekort by.</p>'}<div class="modal-actions">${unlocked ? `<button class="btn btn-secondary" data-act="leiernew">Voeg 'n leier by</button>` : ''}<button class="btn btn-primary" data-act="mclose">Toe</button></div>`; openModal();
 }
 let leierFoto = '', leierId = '';
 function openLeierForm(id){
@@ -2802,6 +2865,7 @@ function huisHtml(){
       ${row('infpage','🏛','Oor Huis Hennops','Ons storie en leuse','oor')}
       ${row('infpage','🌿','Ons kultuur en waardes','V.I.E.R., gange en titels','kultuur')}
       ${row('infpage','🎶','Koshuislied','Die woorde van ons lied','lied')}
+      ${row('infpage','🌱','Hulp vir kleinpote','Alles wat \'n nuwe man moet weet','fontie')}
       ${row('albums','📷','Foto\'s','Albums van events en wedstryde','')}
     </div>
 
@@ -2818,7 +2882,6 @@ function huisHtml(){
       ${row('infpage','📍','Kampus en klasse','Waar alles is, met kaart','plekke')}
       ${row('infpage','📶','WiFi','Naam en kode','wifi')}
       ${row('infpage','🚨','Nood-nommers','Wie om te bel','nood')}
-      ${row('infpage','🌱','Hulp vir eerstejaars','Alles wat \'n nuwe man moet weet','fontie')}
     </div>`;
 }
 function ekHtml(){
@@ -2839,7 +2902,7 @@ function ekHtml(){
     <div class="inf-list">
       ${infRow('nomopen','⭐','Nomineer man van die week','Een nominasie op \'n slag','')}
       ${infRow('oormy','🐘','Wat ander van my sien','Jou kaart in die ledegids','')}
-      ${(()=>{ const t0 = todayStr(), ex = rosterList().find(x=>x.datum >= t0), n0 = ex ? daysBetween(t0, ex.datum) : 0; return infRow('rstopen','📚','My rooster', ex ? 'Volgende: ' + escapeHtml(ex.vak) + ' · ' + (n0 === 0 ? 'vandag' : n0 === 1 ? 'môre' : 'oor ' + n0 + ' dae') : 'Toetse en eksamens',''); })()}
+      ${(()=>{ const t0 = todayStr(), ex = rosterList().find(x=>x.datum >= t0), n0 = ex ? daysBetween(t0, ex.datum) : 0; return infRow('rstopen','📚','My rooster', ex ? 'Volgende: ' + escapeHtml(ex.vak) + ' · ' + (n0 === 0 ? 'vandag' : n0 === 1 ? 'môre' : 'oor ' + n0 + ' dae') : 'Klasrooster en assesserings',''); })()}
       ${infRow('aansopen','🛏','Oorslaap of kuier','My aansoeke','')}
       ${infRow('meopen','⚙️','Instellings en teken uit','Wysig profiel, wagwoord, rekening','')}
     </div>
@@ -3051,7 +3114,7 @@ function openAddEventModal(existingEvent, asCopy){
     <div class="field"><label for="f-kent">Kenteken vir hierdie event (opsioneel)</label><select id="f-kent"><option value="">Geen</option>${KEV.map(b=>`<option value="${b}" ${src && src.kenteken===b ? 'selected' : ''}>${escapeHtml(kBasisNaam(b))}</option>`).join('')}</select><p class="hint">Wie die event bywoon, kry die munt, of tel nader aan die mylpaal.</p></div>
     <div class="field"><label for="f-opk">Hoe teken ons opkoms aan?</label><select id="f-opk"><option value="qr" ${(!src||src.opk!=='hand')?'selected':''}>QR-kode (vir huisvergaderings)</option><option value="hand" ${src&&src.opk==='hand'?'selected':''}>Die HK teken self aan (vir sport en buite-events)</option></select></div>
     <div class="field"><label>Portefeulje (kies een of meer, opsioneel)</label><div class="port-grid">${portHtml}</div></div><div id="f-subs"></div>
-    <div class="field"><label>Vir wie</label><select id="f-aud"><option value="">Almal</option><option value="eerstejaars" ${src && getAudience(src)==='eerstejaars'?'selected':''}>🌱 Eerstejaars</option><option value="seniors" ${src && getAudience(src)==='seniors'?'selected':''}>🎓 Seniors</option></select></div>
+    <div class="field"><label>Vir wie</label><select id="f-aud"><option value="">Almal</option><option value="eerstejaars" ${src && getAudience(src)==='eerstejaars'?'selected':''}>🌱 Eerstejaars</option><option value="seniors" ${src && getAudience(src)==='seniors'?'selected':''}>🎓 Seniors</option><option value="hk" ${src && getAudience(src)==='hk'?'selected':''}>🔒 Net die HK (ander sien dit nie)</option></select></div>
     <div class="field check-row"><input type="checkbox" id="f-verpl" ${src && src.verpl ? 'checked':''}><label for="f-verpl">Verpligtend: tel in elke man se persentasie</label></div>
     <div class="field check-row"><input type="checkbox" id="f-big" ${src && src.big ? 'checked':''}><label for="f-big">Belangrik: wys 'n groot aftelling bo-aan die lys</label></div>
     <div class="field"><label>Plek (opsioneel)</label><input type="text" id="f-loc" placeholder="bv. Hennops-lapa" value="${escapeHtml(src ? (src.location||'') : '')}"></div>
@@ -3305,8 +3368,15 @@ async function doDeleteEvent(id){
 
 // ---------- MODAL ----------
 function openModal(){ modalOverlay.classList.add('open'); }
-function closeModal(){ modalOverlay.classList.remove('open'); modalBody.innerHTML=''; }
+function closeModal(){ modalOverlay.classList.remove('open'); modalBody.innerHTML=''; if(Date.now() - _vanHKt > 400) _vanHK = false; }
 modalOverlay.addEventListener('click', (e)=>{ if(e.target === modalOverlay) closeModal(); });
+// Terug na HK-opsies: wat jy uit die HK-kieslys oopmaak, kry bo-aan 'n knoppie terug na die kieslys.
+let _vanHK = false, _vanHKt = 0;   // _vanHKt: 'n HK-knoppie wat eers die venster toemaak, hou die vlag
+modalBody.addEventListener('click', e=>{ if(e.target.closest('.hkopt')){ _vanHK = true; _vanHKt = Date.now(); } }, true);
+new MutationObserver(()=>{
+  if(!_vanHK || !modalOverlay.classList.contains('open') || modalBody.querySelector('.hkopt, .hk-terug')) return;
+  modalBody.insertAdjacentHTML('afterbegin', `<button class="link-btn hk-terug" data-act="hkterug">${BACK_I}HK-opsies</button>`);
+}).observe(modalBody, { childList:true });
 
 // ---------- NUWE AANSIGTE: STATE ----------
 let rsvp = {};
@@ -3587,7 +3657,7 @@ async function shareWeekImage(){
 // ---------- FILTER-BLAD ----------
 function openFilterSheet(){
   const pf = [['all','Almal']].concat(Object.keys(PORTFOLIOS).map(k=>[k, PORTFOLIOS[k].emoji+' '+PORTFOLIOS[k].label]));
-  const au = [['all','Almal']].concat(Object.keys(AUDIENCES).map(k=>[k, AUD_EMOJI[k]+' '+AUDIENCES[k]]));
+  const au = [['all','Almal']].concat(Object.keys(AUDIENCES).filter(k=>k !== 'hk' || unlocked).map(k=>[k, AUD_EMOJI[k]+' '+AUDIENCES[k]]));
   modalBody.innerHTML = `<h3>Filter</h3>
     <p class="hint">Portefeulje</p><div class="fwrap">${pf.map(([k,l])=>`<button class="chip ${activePortfolio===k?'active':''}" data-act="fport" data-k="${k}">${l}</button>`).join('')}</div>
     <p class="hint">Vir wie</p><div class="fwrap">${au.map(([k,l])=>`<button class="chip ${activeAudience===k?'active':''}" data-act="faud" data-k="${k}">${l}</button>`).join('')}</div>
@@ -3606,13 +3676,19 @@ function activePosts(){
   return Object.values(bord || {}).filter(p=>p && p.status === 'oop' && p.exp > n)
     .sort((a,b)=> ((b.cat==='belangrik')-(a.cat==='belangrik')) || (b.at - a.at));
 }
+// Suid-Afrikaanse selfoonnommers: presies 10 syfers (082 123 4567), of +27 en 9 syfers. Gestoor as 27XXXXXXXXX.
 function normPhone(s){
   let d = String(s||'').replace(/[^\d+]/g,'').replace(/^\+/,'');
   if(!d) return '';
   if(d.startsWith('00')) d = d.slice(2);
-  if(d.startsWith('0')) d = '27' + d.slice(1);
-  return /^\d{9,15}$/.test(d) ? d : null;
+  if(/^0\d{9}$/.test(d)) return '27' + d.slice(1);
+  if(/^27\d{9}$/.test(d)) return d;
+  return null;
 }
+// Wys 'n nommer netjies: 27821234567 -> 082 123 4567.
+function fmtPhone(d){ d = String(d||''); const l = d.startsWith('27') ? '0' + d.slice(2) : d; return /^0\d{9}$/.test(l) ? l.slice(0,3) + ' ' + l.slice(3,6) + ' ' + l.slice(6) : d; }
+// Terwyl jy tik: sodra die nommer reg is, wys dit in dieselfde netjiese formaat.
+document.addEventListener('focusout', ev=>{ const i = ev.target; if(i && i.matches && i.matches('input[type=tel]')){ const p = normPhone(i.value); if(p) i.value = fmtPhone(p); } });
 function postHtml(p, mode){
   const mine = myPosts().includes(p.id);
   const wa = p.phone ? `https://wa.me/${p.phone}?text=${encodeURIComponent('Hi, ek het jou plasing "'+p.title+'" op die Hennops-mededelingsbord gesien.')}` : '';
@@ -3665,7 +3741,7 @@ async function savePost(){
   const name = document.getElementById('pb-name').value.trim();
   const ph = normPhone(document.getElementById('pb-phone').value);
   if(!title || !text){ err.textContent = 'Die titel en beskrywing is nodig.'; return; }
-  if(ph === null){ err.textContent = 'Daai nommer lyk nie reg nie. Gee \'n volle nommer, of los dit leeg.'; return; }
+  if(ph === null){ err.textContent = 'Die nommer moet 10 syfers wees, bv. 082 123 4567, of los dit leeg.'; return; }
   const still = myPosts().filter(id => bord[id]).length;
   if(!unlocked && still >= 3){ err.textContent = 'Jy het reeds 3 plasings op die bord. Verwyder eers een.'; return; }
   if(name) lsSet('hennops-name', name);
@@ -3760,6 +3836,9 @@ document.addEventListener('click', async (ev)=>{
     case 'kamerkaart': location.href = 'kamers.html'; break;
     case 'nav': if(t.dataset.p === 'hk') openHKMenu(); else setPage(t.dataset.p); break;
     case 'bordopen': setPage('bord'); break;
+    case 'hkterug': _vanHK = false; openHKMenu(); break;
+    case 'rsttab': rstTab = t.dataset.v; openRstModal(); break;
+    case 'rstklas': addKlas(); break;
     case 'betopen': openBetrokke(); break;
     case 'kentopen': openKentekens(); break;
     case 'kentinfo': kentInfo(t.dataset.id); break;
@@ -3887,8 +3966,8 @@ function bdCardHtml(){
 function bdShare(){
   const today = bdOn(todayStr());
   const soon = bdSoon(7);
-  let t = '';
-  if(today.length) t += `🎂 *Vandag verjaar:*\n${today.map(b=>'• '+bdPlain(b)).join('\n')}\n\nGelukwensing, manne! 🎉`;
+  let t = `${WA_KOP}\n`;
+  if(today.length) t += `\n🎂 *Vandag verjaar:*\n${today.map(b=>'• '+bdPlain(b)).join('\n')}\n\nGelukwensing, manne! 🎉`;
   if(soon.length) t += `${t?'\n\n':''}*Binnekort:*\n${soon.map(x=>`• ${bdPlain(x.b)}, ${formatShortDate(x.d)}`).join('\n')}`;
   window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank');
 }
@@ -4079,7 +4158,7 @@ function recalcRoles(){
   isStelsel = !!r.stelsel; isPrim = !!(r.prim || r.stelsel || r.pa); isOnder = !!r.onderprim; isAans = isPrim || isOnder;
   const was = unlocked;
   unlocked = isHK(r);
-  if(was !== unlocked) confirmingId = null;
+  if(was !== unlocked){ confirmingId = null; stelEvents(); }
 }
 function fullName(p){ return p ? `${p.naam||''} ${p.van||''}`.trim() : ''; }
 function myName(){ return myProfile ? fullName(myProfile) : (me && me.email ? me.email.split('@')[0] : ''); }
@@ -4244,7 +4323,7 @@ function renderOnb(){
     title = 'Wie is jy?'; sub = 'Stap 1: net die basiese goed. Net jou verjaarsdag is opsioneel.';
     body = `<div class="card">
       <div class="row2">${fld('o-naam','Voornaam',d.naam,'autocomplete="given-name"')}${fld('o-van','Van',d.van,'autocomplete="family-name"')}</div>
-      ${fld('o-tel','Selfoonnommer',d.tel,'type="tel" inputmode="tel" autocomplete="tel" placeholder="082 123 4567"')}
+      ${fld('o-tel','Selfoonnommer',fmtPhone(d.tel),'type="tel" inputmode="tel" autocomplete="tel" placeholder="082 123 4567"')}
       ${fld('o-studie','Wat swot jy?',d.studie,'placeholder="bv. BCom Rekeningkunde"')}
       <div class="field"><label for="o-jaar">Studiejaar</label><select id="o-jaar">${JARE.map(j=>`<option ${d.jaar===j?'selected':''}>${j}</option>`).join('')}</select></div>
       <div class="field"><label for="o-sedert">In Huis Hennops sedert</label><select id="o-sedert">${Array.from({length: new Date().getFullYear() - 2021}, (_, i)=>2022 + i).reverse().map(j=>`<option ${+d.sedert===j?'selected':''}>${j}</option>`).join('')}</select></div>
@@ -4312,14 +4391,14 @@ function onbValidate(){
   const st = W.step, d = W.d;
   if(st === 1){
     if(!d.naam || !d.van) return 'Tik jou naam en van in.';
-    const p = normPhone(d.tel); if(!p) return 'Tik \'n geldige selfoonnommer in.'; d.tel = p;
+    const p = normPhone(d.tel); if(!p) return 'Tik jou selfoonnommer in: 10 syfers, bv. 082 123 4567.'; d.tel = p;
     if(!d.studie) return 'Sê wat jy swot.';
     if((d.vd && !d.vm) || (!d.vd && d.vm)) return 'Vul die dag én die maand van jou verjaarsdag in, of los albei leeg.';
     if(d.vd && d.vm && d.vd > new Date(2024, d.vm, 0).getDate()) return `${AF_MAANDE[d.vm-1]} het nie ${d.vd} dae nie.`;
   } else if(st === 2){
     const k = W.n.k1;
     if(!k.naam || !k.tel) return 'Vul die nood-kontak se naam en selfoon in.';
-    const p = normPhone(k.tel); if(!p) return 'Die nood-kontak se nommer lyk nie reg nie.'; k.tel = p;
+    const p = normPhone(k.tel); if(!p) return 'Die nood-kontak se nommer moet 10 syfers wees, bv. 082 123 4567.'; k.tel = p;
     if(W.showK2){ const k2 = W.n.k2;
       if(k2.naam || k2.tel){ if(!k2.naam || !normPhone(k2.tel)) return 'Vul die tweede kontak se naam en \'n geldige nommer in, of haal hom af.'; k2.tel = normPhone(k2.tel); }
     }
@@ -4469,7 +4548,6 @@ function openOorMy(){
     <label class="chk"><input type="checkbox" id="om-lys" ${(!myGids || myGids.naam) ? 'checked' : ''}> Wys my in die ledegids</label>
     <div class="field"><label for="om-gang">Gang</label><select id="om-gang"><option value="">Nog nie seker</option>${GANGE.map(([k,n])=>`<option value="${k}" ${g.gang===k?'selected':''}>${n}</option>`).join('')}</select></div>
     <div class="field"><label for="om-oor">Oor my <small style="color:var(--ink-soft)">(max 140 karakters)</small></label><textarea id="om-oor" maxlength="140" style="min-height:70px">${escapeHtml(g.oor || '')}</textarea></div>
-    <div class="field"><label for="om-hulp">Waarvoor kan jy gevra word?</label><input id="om-hulp" maxlength="100" value="${escapeHtml(g.hulp || '')}" placeholder="bv. Rekeningkunde, kar-hulp, kos"></div>
     <div class="field"><label for="om-stok">Stokperdjies</label><input id="om-stok" maxlength="100" value="${escapeHtml(g.stok || '')}" placeholder="bv. hardloop, kitaar, braai"></div>
     <label class="chk"><input type="checkbox" id="om-st" ${g.studie ? 'checked' : ''}> Wys my studierigting${p.studie ? ' (' + escapeHtml(p.studie) + ')' : ''}</label>
     <label class="chk"><input type="checkbox" id="om-km" ${g.kamer ? 'checked' : ''}> Wys my kamer</label>
@@ -4487,7 +4565,6 @@ async function saveOorMy(){
     if(p.jaar) rec.jaar = p.jaar;
     if(v('om-gang')) rec.gang = v('om-gang');
     if(v('om-oor')) rec.oor = v('om-oor').slice(0,140);
-    if(v('om-hulp')) rec.hulp = v('om-hulp').slice(0,100);
     if(v('om-stok')) rec.stok = v('om-stok').slice(0,100);
     if(document.getElementById('om-st').checked && p.studie) rec.studie = String(p.studie).slice(0,80);
     if(document.getElementById('om-km').checked && kamerOf(p)) rec.kamer = String(kamerOf(p)).slice(0,30);
@@ -4508,13 +4585,13 @@ async function openGids(){
   const row = g => {
     const pv = pootVan(g.uid, g.naam + ' ' + g.van);
     const meta = [gl(g.gang), g.jaar, g.studie, g.kamer ? 'Kamer ' + g.kamer : ''].filter(Boolean).join(' · ');
-    const q = (g.naam + ' ' + g.van + ' ' + (g.hulp||'') + ' ' + (g.stok||'') + ' ' + gl(g.gang)).toLowerCase();
+    const q = (g.naam + ' ' + g.van + ' ' + (g.stok||'') + ' ' + gl(g.gang)).toLowerCase();
     return `<details class="gid" data-q="${escapeHtml(q)}"><summary><span class="gp" data-uid="${g.uid}">${pootSvg(pv.t, 34)}</span><span class="gt"><b>${escapeHtml(g.naam + ' ' + g.van)}</b><small>${escapeHtml(POOT[pv.t].n + (pv.r ? ' · ' + ROL[pv.r] : '') + (meta ? ' · ' + meta : ''))}</small></span></summary>
-      <div class="gb">${g.oor ? `<p>${escapeHtml(g.oor)}</p>` : ''}${g.hulp ? `<p><small>Vra my oor</small><br>${escapeHtml(g.hulp)}</p>` : ''}${g.stok ? `<p><small>Stokperdjies</small><br>${escapeHtml(g.stok)}</p>` : ''}</div></details>`;
+      <div class="gid-b">${g.oor ? `<p>${escapeHtml(g.oor)}</p>` : ''}${g.stok ? `<p><small>Stokperdjies</small><br>${escapeHtml(g.stok)}</p>` : ''}</div></details>`;
   };
   modalBody.innerHTML = `<h3>Lede van die huis</h3>
     <p class="hint" style="margin:-8px 0 10px">${list.length} ${list.length === 1 ? 'lid het' : 'lede het'} 'n storie ingevul.</p>
-    <div class="search" style="margin-bottom:8px"><span>🔍</span><input type="search" id="gSearch" placeholder="Soek naam, hulp of stokperdjie..." autocomplete="off"></div>
+    <div class="search" style="margin-bottom:8px"><span>🔍</span><input type="search" id="gSearch" placeholder="Soek naam of stokperdjie..." autocomplete="off"></div>
     <div id="gList">${list.length ? list.map(row).join('') : `<p class="hint">Niemand nog nie. Vul jou eie in by <b>Ek</b> en <b>Oor my</b>.</p>`}</div>
     <div class="modal-actions"><button class="btn btn-secondary" data-act="oormy">✏️ My eie storie</button><button class="btn btn-primary" data-act="mclose">Sluit</button></div>`;
   fillGidsFotos();
@@ -4563,7 +4640,7 @@ function pctCalc(past, uid, okF, exF){
 }
 function kProfItems(){
   const p = K.p || {}, g = K.g || {};
-  return [['Studierigting', !!p.studie], ['Kamer', !!(p.kamer || (K.self ? kamerOf(p) : ''))], ['Nood-kontak', !!(K.nood && K.nood.k1)], ['Gang', !!g.gang], ['Oor my', !!g.oor], ['Waarvoor jy gevra kan word', !!g.hulp], ['Stokperdjies', !!g.stok]];
+  return [['Studierigting', !!p.studie], ['Kamer', !!(p.kamer || (K.self ? kamerOf(p) : ''))], ['Nood-kontak', !!(K.nood && K.nood.k1)], ['Gang', !!g.gang], ['Oor my', !!g.oor], ['Stokperdjies', !!g.stok]];
 }
 function renderKontrole(){
   const yr = new Date().getFullYear(), p = K.p || {};
@@ -4667,7 +4744,7 @@ async function openWerk(){
   // 1. Aansoeke
   if(isAans){
     const l = flatAans().filter(a=>a.status === 'wag').sort((a,b)=>a.date.localeCompare(b.date));
-    if(l.length) S.push(aaSec('clip', 'Aansoeke', l.length, l.slice(0, 5).map(a=>row((a.type === 'kuier' ? 'Kuier: ' : 'Oorslaap: ') + escapeHtml(a.naam || '?'), `${formatDateLabel(a.date)} · gas ${escapeHtml(a.gast)}`, `<button class="mini-btn" data-act="ansdec" data-uid="${a.uid}" data-id="${a.id}" data-s="goedgekeur">Goedkeur</button><button class="mini-btn danger" data-act="ansdec" data-uid="${a.uid}" data-id="${a.id}" data-s="afgekeur">Wys af</button>`)).join('') + (l.length > 5 ? `<button class="link-btn" data-act="ansprim">Sien al ${l.length}</button>` : ''), l.some(a=>a.date <= tm), 'Oorslaap en kuier'));
+    if(l.length) S.push(aaSec('clip', 'Aansoeke', l.length, l.slice(0, 5).map(a=>row((a.type === 'kuier' ? 'Kuier: ' : 'Oorslaap: ') + escapeHtml(a.naam || '?'), `${aaDatum(a)} · gas ${escapeHtml(a.gast)}`, `<button class="mini-btn" data-act="ansdec" data-uid="${a.uid}" data-id="${a.id}" data-s="goedgekeur">Goedkeur</button><button class="mini-btn danger" data-act="ansdec" data-uid="${a.uid}" data-id="${a.id}" data-s="afgekeur">Wys af</button>`)).join('') + (l.length > 5 ? `<button class="link-btn" data-act="ansprim">Sien al ${l.length}</button>` : ''), l.some(a=>a.date <= tm), 'Oorslaap en kuier'));
   }
   // 2. Herstelwerk
   const ins = []; Object.entries(inst).forEach(([u, m])=>Object.entries(m || {}).forEach(([id, x])=>{ if(x && x.status !== 'klaar') ins.push(Object.assign({ u, id }, x)); }));
@@ -4872,7 +4949,7 @@ async function peopleInvite(){
   const code = await getHuiskode();
   if(!code){ showToast(isPrim ? 'Stel eers \'n huiskode (🔑).' : 'Daar is nog nie \'n huiskode nie. Vra die Prim.'); return; }
   const url = location.href.split('#')[0].split('?')[0] + '#kode=' + code;
-  const text = `👋 Welkom by die Huis Hennops-app!\n\nSkep jou profiel (dit vat 2 minute): ${url}\n\nJy sal jou nood-kontak nodig hê. Jy doen dit net een keer.`;
+  const text = `${WA_KOP}\n\n👋 *Welkom by die Huis Hennops-app!*\n\n1. Tik op die skakel en skep jou profiel (2 minute)\n2. Hou jou nood-kontak se naam en nommer gereed\n\n👉 ${url}`;
   window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
 }
 async function peopleCode(){
@@ -4893,7 +4970,7 @@ async function openPersonModal(uid){
   let nood = {};
   try{ const s = await get(ref(db,'nood/'+uid)); nood = s.val() || {}; }catch(e){}
   const r = ppl.roles[uid] || {};
-  const tel = (t)=> t ? `<a href="tel:+${escapeHtml(t)}" style="color:var(--accent-dark);font-weight:600">${escapeHtml(t.replace(/^27/,'0'))}</a>` : '';
+  const tel = (t)=> t ? `<a href="tel:+${escapeHtml(t)}" style="color:var(--accent-dark);font-weight:600">${escapeHtml(fmtPhone(t))}</a>` : '';
   const kont = ['k1','k2'].filter(k=>nood[k]).map(k=>`<div class="hrow"><div class="t"><b>${escapeHtml(nood[k].naam)}</b><small>${escapeHtml(nood[k].verw||'')}</small></div><a class="wa" href="tel:+${escapeHtml(nood[k].tel)}">📞 Bel ${escapeHtml(nood[k].tel.replace(/^27/,'0'))}</a></div>`).join('');
   const canSetHK = (isPrim && !r.prim && !r.stelsel && !r.pa && uid !== me.uid) || isStelsel;
   const canSetOP = (isPrim && !r.prim && !r.stelsel && !r.pa && uid !== me.uid) || (isStelsel && uid !== me.uid);
@@ -5426,7 +5503,7 @@ function flatAans(){
   Object.entries(allAans || {}).forEach(([uid, o])=>Object.entries(o || {}).forEach(([id, r])=>out.push({ uid, id, ...r })));
   return out;
 }
-function rosterList(){ return Object.entries(myRooster || {}).map(([id, x])=>({ id, ...x })).sort((a,b)=>(a.datum + (a.tyd||'')).localeCompare(b.datum + (b.tyd||''))); }
+function rosterList(){ return Object.entries(myRooster || {}).map(([id, x])=>({ id, ...x })).filter(x=>x.datum).sort((a,b)=>(a.datum + (a.tyd||'')).localeCompare(b.datum + (b.tyd||''))); }
 
 // ----- Vinnige knoppies op die lys -----
 function quickHtml(){
@@ -5496,7 +5573,7 @@ function openInfoHome(){
     ${infRow('infpage','🌿','Ons kultuur en waardes','V.I.E.R., gange en titels','kultuur')}
     ${infRow('infpage','🎶','Koshuislied','Die woorde van ons lied','lied')}
     ${infRow('infpage','👥','Ons leiers','Prim, HK, Koshuispa en gang-leiers','mense')}
-    ${infRow('infpage','🌱','Hulp vir eerstejaars','Alles wat \'n nuwe man moet weet','fontie')}
+    ${infRow('infpage','🌱','Hulp vir kleinpote','Alles wat \'n nuwe man moet weet','fontie')}
     ${infRow('infpage','📶','WiFi','Naam en kode','wifi')}
     ${infRow('infpage','📍','Kampus en klasse','Waar alles is, met kaart','plekke')}
     ${infRow('infpage','🚨','Nood-nommers','Wie om te bel','nood')}
@@ -5505,6 +5582,17 @@ function openInfoHome(){
     <button class="btn btn-primary" data-act="mclose" style="margin-top:10px">Klaar</button></div>`;
   openModal();
 }
+// Koshuislied (geskryf deur Zandre Gower). Die koor (vet) herhaal na elke vers. As die HK eie woorde stoor, wys dit eerder daardie.
+const KOSHUISLIED = { deur:'Zandre Gower', strofes:[
+  ['v',['Vanuit die spruite van ons land','Beskerm God se hand','Ons as vreemdelinge kom ons saam','Ons verheerlik God se naam','Hier word jy vinnig tuis','’n Nuwe man en broer van ons huis']],
+  ['k',['Ek sal vuurvas staan','As een man vir ons huis se naam','Ek sal bid, ek sal sing','Sal alles bring','Ek kyk op met trots','Huis Hennops ×3']],
+  ['v',['Ek sal eerlik leef','Na iets groter streef','As myself na ’n man met respek verwys','Verantwoordelik sal ek bly','Ek sal groei en ek sal leer','’n Man met integriteit, ’n man van die Heer.']],
+  ['k',['Ek sal vuurvas staan','As een man vir ons huis se naam','Ek sal bid, ek sal sing','Sal alles bring','Ek kyk op met trots','Huis Hennops ×3']],
+  ['v',['Kom klein, kom groot, kom oupoot ook','Ons is broers, ons trap in mekaar se spoor.']],
+  ['k',['Ek sal vuurvas staan','As een man vir ons huis se naam','Ek sal bid, ek sal sing','Sal alles bring','Ons kyk op met trots','Huis Hennops ×3']]
+]};
+function liedHtml(){ return `<div class="lied"><small>Geskryf deur ${KOSHUISLIED.deur}</small>${KOSHUISLIED.strofes.map(([s,l])=>`<p class="${s === 'k' ? 'koor' : ''}">${l.map(escapeHtml).join('<br>')}</p>`).join('')}</div>`; }
+function liedTeks(){ return 'Koshuislied, geskryf deur ' + KOSHUISLIED.deur + '\n\n' + KOSHUISLIED.strofes.map(([,l])=>l.join('\n')).join('\n\n'); }
 async function openInfoPage(k){
   modalBody.innerHTML = `${infBack()}<p class="hint">Laai...</p>`; openModal();
   const ed = unlocked ? `<button class="btn btn-secondary" data-act="infedit" data-k="${k}" style="margin-top:12px">✏️ Verander (HK)</button>` : '';
@@ -5518,7 +5606,7 @@ async function openInfoPage(k){
       <div class="inf-card"><b>Ons storie</b><ul><li>2022: Eerste inwoners trek in op Leriba</li></ul></div>
       ${nwNext('kultuur', 'Ons kultuur en waardes', 'Volgende', '#A86E53')}${ed}`;
   } else if(k === 'oora'){
-    h = `${nwHero('Ons universiteit', 'Akademia')}
+    h = `<div class="ak-logo"><img src="assets/akademia-logo.png" alt="Akademia: Ad futurum per fontes"></div>
       <div class="nw-note">${nwi('book').replace('<svg','<svg width="18" height="18"')} Dis Akademia se woorde, nie die huis s’n nie.</div>
       <div class="inf-card"><b>Bestaansrede</b><p>Akademia is 'n Christelike, klassieke en onafhanklike hoëronderwysinstelling vanuit en vir Afrikaanse taal- en kultuurgemeenskappe.</p><div class="nw-chips"><span style="background:#174450">Christelik</span><span style="background:#556F6B">Klassiek</span><span style="background:#A86E53">Onafhanklik</span></div></div>
       <div class="nw-big" style="background:#758378"><small>Visie</small><p>'n Akademiese tuiste waar denke én hart gevorm word met die oog op 'n vrye toekoms.</p></div>
@@ -5543,8 +5631,8 @@ async function openInfoPage(k){
       <div class="inf-card"><b>Ons kleure</b><div class="nw-pal"><div style="background:#CBC3BA">Sand<small>#CBC3BA</small></div><div style="background:#A86E53;color:#fff">Roes<small>#A86E53</small></div><div style="background:#758378;color:#fff">Groen<small>#758378</small></div></div><div class="nw-pal s4"><div style="background:#556F6B;color:#fff">Diepgroen</div><div style="background:#C1BFB7">Liggrys</div><div style="background:#174450;color:#fff">Donkerblougroen</div><div style="background:#fff;border:1px solid #E7E0D4">Wit</div></div></div>`;
   } else if(k === 'lied'){
     const l = await infGet('info/lied');
-    h = `${nwHero('Huis Hennops', 'Koshuislied')}` + (l ? `<div class="nw-plaat"><img src="${LOGO.kop_wit}" alt="" style="width:64px;height:auto;opacity:.9"><p>${escapeHtml(l)}</p></div><div class="row-btns"><button class="btn btn-secondary" data-act="liedcopy">Kopieer woorde</button></div>` : `<p class="hint">Die HK het nog nie die koshuislied ingesit nie.</p>`) + ed;
-    window.__lied = l || '';
+    h = `${nwHero('Huis Hennops', 'Koshuislied')}` + (l ? `<div class="nw-plaat"><img src="${LOGO.kop_wit}" alt="" style="width:64px;height:auto;opacity:.9"><p>${escapeHtml(l)}</p></div>` : liedHtml()) + `<div class="row-btns"><button class="btn btn-secondary" data-act="liedcopy">Kopieer woorde</button></div>` + ed;
+    window.__lied = l || liedTeks();
   } else if(k === 'trad'){
     if(!unlocked){ modalBody.innerHTML = infBack() + '<p class="hint">Net vir die HK en Prim.</p>'; return; }
     const t = await infGet('tradisie');
@@ -5556,14 +5644,15 @@ async function openInfoPage(k){
     h = `<h3>Ons leiers</h3>` + (arr.length ? `<div class="inf-people">${arr.map(x=>`<div class="inf-person"><div class="av">${escapeHtml((x.naam||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</div><b>${escapeHtml(x.naam||'')}</b><small>${escapeHtml(x.rol||'')}</small>${x.tel?`<a href="tel:+${escapeHtml(String(x.tel).replace(/\D/g,''))}">Bel</a>`:''}</div>`).join('')}</div>` : `<p class="hint">Die HK het nog nie die leiers bygevoeg nie.</p>`) + `<p class="hint" style="margin-top:12px">Foto's kom ná die huis se foto-sessie.</p>` + ed;
   } else if(k === 'fontie'){
     const f = await infGet('info/fontie');
-    h = `<h3>Hulp vir eerstejaars</h3><div class="inf-card"><p style="white-space:pre-wrap">${escapeHtml(f || 'Die HK sit hier wat \'n nuwe man moet weet: waar om te eet, wie om te vra, hoe die week lyk, en watter reëls geld.')}</p></div>${ed}`;
+    h = `<h3>Hulp vir kleinpote</h3><div class="inf-card"><p style="white-space:pre-wrap">${escapeHtml(f || 'Die HK sit hier wat \'n nuwe man moet weet: waar om te eet, wie om te vra, hoe die week lyk, en watter reëls geld.')}</p></div>${ed}`;
   } else if(k === 'wifi'){
     const w = await infGet('info/wifi');
     h = `<h3>WiFi</h3>` + (w && w.kode ? `<div class="inf-card"><small>Netwerk</small><b>${escapeHtml(w.naam||'')}</b><small style="margin-top:10px">Kode</small><b style="font-size:22px;letter-spacing:.04em">${escapeHtml(w.kode)}</b><div class="row-btns"><button class="btn btn-secondary" data-act="wificopy">Kopieer kode</button>${unlocked?'<button class="btn btn-secondary" data-act="wifiwa">Stuur via WhatsApp</button>':''}</div></div>` : `<p class="hint">Die HK het nog nie die WiFi-kode ingesit nie.</p>`) + ed;
     window.__wifi = w;
   } else if(k === 'plekke'){
     const p = await infGet('info/plekke'); const arr = p ? Object.values(p) : PLEKKE_DEF;
-    h = `<h3>Kampus en klasse</h3><p class="hint" style="margin:-8px 0 10px">Tik op 'n plek om dit in Google Maps oop te maak.</p><div class="inf-list">${arr.map(x=>`<a class="inf-row" href="${mapsUrl(x.soek||x.naam)}" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📍</span><span class="tx"><b>${escapeHtml(x.naam||'')}</b><small>${escapeHtml(x.nota||'Maak oop in Maps')}</small></span><span class="chev" aria-hidden="true">›</span></a>`).join('')}</div>${ed}`;
+    const am = q => 'https://maps.apple.com/?q=' + encodeURIComponent(q);
+    h = `<h3>Kampus en klasse</h3><p class="hint" style="margin:-8px 0 10px">Kies Apple Maps of Google Maps om die plek oop te maak.</p><div class="inf-list">${arr.map(x=>`<div class="inf-row pl-r"><span class="ic" aria-hidden="true">📍</span><span class="tx"><b>${escapeHtml(x.naam||'')}</b>${x.nota ? `<small>${escapeHtml(x.nota)}</small>` : ''}<span class="pl-k"><a class="pl-b" href="${am(x.soek||x.naam)}" target="_blank" rel="noopener">Apple Maps</a><a class="pl-b" href="${mapsUrl(x.soek||x.naam)}" target="_blank" rel="noopener">Google Maps</a></span></span></div>`).join('')}</div>${ed}`;
   } else if(k === 'nood'){
     const n = await infGet('info/nood'); const arr = n ? Object.values(n) : [];
     const rows = NOOD_VAST.concat(arr.map(x=>[x.naam,x.tel]));
@@ -5576,7 +5665,7 @@ async function openInfoEdit(k){
   const back = `<button class="link-btn" data-act="infpage" data-k="${k}" style="margin:0 0 6px">${BACK_I}Terug</button>`;
   let h = '';
   if(k === 'oor'){ const o = await infGet('info/oor'); h = `<h3>Oor ons (Huis Hennops)</h3><div class="field"><textarea id="ie-t" rows="6">${escapeHtml((o&&o.huis)||INFO_DEF_OOR)}</textarea></div>`; }
-  else if(k === 'fontie'){ const f = await infGet('info/fontie'); h = `<h3>Hulp vir eerstejaars</h3><div class="field"><textarea id="ie-t" rows="9" placeholder="Een punt per reël">${escapeHtml(f||'')}</textarea></div>`; }
+  else if(k === 'fontie'){ const f = await infGet('info/fontie'); h = `<h3>Hulp vir kleinpote</h3><div class="field"><textarea id="ie-t" rows="9" placeholder="Een punt per reël">${escapeHtml(f||'')}</textarea></div>`; }
   else if(k === 'lied'){ const l = await infGet('info/lied'); h = `<h3>Koshuislied</h3><p class="hint" style="margin:-8px 0 10px">Plak die woorde hier. Elke reël kom op sy eie reël.</p><div class="field"><textarea id="ie-t" rows="12">${escapeHtml(l||'')}</textarea></div>`; }
   else if(k === 'trad'){ if(!isPrim) return; const t = await infGet('tradisie'); const arr = t ? Object.values(t).sort((a,b)=>(a.volg||0)-(b.volg||0)) : []; h = `<h3>Tradisiedokument</h3><p class="hint" style="margin:-8px 0 10px">Een afdeling per kop. Begin elke afdeling met <b># Titel</b> op 'n eie reël, gevolg deur die teks.</p><div class="field"><textarea id="ie-t" rows="14">${escapeHtml(arr.map(x=>'# '+x.titel+'\n'+x.teks).join('\n\n'))}</textarea></div>`; }
   else if(k === 'wifi'){ const w = await infGet('info/wifi') || {}; h = `<h3>WiFi</h3><div class="field"><label for="ie-a">Netwerk</label><input id="ie-a" value="${escapeHtml(w.naam||'')}"></div><div class="field"><label for="ie-b">Kode</label><input id="ie-b" value="${escapeHtml(w.kode||'')}" autocomplete="off"></div>`; }
@@ -5661,21 +5750,25 @@ function openAansModal(){
   modalBody.innerHTML = `<h3>🛏 Oorslaap of kuier</h3>
     <p class="hint" style="margin:-8px 0 12px">Net die Prim keur dit goed. Jy sien hier die antwoord.</p>
     <div class="field"><label for="aType">Wat is dit?</label><select id="aType"><option value="oorslaap">Oorslaap (gas slaap oor)</option><option value="kuier">Kuier (gas kuier net)</option></select></div>
-    <div class="field"><label for="aDate">Datum</label><input type="date" id="aDate" min="${t}" value="${t}"></div>
+    <div class="aa-dts"><div class="field"><label for="aDate">Van</label><input type="date" id="aDate" min="${t}" value="${t}"></div><div class="field"><label for="aTot">Tot (opsioneel)</label><input type="date" id="aTot" min="${t}"></div></div>
+    <p class="hint" style="margin:-6px 0 12px">Slaap die gas meer as een nag oor? Kies tot wanneer.</p>
     <div class="field"><label for="aGast">Gas se naam</label><input id="aGast" maxlength="60" autocomplete="off"></div>
     <div class="field"><label for="aKamer">In watter kamer?</label><input id="aKamer" maxlength="20" value="${escapeHtml(kamerOf(myProfile))}"></div>
     <div class="field"><label for="aRede">Rede (opsioneel)</label><textarea id="aRede" maxlength="200" placeholder="bv. Haar ouers kuier in die dorp"></textarea></div>
     <div id="aErr" class="error-msg"></div>
     <div class="modal-actions"><button class="btn btn-secondary" data-act="mclose">Kanselleer</button><button class="btn btn-primary" data-act="anssend">Stuur aansoek</button></div>
-    ${mine.length ? `<div class="sec-h">My aansoeke</div>` + mine.map(a=>`<div class="hrow" style="align-items:flex-start"><div class="t"><b>${a.type === 'kuier' ? 'Kuier' : 'Oorslaap'}: ${escapeHtml(a.gast)}</b><small>${formatShortDate(a.date)}${a.kamer ? ' · kamer ' + escapeHtml(a.kamer) : ''}</small><small class="st st-${a.status}">${AANS_ST[a.status] || a.status}${a.besluit ? ' · ' + escapeHtml(a.besluit) : ''}</small></div>${a.status === 'wag' ? `<button class="mini-btn danger" data-act="anscancel" data-id="${a.id}">Trek terug</button>` : ''}</div>`).join('') : ''}`;
+    ${mine.length ? `<div class="sec-h">My aansoeke</div>` + mine.map(a=>`<div class="hrow" style="align-items:flex-start"><div class="t"><b>${a.type === 'kuier' ? 'Kuier' : 'Oorslaap'}: ${escapeHtml(a.gast)}</b><small>${aaDatum(a)}${a.kamer ? ' · kamer ' + escapeHtml(a.kamer) : ''}</small><small class="st st-${a.status}">${AANS_ST[a.status] || a.status}${a.besluit ? ' · ' + escapeHtml(a.besluit) : ''}</small></div>${a.status === 'wag' ? `<button class="mini-btn danger" data-act="anscancel" data-id="${a.id}">Trek terug</button>` : ''}</div>`).join('') : ''}`;
   openModal();
 }
+function aaDatum(a){ if(!a.tot) return formatShortDate(a.date); const n = daysBetween(a.date, a.tot); return formatShortDate(a.date) + ' – ' + formatShortDate(a.tot) + ' (' + n + (n === 1 ? ' nag' : ' nagte') + ')'; }
 async function sendAans(){
   const g = id=>document.getElementById(id).value.trim(), err = document.getElementById('aErr');
   const rec = { type: g('aType'), date: g('aDate'), gast: g('aGast'), kamer: g('aKamer'), rede: g('aRede'), status: 'wag', naam: myName(), at: Date.now() };
   if(!rec.gast){ err.textContent = 'Tik die gas se naam in.'; return; }
   if(!/^\d{4}-\d{2}-\d{2}$/.test(rec.date) || rec.date < todayStr()){ err.textContent = 'Kies \'n datum van vandag af.'; return; }
   if(daysBetween(todayStr(), rec.date) > 180){ err.textContent = 'Kies \'n datum binne die volgende 6 maande.'; return; }
+  const tot = g('aTot');
+  if(tot){ if(tot <= rec.date){ err.textContent = 'Die tot-datum moet ná die van-datum wees.'; return; } if(daysBetween(rec.date, tot) > 14){ err.textContent = 'Hoogstens 14 nagte op \'n slag.'; return; } rec.tot = tot; }
   const id = newId('a_');
   try{ await set(ref(db, 'aansoeke/' + me.uid + '/' + id), rec); myAans[id] = rec; ping('aansoek'); showToast('Aansoek gestuur. Die Prim besluit.'); openAansModal(); liveR(); }
   catch(e){ err.textContent = 'Kon nie stuur nie: ' + e.message; }
@@ -5690,15 +5783,15 @@ function openAansPrim(){
   const all = flatAans();
   const wag = all.filter(a=>a.status === 'wag').sort((a,b)=>a.date.localeCompare(b.date));
   const done = all.filter(a=>a.status !== 'wag').sort((a,b)=>(b.bat||0)-(a.bat||0)).slice(0, 15);
-  const okOn = d=>all.filter(a=>a.status === 'goedgekeur' && a.type === 'oorslaap' && a.date === d).length;
+  const okOn = d=>all.filter(a=>a.status === 'goedgekeur' && a.type === 'oorslaap' && (a.tot ? (a.date <= d && d < a.tot) : a.date === d)).length;
   modalBody.innerHTML = `<h3>📨 Aansoeke</h3>` +
     (wag.length ? wag.map(a=>{ const k = a.type === 'oorslaap' ? okOn(a.date) : 0; return `<div class="card-lite"><div><b>${a.type === 'kuier' ? '👋 Kuier' : '🛏 Oorslaap'}</b> · ${escapeHtml(a.naam || '?')}</div>
-      <div class="hint" style="margin:4px 0">${formatDateLabel(a.date)} · gas: <b>${escapeHtml(a.gast)}</b>${a.kamer ? ' · kamer ' + escapeHtml(a.kamer) : ''}</div>
+      <div class="hint" style="margin:4px 0">${aaDatum(a)} · gas: <b>${escapeHtml(a.gast)}</b>${a.kamer ? ' · kamer ' + escapeHtml(a.kamer) : ''}</div>
       ${a.rede ? `<div style="font-size:14px;margin-bottom:6px">${escapeHtml(a.rede)}</div>` : ''}
       ${k ? `<div class="hint" style="color:var(--accent-dark)">Daardie aand het ${k} oorslaap-aansoek${k === 1 ? '' : 'e'} reeds goedgekeur.</div>` : ''}
       <input id="an-${escapeHtml(a.id)}" maxlength="200" placeholder="Opmerking (opsioneel)" style="width:100%;margin:6px 0">
       <div style="display:flex;gap:8px"><button class="btn btn-primary" style="flex:1" data-act="ansdec" data-uid="${a.uid}" data-id="${a.id}" data-s="goedgekeur">Goedkeur</button><button class="btn btn-secondary" style="flex:1" data-act="ansdec" data-uid="${a.uid}" data-id="${a.id}" data-s="afgekeur">Keur af</button></div></div>`; }).join('') : `<p class="hint">Geen aansoeke wag nie. 🎉</p>`) +
-    (done.length ? `<div class="sec-h">Onlangs besluit</div>` + done.map(a=>`<div class="hrow"><div class="t"><b>${escapeHtml(a.naam || '?')} · ${escapeHtml(a.gast)}</b><small>${formatShortDate(a.date)} · ${a.type === 'kuier' ? 'kuier' : 'oorslaap'}</small></div><small class="st st-${a.status}">${a.status === 'goedgekeur' ? '✅' : '❌'}</small></div>`).join('') : '') +
+    (done.length ? `<div class="sec-h">Onlangs besluit</div>` + done.map(a=>`<div class="hrow"><div class="t"><b>${escapeHtml(a.naam || '?')} · ${escapeHtml(a.gast)}</b><small>${aaDatum(a)} · ${a.type === 'kuier' ? 'kuier' : 'oorslaap'}</small></div><small class="st st-${a.status}">${a.status === 'goedgekeur' ? '✅' : '❌'}</small></div>`).join('') : '') +
     `<div class="modal-actions"><button class="btn btn-secondary" data-act="mclose">Sluit</button></div>`;
   openModal();
 }
@@ -5759,25 +5852,55 @@ async function gedDel(id){
 }
 
 // ----- Eie eksamenrooster (net die lid self) -----
+// Rooster: 'n weeklikse klasrooster en assesserings (toetse, eksamens, opdragte). Net jy sien dit.
+let rstTab = 'klas';
+const RST_DAE = ['Ma','Di','Wo','Do','Vr','Sa'];
+function klasList(){ return Object.entries(myRooster || {}).map(([id, x])=>({ id, ...x })).filter(x=>x.klas).sort((a,b)=>(a.dag - b.dag) || (a.van || '').localeCompare(b.van || '')); }
 function openRstModal(){
-  const t = todayStr(), list = rosterList();
-  modalBody.innerHTML = `<h3>📚 My eksamenrooster</h3>
-    <p class="hint" style="margin:-8px 0 12px">Net jy sien dit. Tik jou vakke en datums in vanaf jou eie rooster.</p>
-    ${list.length ? list.map(x=>{ const n = daysBetween(t, x.datum), past = n < 0; return `<div class="hrow" style="${past ? 'opacity:.5' : ''}"><div class="t"><b>${escapeHtml(x.vak)}</b><small>${formatDateLabel(x.datum)}${x.tyd ? ' · ' + escapeHtml(x.tyd) : ''}${x.plek ? ' · ' + escapeHtml(x.plek) : ''}</small></div><div style="text-align:right"><b style="font-family:var(--hh-font);font-size:22px;color:var(--accent-dark)">${past ? '✓' : n === 0 ? 'Vandag' : n}</b>${!past && n > 0 ? `<small style="display:block">${n === 1 ? 'dag' : 'dae'}</small>` : ''}</div><button class="mini-btn danger" data-act="rstdel" data-id="${x.id}" aria-label="Verwyder">✕</button></div>`; }).join('') : `<p class="hint">Nog geen vakke nie.</p>`}
-    <div class="sec-h">Voeg 'n vak by</div>
-    <div class="field"><label for="rVak">Vak</label><input id="rVak" maxlength="60" placeholder="bv. Ekonomie 101"></div>
-    <div class="row2" style="display:flex;gap:10px"><div class="field" style="flex:1;min-width:0"><label for="rDat">Datum</label><input type="date" id="rDat"></div><div class="field" style="flex:1;min-width:0"><label for="rTyd">Tyd</label><input type="time" id="rTyd"></div></div>
-    <div class="field"><label for="rPlek">Saal (opsioneel)</label><input id="rPlek" maxlength="40"></div>
-    <div id="rErr" class="error-msg"></div>
-    <div class="modal-actions"><button class="btn btn-secondary" data-act="mclose">Sluit</button><button class="btn btn-primary" data-act="rstadd">Voeg by</button></div>`;
+  const t = todayStr(), list = rosterList(), klasse = klasList();
+  const vakke = myMods && myMods.c ? myMods.c.map(modName) : [];
+  const dl = `<datalist id="rVakke">${vakke.map(v=>`<option value="${escapeHtml(v)}">`).join('')}</datalist>`;
+  const tabs = `<div class="rst-tabs" role="tablist"><button class="${rstTab === 'klas' ? 'on' : ''}" data-act="rsttab" data-v="klas">Klasrooster</button><button class="${rstTab === 'ass' ? 'on' : ''}" data-act="rsttab" data-v="ass">Assesserings</button></div>`;
+  let body;
+  if(rstTab === 'klas'){
+    const vandag = (parseDate(t).wd + 6) % 7;   // Ma = 0
+    body = (klasse.length ? RST_DAE.map((d, i)=>{ const k = klasse.filter(x=>x.dag === i + 1); return k.length ? `<div class="rst-dag${i === vandag ? ' nou' : ''}"><b>${d}</b>${k.map(x=>`<div class="hrow"><div class="t"><b>${escapeHtml(x.vak)}</b><small>${escapeHtml(x.van || '')}${x.tot ? '–' + escapeHtml(x.tot) : ''}${x.plek ? ' · ' + escapeHtml(x.plek) : ''}</small></div><button class="mini-btn danger" data-act="rstdel" data-id="${x.id}" aria-label="Verwyder">✕</button></div>`).join('')}</div>` : ''; }).join('') : `<p class="hint">Nog geen klasse nie. Voeg jou eerste klas hieronder by.</p>`) +
+      `<div class="sec-h">Voeg 'n klas by</div>
+      <div class="field"><label for="rVak">Vak</label><input id="rVak" maxlength="60" list="rVakke" placeholder="bv. Ekonomie 1">${dl}</div>
+      <div class="field"><label for="rDag">Dag</label><select id="rDag">${RST_DAE.map((d,i)=>`<option value="${i+1}">${['Maandag','Dinsdag','Woensdag','Donderdag','Vrydag','Saterdag'][i]}</option>`).join('')}</select></div>
+      <div class="row2" style="display:flex;gap:10px"><div class="field" style="flex:1;min-width:0"><label for="rVan">Van</label><input type="time" id="rVan"></div><div class="field" style="flex:1;min-width:0"><label for="rTot">Tot</label><input type="time" id="rTot"></div></div>
+      <div class="field"><label for="rPlek">Lokaal (opsioneel)</label><input id="rPlek" maxlength="40"></div>
+      <div id="rErr" class="error-msg"></div>
+      <div class="modal-actions"><button class="btn btn-secondary" data-act="mclose">Sluit</button><button class="btn btn-primary" data-act="rstklas">Voeg klas by</button></div>`;
+  } else {
+    body = (list.length ? list.map(x=>{ const n = daysBetween(t, x.datum), past = n < 0; return `<div class="hrow" style="${past ? 'opacity:.5' : ''}"><div class="t"><b>${escapeHtml(x.vak)}${x.soort ? ' · ' + escapeHtml(x.soort) : ''}</b><small>${formatDateLabel(x.datum)}${x.tyd ? ' · ' + escapeHtml(x.tyd) : ''}${x.plek ? ' · ' + escapeHtml(x.plek) : ''}${!past ? ' · ' + (n === 0 ? 'vandag' : n === 1 ? 'môre' : 'oor ' + n + ' dae') : ''}</small></div><button class="mini-btn danger" data-act="rstdel" data-id="${x.id}" aria-label="Verwyder">✕</button></div>`; }).join('') : `<p class="hint">Nog geen assesserings nie.</p>`) +
+      `<div class="sec-h">Voeg 'n assessering by</div>
+      <div class="field"><label for="rVak">Vak</label><input id="rVak" maxlength="60" list="rVakke" placeholder="bv. Ekonomie 1">${dl}</div>
+      <div class="field"><label for="rSoort">Soort</label><select id="rSoort"><option>Toets</option><option>Eksamen</option><option>Opdrag</option><option>Semestertoets</option><option>Ander</option></select></div>
+      <div class="row2" style="display:flex;gap:10px"><div class="field" style="flex:1;min-width:0"><label for="rDat">Datum</label><input type="date" id="rDat"></div><div class="field" style="flex:1;min-width:0"><label for="rTyd">Tyd</label><input type="time" id="rTyd"></div></div>
+      <div class="field"><label for="rPlek">Saal (opsioneel)</label><input id="rPlek" maxlength="40"></div>
+      <div id="rErr" class="error-msg"></div>
+      <div class="modal-actions"><button class="btn btn-secondary" data-act="mclose">Sluit</button><button class="btn btn-primary" data-act="rstadd">Voeg by</button></div>`;
+  }
+  modalBody.innerHTML = `<h3>📚 My rooster</h3><p class="hint" style="margin:-8px 0 12px">Net jy sien dit.</p>${tabs}${body}`;
   openModal();
 }
 async function addRst(){
   const g = id=>document.getElementById(id).value.trim(), err = document.getElementById('rErr');
-  const x = { vak: g('rVak'), datum: g('rDat'), tyd: g('rTyd'), plek: g('rPlek') };
+  const x = { vak: g('rVak'), soort: g('rSoort'), datum: g('rDat'), tyd: g('rTyd'), plek: g('rPlek') };
   if(!x.vak){ err.textContent = 'Tik die vak se naam in.'; return; }
   if(!/^\d{4}-\d{2}-\d{2}$/.test(x.datum)){ err.textContent = 'Kies die datum.'; return; }
   const id = newId('r_');
+  try{ await set(ref(db, 'rooster/' + me.uid + '/' + id), x); myRooster[id] = x; openRstModal(); liveR(); }
+  catch(e){ err.textContent = 'Kon nie stoor nie: ' + e.message; }
+}
+async function addKlas(){
+  const g = id=>document.getElementById(id).value.trim(), err = document.getElementById('rErr');
+  const x = { klas: 1, vak: g('rVak'), dag: +g('rDag'), van: g('rVan'), tot: g('rTot'), plek: g('rPlek') };
+  if(!x.vak){ err.textContent = 'Tik die vak se naam in.'; return; }
+  if(!x.van){ err.textContent = 'Kies wanneer die klas begin.'; return; }
+  if(x.tot && x.tot <= x.van){ err.textContent = 'Die klas moet eindig ná dit begin.'; return; }
+  const id = newId('k_');
   try{ await set(ref(db, 'rooster/' + me.uid + '/' + id), x); myRooster[id] = x; openRstModal(); liveR(); }
   catch(e){ err.textContent = 'Kon nie stoor nie: ' + e.message; }
 }
