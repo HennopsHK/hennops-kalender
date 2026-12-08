@@ -411,7 +411,7 @@ dialog.aanteken .fout{min-height:18px;margin:10px 0 0;font-size:13px;color:#9B2C
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 /* =====================================================================
    DIE SLURP: inhoud
@@ -1360,14 +1360,19 @@ function beweeg() {
 }
 
 /* ===================== Aanteken, likes, kommentaar, teken en ranglys =====================
-   Die Slurp gebruik dieselfde Firebase-projek as die Hennops-app, so 'n man teken met dieselfde rekening in.
-   Plak die app se sleutels hier (Firebase-konsole → Projekinstellings → Jou apps → Konfigurasie).
-   Bly apiKey leeg, dan werk alles in 'n DEMO-modus wat net op hierdie toestel stoor. */
-const FIREBASE = { apiKey: "", authDomain: "", projectId: "", appId: "" };
-const PROFIELE = "users";          // versameling waar die app se profiele lê: { naam, gang, rol }
-const ROL_REDAKTEUR = "redakteur";  // rol-waarde vir die redaksiespan
-const ROL_HK = "hk";                // rol-waarde vir die HK (mag kommentaar wegsteek en skrap)
-const GOOGLE_AANTEKEN = true;       // wys 'n "Teken in met Google"-knoppie
+   Die Slurp gebruik dieselfde Firebase-projek en Realtime Database as die Hennops-app (sien ../shared.js).
+   Omdat dit op dieselfde webwerf loop, is 'n man wat in die app aangeteken is, hier outomaties ook aangeteken.
+   Data: slurp/likes, slurp/kommentaar, slurp/teken en slurplees/$uid (reëls in ../database.rules.json). */
+const FIREBASE = {
+  apiKey: "AIzaSyAnD6HlukBh10Vghx4Mr60u4XsIvEJD_SI",
+  authDomain: "huis-hennops.firebaseapp.com",
+  databaseURL: "https://huis-hennops-default-rtdb.firebaseio.com",
+  projectId: "huis-hennops",
+  appId: "1:1025223700383:web:1d87ba93e2555d5b6517aa"
+};
+const ROL_REDAKTEUR = "redakteur";  // roles/$uid/redakteur = true maak iemand deel van die redaksie
+const ROL_HK = "hk";                // HK, prim, onderprim, stelsel of pa (mag kommentaar wegsteek en skrap)
+const GOOGLE_AANTEKEN = false;      // die app gebruik net e-pos en wagwoord
 const JAAR = 2026;                  // die jaarboek waarvoor manne "teken"
 
 const DEMO = !FIREBASE.apiKey || !window.firebase;
@@ -1392,14 +1397,16 @@ const isHK = () => ek && ek.rol === ROL_HK;
 /* ---------- Stoor: Firebase, of die demo op hierdie toestel ---------- */
 function demoKry(kol) { try { return JSON.parse(localStorage.getItem("slurp-demo-" + kol) || "{}"); } catch { return {}; } }
 function demoSit(kol, o) { try { localStorage.setItem("slurp-demo-" + kol, JSON.stringify(o)); } catch {} }
+// Realtime Database-pad vir 'n "versameling": slurp_likes -> slurp/likes/$id; lees-geskiedenis is privaat onder slurplees/$uid.
+const pad = (kol, id = "") => kol === "slurp_lees" ? `slurplees/${ek.uid}/${id}` : `slurp/${kol.slice(6)}/${id}`;
+const rye = (v) => Object.entries(v || {}).map(([id, x]) => ({ id, ...x, at: x.at || Date.now() }));
 const Stoor = {
   async alles(kol) {
     if (kas[kol]) return kas[kol];
     try {
       if (DEMO) kas[kol] = Object.entries(demoKry(kol)).map(([id, d]) => ({ id, ...d }));
       else {
-        const s = await fb.db.collection(kol).get();
-        kas[kol] = s.docs.map((d) => { const x = d.data(); return { id: d.id, ...x, at: x.at?.toMillis ? x.at.toMillis() : (x.at || Date.now()) }; });
+        kas[kol] = rye((await fb.db.ref(pad(kol)).once("value")).val());
       }
     } catch (e) { console.warn("Slurp:", kol, e.message); kas[kol] = []; }
     return kas[kol];
@@ -1408,28 +1415,27 @@ const Stoor = {
     if (!ek) return [];
     if (DEMO) return (await this.alles(kol)).filter((d) => d.uid === ek.uid);
     try {
-      const s = await fb.db.collection(kol).where("uid", "==", ek.uid).get();
-      return s.docs.map((d) => { const x = d.data(); return { id: d.id, ...x, at: x.at?.toMillis ? x.at.toMillis() : Date.now() }; });
+      return rye((await fb.db.ref(pad(kol)).once("value")).val());
     } catch (e) { console.warn("Slurp:", kol, e.message); return []; }
   },
   async stel(kol, id, data) {
     delete kas[kol];
     if (DEMO) { const o = demoKry(kol); o[id] = { ...data, at: Date.now() }; demoSit(kol, o); return; }
-    await fb.db.collection(kol).doc(id).set({ ...data, at: firebase.firestore.FieldValue.serverTimestamp() });
+    await fb.db.ref(pad(kol, id)).set({ ...data, at: firebase.database.ServerValue.TIMESTAMP });
   },
   async voeg(kol, data) {
-    const id = DEMO ? "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) : fb.db.collection(kol).doc().id;
+    const id = DEMO ? "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) : fb.db.ref(pad(kol)).push().key;
     return this.stel(kol, id, data);
   },
   async wysig(kol, id, plak) {
     delete kas[kol];
     if (DEMO) { const o = demoKry(kol); if (o[id]) { Object.assign(o[id], plak); demoSit(kol, o); } return; }
-    await fb.db.collection(kol).doc(id).update(plak);
+    await fb.db.ref(pad(kol, id)).update(plak);
   },
   async skrap(kol, id) {
     delete kas[kol];
     if (DEMO) { const o = demoKry(kol); delete o[id]; demoSit(kol, o); return; }
-    await fb.db.collection(kol).doc(id).delete();
+    await fb.db.ref(pad(kol, id)).remove();
   }
 };
 
@@ -1451,8 +1457,13 @@ function demoSaad() {
 /* ---------- Aanteken ---------- */
 async function laaiProfiel(u) {
   let p = {};
-  try { const d = await fb.db.collection(PROFIELE).doc(u.uid).get(); if (d.exists) p = d.data(); } catch (e) { console.warn("Slurp: profiel", e.message); }
-  return { uid: u.uid, naam: p.naam || p.name || u.displayName || (u.email || "").split("@")[0], gang: p.gang || "", rol: p.rol || p.role || "lid" };
+  let r = {};
+  try {
+    const [ps, rs] = await Promise.all([fb.db.ref("profiles/" + u.uid).once("value"), fb.db.ref("roles/" + u.uid).once("value")]);
+    p = ps.val() || {}; r = rs.val() || {};
+  } catch (e) { console.warn("Slurp: profiel", e.message); }
+  const hk = !!(r.hk || r.prim || r.onderprim || r.stelsel || r.pa);
+  return { uid: u.uid, naam: p.naam || p.name || u.displayName || (u.email || "").split("@")[0], gang: p.gang || "", rol: hk ? ROL_HK : r.redakteur ? ROL_REDAKTEUR : "lid" };
 }
 function wysAanteken() {
   const v = $("#aanteken-velde");
@@ -1465,7 +1476,7 @@ function wysAanteken() {
       <label for="a-rol">Rol (net vir die demo)</label><select id="a-rol"><option value="lid">Lid</option><option value="${ROL_REDAKTEUR}">Redaksie</option><option value="${ROL_HK}">HK</option></select>
       <div class="knoppe"><button type="submit" class="hoof">Teken in</button></div>`;
   } else {
-    $("#aanteken-uitleg").textContent = "Gebruik dieselfde rekening as die Hennops-app.";
+    $("#aanteken-uitleg").textContent = "Gebruik dieselfde e-pos en wagwoord as die Hennops-app. As jy in die app aangeteken is, is jy hier ook.";
     v.innerHTML = `
       <label for="a-epos">E-pos</label><input id="a-epos" type="email" autocomplete="email" required>
       <label for="a-wagwoord">Wagwoord</label><input id="a-wagwoord" type="password" autocomplete="current-password" required>
@@ -1505,7 +1516,7 @@ function onthouLees(s) {
     l.unshift({ story: s.id, seksie: s.seksie, at: Date.now() });
     localStorage.setItem("slurp-gelees", JSON.stringify(l.slice(0, 60)));
   } catch {}
-  if (ek) Stoor.stel("slurp_lees", ek.uid + "_" + s.id, { uid: ek.uid, story: s.id, seksie: s.seksie }).catch(() => {});
+  if (ek && !DEMO) Stoor.stel("slurp_lees", s.id, { uid: ek.uid, story: s.id, seksie: s.seksie }).catch(() => {});
 }
 async function myLees() {
   let l = [];
@@ -1712,7 +1723,7 @@ function begin() {
     wys(); naAanteken(); return;
   }
   fb = { app: firebase.initializeApp(FIREBASE) };
-  fb.auth = firebase.auth(); fb.db = firebase.firestore();
+  fb.auth = firebase.auth(); fb.db = firebase.database();
   let eerste = true;
   fb.auth.onAuthStateChanged(async (u) => {
     ek = u ? await laaiProfiel(u) : null;

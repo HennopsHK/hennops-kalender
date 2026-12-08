@@ -1365,6 +1365,18 @@ h4 small{font:500 12px var(--hh-font);color:var(--hh-ink-2);margin-left:4px}
 .card-actions .link-btn{flex:1 1 0!important}
 .card-actions .link-btn.ik{flex:0 0 42px!important;width:42px!important;padding:0!important;font-size:18px!important}
 .event-title{padding-right:112px}
+.event-title{overflow-wrap:break-word!important;hyphens:auto}
+/* Rondte 8: knoppies krimp nooit kleiner as hul woorde nie (op 'n klein foon spring hulle eerder 'n ry af) */
+.card-actions{flex-wrap:wrap!important}
+.card-actions .link-btn{flex:1 1 auto!important;min-width:max-content!important;padding:0 12px!important}
+.card-actions .link-btn[data-act=rsvp]{order:-1;flex-grow:2!important}
+.card-actions .link-btn.ik{flex:0 0 42px!important;min-width:42px!important;padding:0!important}
+.slurp-kaart{position:relative;display:block;border-radius:var(--hh-r-kaart);overflow:hidden;aspect-ratio:4/3;background:#1B1B19;color:#fff;text-decoration:none;box-shadow:var(--hh-skaduwee)}
+.slurp-kaart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.slurp-kaart .sk-tx{position:absolute;inset:auto 0 0 0;padding:48px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.78));display:flex;flex-direction:column;gap:4px}
+.slurp-kaart small{font-size:12px;opacity:.85}
+.slurp-kaart b{font-family:var(--hh-kop);font-size:24px;line-height:1.15;font-weight:700}
+.slurp-kaart em{font-style:normal;font-size:13.5px;font-weight:600;color:#F0D9C8}
 </style>
 </head>
 <body>
@@ -2222,16 +2234,10 @@ function evSubsFill(src){
   const ticked = [...modalBody.querySelectorAll('input[name="f-port"]:checked')].map(i=>i.value).filter(k=>SUBS[k]);
   w.innerHTML = ticked.map(k=>subSel(k, keep[k] !== undefined ? keep[k] : ((src && src.subs && src.subs[k]) || ''), 'data-sub')).join('');
 }
-function blSubFill(cur){
-  const w = document.getElementById('bg-sw'); if(!w) return; const k = document.getElementById('bg-p').value;
-  w.innerHTML = SUBS[k] ? subSel(k, cur || '', 'id="bg-s" data-x') .replace('<div class="field">','').replace(/<\/div>$/,'') : '';
-  w.style.display = SUBS[k] ? '' : 'none';
-}
-document.addEventListener('change', ev=>{ const t = ev.target; if(t && t.name === 'f-port') evSubsFill(window.__evSrc); if(t && t.id === 'bg-p') blSubFill(); });
+document.addEventListener('change', ev=>{ const t = ev.target; if(t && t.name === 'f-port') evSubsFill(window.__evSrc); });
 const lbl = k => (HOOF.find(x=>x[0]===k) || [k, k])[1];
 const tydFmt = ms => { const d = new Date(ms); return d.getDate() + ' ' + MAANDE_NAAM[d.getMonth()].slice(0,3).toLowerCase(); };
 function subFase(uid){
-  _memberUnsubs.push(onValue(ref(db,'blogs'), s=>{ blogs = s.val() || {}; liveR(); }, ()=>{}));
   _memberUnsubs.push(onValue(ref(db,'albums'), s=>{ albums = s.val() || {}; liveR(); }, ()=>{}));
   _memberUnsubs.push(onValue(ref(db,'kennis'), s=>{ kennis = s.val() || {}; liveR(); }, ()=>{}));
   _memberUnsubs.push(onValue(ref(db,'leiers'), s=>{ leiers = s.val() || {}; liveR(); }, ()=>{}));
@@ -2477,66 +2483,24 @@ function miniCalHtml(){
     <div class="mleg"><span><i class="ev"></i>Event</span><span><i class="vp"></i>Verpligtend</span><span><i class="ro"></i>My rooster</span><span><i class="ha2"></i>HA</span></div>${det}</div>`;
 }
 
-// --- blogs per portefeulje ---
-function blogList(k, sport){ return Object.entries(blogs || {}).map(([id,b])=>({ id, ...b })).filter(b=>(!k || b.port === k) && (!sport || b.sport === sport)).sort((a,b)=>b.at - a.at); }
-function blogCard(b){ return `<button class="blogc" data-act="blogopen" data-id="${b.id}">${b.photo ? `<img src="${b.photo}" alt="">` : ''}<span class="bt"><small>${escapeHtml(lbl(b.port))}${b.sport ? ' · ' + escapeHtml(b.sport) : ''}</small><b>${escapeHtml(b.title)}</b><em>${escapeHtml(b.by || '')} · ${tydFmt(b.at)}</em></span></button>`; }
-
-// --- Hennops Blad (koerant-uitleg vir blogs) ---
-const BL_COL = { sport:'#A86E53', sosiaal:'#B4562A', kultuur:'#758378', gemeenskap:'#556F6B' }, BL_IC = { sport:'sport', sosiaal:'sosiaal', kultuur:'kuns', gemeenskap:'gem' };
-let bladF = '';
-const blRead = t => Math.max(1, Math.round(((t||'').trim().split(/\s+/).length) / 200));
-const blDate = at => { try{ return new Date(at).toLocaleDateString('af-ZA', { day:'numeric', month:'short' }); }catch(e){ return ''; } };
-const blEx = t => { const x = (t||'').replace(/\s+/g,' ').trim(); return x.length > 140 ? x.slice(0,137).trim() + '…' : x; };
-function blArt(b){ return b.photo ? `<img class="bl-img" src="${b.photo}" alt="">` : `<div class="bl-art" style="background:${BL_COL[b.port]||'#556F6B'}" aria-hidden="true"><svg class="bl-ai" viewBox="0 0 24 24"><use href="#i-${BL_IC[b.port]||'ster'}"/></svg><svg class="bl-el" viewBox="0 0 320 220"><use href="#eleph2"/></svg></div>`; }
-function blMeta(b){ return `<div class="bl-meta"><span class="bl-pill">${escapeHtml(lbl(b.port))}${b.sport ? ' · ' + escapeHtml(b.sport) : ''}</span><time>${blDate(b.at)}</time></div>`; }
-function blBy(b){ return `<div class="bl-by"><span>Deur <b>${escapeHtml(b.by || 'HK')}</b></span><span>${blRead(b.text)} min lees</span></div>`; }
-function blLead(b){ return `<button class="bl-lead" data-act="blogopen" data-id="${b.id}">${blArt(b)}${blMeta(b)}<h4>${escapeHtml(b.title)}</h4><p>${escapeHtml(blEx(b.text))}</p>${blBy(b)}</button>`; }
-function blCard(b){ return `<button class="bl-card" data-act="blogopen" data-id="${b.id}">${blArt(b)}${blMeta(b)}<h4>${escapeHtml(b.title)}</h4><p>${escapeHtml(blEx(b.text))}</p>${blBy(b)}</button>`; }
-function openBlad(){
-  const l = blogList(bladF || undefined);
-  const pills = [['','Almal'], ...HOOF].map(([k,n])=>`<button class="bl-f${(bladF||'') === k ? ' on' : ''}" data-act="bladf" data-k="${k}">${n}</button>`).join('');
-  modalBody.innerHTML = `<div class="blad"><header class="bl-mast"><h3>Die Slurp</h3><p>Die nuus van Huis Hennops sedert 2022</p></header><div class="bl-fil" role="group" aria-label="Filter">${pills}</div>${l.length ? blLead(l[0]) + (l.length > 1 ? `<div class="bl-grid">${l.slice(1).map(blCard).join('')}</div>` : '') : '<p class="hint">Nog geen stories hier nie.</p>'}</div>${unlocked ? `<button class="btn btn-secondary" style="width:100%;margin-top:12px" data-act="blognew" data-k="${bladF||'sport'}">Skryf 'n storie</button>` : ''}<div class="modal-actions"><button class="btn btn-primary" data-act="mclose">Toe</button></div>`;
-  openModal();
-}
-function nuutHtml(){
-  const l = blogList().slice(0, 3);
+// --- Die Slurp: die huis se koerant is sy eie bladsy (slurp/index.html); Tuis wys net die voorblad ---
+// Verander dit saam met UITGAWE en voorblad() in slurp/index.html as 'n nuwe uitgawe uitkom.
+const SLURP = { nommer: 1, maand: 'Desember 2026', foto: 'slurp/fotos/toeskouers.jpg', titel: 'Derby-dag: 20–20 teen Karoo', storie: 'derby-karoo' };
+function slurpHtml(){
   if(!me) return '';
-  return `<div class="sec-h">Die Slurp</div>${l.length ? `${blLead(l[0])}${l.length > 1 ? `<div class="bl-grid">${l.slice(1).map(blCard).join('')}</div>` : ''}<button class="btn btn-secondary" style="width:100%;margin-top:10px" data-act="bladopen">Lees die hele blad</button>` : `<p class="hint">Nog geen stories nie.</p>`}${unlocked ? `<button class="btn btn-secondary" style="width:100%;margin-top:8px" data-act="blognew">Skryf 'n storie</button>` : ''}`;
+  return `<div class="sec-h">Die Slurp</div>
+  <a class="slurp-kaart" href="slurp/index.html#/storie/${SLURP.storie}">
+    <img src="${SLURP.foto}" alt="" loading="lazy">
+    <span class="sk-tx"><small>Uitgawe ${SLURP.nommer} · ${SLURP.maand}</small><b>${escapeHtml(SLURP.titel)}</b><em>Lees die storie ›</em></span>
+  </a>
+  <a class="btn btn-secondary" style="display:flex;align-items:center;justify-content:center;width:100%;margin-top:10px;text-decoration:none" href="slurp/index.html">Lees Die Slurp</a>`;
 }
 function openPortSheet(k){
-  const l = blogList(k), n = events.filter(e=>!e.isCancelled && e.date >= todayStr() && getPorts(e).includes(k)).length;
+  const n = events.filter(e=>!e.isCancelled && e.date >= todayStr() && getPorts(e).includes(k)).length;
   modalBody.innerHTML = `<h3>${escapeHtml(lbl(k))}</h3>
     <button class="btn btn-primary" style="width:100%;margin-bottom:10px" data-act="portgo" data-k="${k}">Sien ${n} ${n === 1 ? 'event' : 'events'} in die kalender</button>
     ${k === 'sport' ? `<div class="fwrap" style="margin-bottom:8px">${SPORTE.map(s=>`<span class="chip">${escapeHtml(s)}</span>`).join('')}</div>` : ''}
-    <div class="bl-grid">${l.length ? l.map(blCard).join('') : '<p class="hint">Nog geen blogs hier nie.</p>'}</div>
-    ${unlocked ? `<button class="btn btn-secondary" style="width:100%;margin-top:10px" data-act="blognew" data-k="${k}">Skryf 'n blog in ${escapeHtml(lbl(k))}</button>` : ''}
     <div class="modal-actions"><button class="btn btn-secondary" data-act="mclose">Toe</button></div>`;
-  openModal();
-}
-let blogPhoto = '';
-function openBlogForm(k){
-  blogPhoto = '';
-  modalBody.innerHTML = `<h3>Skryf 'n blog</h3>
-    <div class="field"><label for="bg-p">Portefeulje</label><select id="bg-p">${HOOF.map(h=>`<option value="${h[0]}" ${h[0]===k?'selected':''}>${h[1]}</option>`).join('')}</select></div>
-    <div class="field" id="bg-sw"></div>
-    <div class="field"><label for="bg-t">Titel</label><input id="bg-t" maxlength="90" placeholder="bv. Hennops klop Wilgenhof"></div>
-    <div class="field"><label for="bg-x">Storie</label><textarea id="bg-x" maxlength="3000" style="min-height:140px"></textarea></div>
-    <div class="field"><button class="btn btn-secondary" data-act="blogpic" id="bg-pic">Voeg 'n foto by</button></div>
-    <p class="err-msg" id="bg-err"></p>
-    <div class="modal-actions"><button class="btn btn-secondary" data-act="mclose">Kanselleer</button><button class="btn btn-primary" data-act="blogsave">Plaas</button></div>`;
-  openModal(); blSubFill();
-}
-async function saveBlog(){
-  const g = id => document.getElementById(id), err = g('bg-err');
-  const title = g('bg-t').value.trim(), text = g('bg-x').value.trim(), port = g('bg-p').value;
-  if(!title || !text){ err.textContent = 'Titel en storie is nodig.'; return; }
-  const id = 'b' + Date.now().toString(36), sport = (g('bg-s') && SUBS[port]) ? g('bg-s').value : '';
-  const o = { port, title, text, by: myName(), at: Date.now() }; if(sport) o.sport = sport; if(blogPhoto) o.photo = blogPhoto;
-  try{ await set(ref(db,'blogs/'+id), o); kennisPush('blog', title, id); closeModal(); showToast('Blog geplaas'); }catch(e){ err.textContent = 'Kon nie plaas nie: ' + e.message; }
-}
-function openBlog(id){
-  const b = blogs[id]; if(!b) return;
-  modalBody.innerHTML = `<article class="bl-view">${blMeta(b)}<h3 class="bl-h">${escapeHtml(b.title)}</h3><div class="bl-byl">Deur <b>${escapeHtml(b.by || 'HK')}</b> · ${blRead(b.text)} min lees</div>${b.photo ? `<img src="${b.photo}" alt="" class="bl-pic">` : ''}<div class="bl-body">${escapeHtml(b.text)}</div></article><div class="modal-actions">${unlocked ? `<button class="btn btn-secondary" data-act="blogdel" data-id="${id}">Verwyder</button>` : ''}<button class="btn btn-primary" data-act="mclose">Toe</button></div>`;
   openModal();
 }
 
@@ -2546,7 +2510,7 @@ function bellCount(){ const s = bellSeen(); return Object.values(kennis || {}).f
 function openBell(){
   const l = Object.entries(kennis || {}).map(([id,k])=>({ id, ...k })).sort((a,b)=>b.at - a.at).slice(0, 30);
   const ik = { blog:'bell', album:'kamer', vers:'vers', event:'kal' };
-  modalBody.innerHTML = `<h3>Kennisgewings</h3>${l.length ? l.map(k=>`<div class="hrow"><div class="t"><b>${escapeHtml(k.title)}</b><small>${k.t === 'blog' ? 'Nuwe blog' : k.t === 'album' ? 'Nuwe foto-album' : k.t === 'vers' ? 'Nuwe bybelvers' : 'Nuut'} · ${tydFmt(k.at)}</small></div></div>`).join('') : '<p class="hint">Niks nuuts nie.</p>'}<div class="modal-actions"><button class="btn btn-primary" data-act="mclose">Toe</button></div>`;
+  modalBody.innerHTML = `<h3>Kennisgewings</h3>${l.length ? l.map(k=>`<div class="hrow"><div class="t"><b>${escapeHtml(k.title)}</b><small>${k.t === 'blog' ? 'Die Slurp' : k.t === 'album' ? 'Nuwe foto-album' : k.t === 'vers' ? 'Nuwe bybelvers' : 'Nuut'} · ${tydFmt(k.at)}</small></div></div>`).join('') : '<p class="hint">Niks nuuts nie.</p>'}<div class="modal-actions"><button class="btn btn-primary" data-act="mclose">Toe</button></div>`;
   openModal(); try{ localStorage.setItem('hennops-bell', String(Date.now())); }catch(e){} setTimeout(()=>render(), 0);
 }
 
@@ -2837,7 +2801,7 @@ async function makeKontrolXl(){
 
 function whenText(e){ return evDateText(e) + (!e.isPeriod && e.time ? ' · ' + e.time : ''); }
 function tuisHtml(){
-  let h = heroHtml() + vandagHtml() + aftelHtml() + wheelHtml() + t2WeekHtml() + (me ? mvdwHtml() : '') + nuutHtml();
+  let h = heroHtml() + vandagHtml() + aftelHtml() + wheelHtml() + t2WeekHtml() + (me ? mvdwHtml() : '') + slurpHtml();
   if(me && myProfile){
     const hasRoom = !!kamerOf(myProfile);
     h += staffBannerHtml() + bevestigHtml();
@@ -3810,13 +3774,7 @@ document.addEventListener('click', async (ev)=>{
     case 'studsave': saveStudy(); break;
     case 'wheel': openPortSheet(t.dataset.k); break;
     case 'portgo': closeModal(); activePortfolio = t.dataset.k; activeFilter = 'alle'; view = 'lys'; setPage('kalender'); break;
-    case 'blogopen': openBlog(t.dataset.id); break;
     case 'bladopen': location.href = 'slurp/index.html'; break;   // Die Slurp is sy eie bladsy
-    case 'bladf': bladF = t.dataset.k || ''; openBlad(); break;
-    case 'blognew': openBlogForm(t.dataset.k || 'sport'); break;
-    case 'blogpic': pickFile(async f=>{ try{ blogPhoto = await resizeImg(f, 800, false, 140000); document.getElementById('bg-pic').textContent = 'Foto gekies'; }catch(e){ showToast(e.message); } }); break;
-    case 'blogsave': saveBlog(); break;
-    case 'blogdel': try{ await remove(ref(db,'blogs/'+t.dataset.id)); closeModal(); showToast('Verwyder'); }catch(e){ showToast('Kon nie: '+e.message); } break;
     case 'bell': openBell(); break;
     case 'vsk': openVsk(t.dataset.id); break;
     case 'vsktog': togVsk(t.dataset.uid, t); break;

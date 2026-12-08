@@ -129,6 +129,18 @@ test('net die HK ken kentekens toe; jy sien net joune', async () => {
   await assertFails(db('lid2').ref('kentekens/lid1').once('value'));
 });
 
+test('Die Slurp: lede like en lewer kommentaar net as hulself; net die HK skrap ander se kommentaar', async () => {
+  await assertFails(db('vreemd').ref('slurp').once('value'));
+  await assertSucceeds(db('lid1').ref('slurp/likes/storie_lid1').set({ story: 'storie', uid: 'lid1', at: 1 }));
+  await assertFails(db('lid1').ref('slurp/likes/storie_lid2').set({ story: 'storie', uid: 'lid2', at: 1 }));
+  await assertSucceeds(db('lid1').ref('slurp/kommentaar/k1').set({ story: 'storie', uid: 'lid1', teks: 'Lekker', at: 1 }));
+  await assertFails(db('lid2').ref('slurp/kommentaar/k2').set({ story: 'storie', uid: 'lid1', teks: 'Vals', at: 1 }));
+  await assertSucceeds(db('lid2').ref('slurp/kommentaar/k1').update({ gerapporteer: true }));
+  await assertFails(db('lid2').ref('slurp/kommentaar/k1').remove());
+  await assertSucceeds(db('hk1').ref('slurp/kommentaar/k1').remove());
+  await assertFails(db('lid2').ref('slurplees/lid1').once('value'));
+});
+
 test('nie-lede sien nie die ledelys nie', async () => {
   await assertFails(db('vreemd').ref('profiles').once('value'));
   await assertSucceeds(db('lid1').ref('profiles').once('value'));

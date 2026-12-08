@@ -193,6 +193,31 @@
         ".write": "auth != null && (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true)"
       }
     },
+    "slurp": {
+      ".read": "auth != null && root.child('kodetoets/'+auth.uid).exists()",
+      "likes": {
+        "$k": {
+          ".write": "auth != null && root.child('kodetoets/'+auth.uid).exists() && $k.endsWith('_' + auth.uid)",
+          ".validate": "newData.child('uid').val() === auth.uid && newData.child('story').isString()"
+        }
+      },
+      "kommentaar": {
+        "$id": {
+          ".write": "auth != null && root.child('kodetoets/'+auth.uid).exists() && ((!data.exists() && newData.child('uid').val() === auth.uid) || (data.child('uid').val() === auth.uid && !newData.exists()) || (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true))",
+          ".validate": "!newData.exists() || (newData.child('teks').isString() && newData.child('teks').val().length <= 500)",
+          "gerapporteer": { ".write": "auth != null && root.child('kodetoets/'+auth.uid).exists() && newData.val() === true" }
+        }
+      },
+      "teken": {
+        "$id": {
+          ".write": "auth != null && root.child('kodetoets/'+auth.uid).exists() && ($id.endsWith('_' + auth.uid) || (root.child('roles/'+auth.uid+'/hk').val() === true || root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true))",
+          ".validate": "!newData.exists() || (newData.child('teks').isString() && newData.child('teks').val().length <= 280)"
+        }
+      }
+    },
+    "slurplees": {
+      "$uid": { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid" }
+    },
     "aansoeke": {
       ".read": "auth != null && (root.child('roles/'+auth.uid+'/prim').val() === true || root.child('roles/'+auth.uid+'/stelsel').val() === true || root.child('roles/'+auth.uid+'/pa').val() === true || root.child('roles/'+auth.uid+'/onderprim').val() === true)",
       "$uid": {
