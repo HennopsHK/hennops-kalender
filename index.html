@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="brand.css">
+<script>/* Foutverslag: vang foute vroeg, ook as die hoofkode nie laai nie. */(function(){function s(m){try{var l=JSON.parse(localStorage.getItem("hennops-foute")||"[]");l.push({at:Date.now(),m:String(m).slice(0,300),p:(window.__pg||"?")});localStorage.setItem("hennops-foute",JSON.stringify(l.slice(-20)));}catch(e){}}window.addEventListener("error",function(e){s((e.message||"Fout")+(e.filename?" @"+e.filename.split("/").pop()+":"+e.lineno:""));});window.addEventListener("unhandledrejection",function(e){s("Belofte: "+(e.reason&&(e.reason.message||e.reason)));});})();</script>
 <style>
 :root{
   --bg:#E6DCCB;
@@ -1345,6 +1346,25 @@ h4 small{font:500 12px var(--hh-font);color:var(--hh-ink-2);margin-left:4px}
 /* Wie ons is: vyf kleure */
 .h2-wie .inf-row:nth-child(4) .ic{background:#5F6E63!important}
 .h2-wie .inf-row:nth-child(5) .ic{background:#975F45!important}
+/* Rondte 6: knoppies op die foon, opkoms-oorsig, foutverslag */
+/* Etiket en ⋯ sit regs bo in die hoek, sodat die titel en knoppies die volle breedte kry */
+.event-card{position:relative}
+.event-side{position:absolute;top:12px;right:12px;max-width:none!important}
+.event-title{padding-right:118px}
+.card-actions{flex-wrap:wrap!important}
+.card-actions .link-btn{flex:1 1 90px!important;min-width:0!important}
+.card-actions .link-btn[data-share-event]{flex:0 0 auto!important}
+.ov-row{margin:0 0 12px}
+.ov-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 5px;font-size:14px;font-weight:600}
+.ov-t small{font-weight:400;color:var(--hh-ink-2);font-size:12.5px}
+.ov-t b{font-variant-numeric:tabular-nums}
+.ov-trk{height:10px;border-radius:5px;background:var(--hh-lyn);overflow:hidden}
+.ov-trk i{display:block;height:100%;border-radius:5px}
+.fout-pre{white-space:pre-wrap;word-break:break-word;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--hh-room-2);border-radius:12px;padding:12px;max-height:46vh;overflow:auto;margin:0 0 12px}
+.card-actions{flex-wrap:nowrap!important}
+.card-actions .link-btn{flex:1 1 0!important}
+.card-actions .link-btn.ik{flex:0 0 42px!important;width:42px!important;padding:0!important;font-size:18px!important}
+.event-title{padding-right:112px}
 </style>
 </head>
 <body>
@@ -1830,7 +1850,7 @@ function cardHtml(e, today){
       <div class="card-actions">
         <button class="link-btn" data-act="evopen" data-id="${e.id}">Meer ›</button>
         ${canRsvp ? `<button class="link-btn ${iGo?'on':''}" data-act="rsvp" data-id="${e.id}">${iGo?'Jy gaan ✓':'Ek gaan'}${rsCount?`<i class="rs-n">${rsCount}</i>`:''}</button>` : ''}
-        ${unlocked ? `<button class="link-btn" data-share-event="${e.id}">↗ Deel</button>` : ''}
+        ${unlocked ? `<button class="link-btn ik" data-share-event="${e.id}" aria-label="Deel op WhatsApp">↗</button>` : ''}${unlocked && !isConfirming ? `<button class="link-btn ik" data-open-confirm="${e.id}" title="Opsies" aria-label="Opsies">⋯</button>` : ''}
       </div>
       ${unlocked && rsCount ? `<div class="event-notes" style="margin-top:2px">Gaan: ${Object.values(rs).map(x=>escapeHtml(x.name||'(sonder naam)')).join(', ')}</div>` : ''}
       ${unlocked && isConfirming ? `<div class="manage">
@@ -1846,7 +1866,7 @@ function cardHtml(e, today){
       ${isCancelled ? `<span class="cat-tag" style="background:#B84A3E">Gekanselleer</span>` : `<span class="cat-tag" style="background:${cat.hex}">${cat.label}</span>`}
       ${isNew && !isCancelled ? `<span class="cat-tag" style="background:var(--accent-dark)">Nuut</span>` : ''}
       ${isOngoing && !isCancelled ? `<span class="cat-tag" style="background:var(--sage)">Nou aan die gang</span>` : ''}
-      ${unlocked && !isConfirming ? `<button class="menu-btn" data-open-confirm="${e.id}" title="Opsies" aria-label="Opsies">⋯</button>` : ''}
+
     </div>
   </div>`;
 }
@@ -2016,6 +2036,7 @@ function navIcon(k){
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
 }
 function renderNav(){
+  window.__pg = page + (page === 'kalender' ? '/' + view : '');   // vir die foutverslag
   let nav = document.getElementById('bnav');
   if(!nav){ nav = document.createElement('nav'); nav.id = 'bnav'; nav.className = 'bnav'; nav.setAttribute('aria-label', 'Hoofkieslys'); document.body.appendChild(nav); }
   const items = [['tuis','Tuis','tuis'],['kalender','Kalender','kal'],['huis','Huis','huis'],['ek','Ek','ek']];
@@ -2158,7 +2179,7 @@ function autoIcons(root){
     if(tile && k && lead && lead.classList.contains('emi')) lead.remove();
     else if(tile && !k && lead && lead.classList.contains('emi')){ lead.classList.add('ai','ait'); return; }
     if(el.querySelector('svg,img,.emi,.ic,.pt,.ai,.gp')) return;   // het reeds 'n ikoon of foto
-    if(!k && tile) k = 'doc';   // elke teël kry 'n ikoon, sodat die lys netjies in een lyn staan
+    if(!k && el.matches('details > summary')) k = 'doc';   // uitvou-lyste (bv. tradisies) kry almal 'n ikoon
     if(!k){ AI_MISS.push(txt.trim().slice(0,40)); return; }
     const sp = document.createElement('span'); sp.className = 'ai' + (tile ? ' ait' : ''); sp.setAttribute('aria-hidden','true');
     sp.innerHTML = '<svg viewBox="0 0 24 24"><use href="#i-'+k+'"/></svg>';
@@ -2336,7 +2357,9 @@ function kentVerdien(){
   KENT.forEach(k=>{ if(got[k.id] && k.vlak){ KENT.forEach(j=>{ if(j.basis === k.basis && j.vlak && KORDE.indexOf(j.vlak) < KORDE.indexOf(k.vlak) && !got[j.id]) got[j.id] = { auto:true, via:k.id }; }); } });
   return { got, tel };
 }
-function kImg(k, on){ return `<img class="kt-img${on ? '' : ' af'}" src="assets/kentekens/${k.id}.webp" alt="" loading="lazy">`; }
+// shortcut: kentekens lê in die hoofgids op GitHub (só opgelaai); skuif hulle eendag na assets/kentekens en pas KPAD aan.
+const KPAD = '';
+function kImg(k, on){ return `<img class="kt-img${on ? '' : ' af'}" src="${KPAD}${k.id}.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`; }
 function kentHtml(){
   if(!me) return '';
   laaiMyKent();
@@ -2904,6 +2927,7 @@ function ekHtml(){
       ${infRow('oormy','🐘','Wat ander van my sien','Jou kaart in die ledegids','')}
       ${(()=>{ const t0 = todayStr(), ex = rosterList().find(x=>x.datum >= t0), n0 = ex ? daysBetween(t0, ex.datum) : 0; return infRow('rstopen','📚','My rooster', ex ? 'Volgende: ' + escapeHtml(ex.vak) + ' · ' + (n0 === 0 ? 'vandag' : n0 === 1 ? 'môre' : 'oor ' + n0 + ' dae') : 'Klasrooster en assesserings',''); })()}
       ${infRow('aansopen','🛏','Oorslaap of kuier','My aansoeke','')}
+      ${infRow('foutopen','🔧','Foutverslag','Lyk iets verkeerd? Stuur dit vir die HK','')}
       ${infRow('meopen','⚙️','Instellings en teken uit','Wysig profiel, wagwoord, rekening','')}
     </div>
 `;
@@ -3787,7 +3811,7 @@ document.addEventListener('click', async (ev)=>{
     case 'wheel': openPortSheet(t.dataset.k); break;
     case 'portgo': closeModal(); activePortfolio = t.dataset.k; activeFilter = 'alle'; view = 'lys'; setPage('kalender'); break;
     case 'blogopen': openBlog(t.dataset.id); break;
-    case 'bladopen': bladF = ''; openBlad(); break;
+    case 'bladopen': location.href = 'slurp/index.html'; break;   // Die Slurp is sy eie bladsy
     case 'bladf': bladF = t.dataset.k || ''; openBlad(); break;
     case 'blognew': openBlogForm(t.dataset.k || 'sport'); break;
     case 'blogpic': pickFile(async f=>{ try{ blogPhoto = await resizeImg(f, 800, false, 140000); document.getElementById('bg-pic').textContent = 'Foto gekies'; }catch(e){ showToast(e.message); } }); break;
@@ -3837,6 +3861,10 @@ document.addEventListener('click', async (ev)=>{
     case 'nav': if(t.dataset.p === 'hk') openHKMenu(); else setPage(t.dataset.p); break;
     case 'bordopen': setPage('bord'); break;
     case 'hkterug': _vanHK = false; openHKMenu(); break;
+    case 'foutopen': openFoutverslag(); break;
+    case 'foutkopie': try{ await navigator.clipboard.writeText(foutTeks()); showToast('Gekopieer'); }catch(e){ showToast('Kon nie kopieer nie'); } break;
+    case 'foutwa': window.open('https://wa.me/?text=' + encodeURIComponent(foutTeks()), '_blank'); break;
+    case 'foutskoon': lsDel(FOUT_KEY); openFoutverslag(); break;
     case 'rsttab': rstTab = t.dataset.v; openRstModal(); break;
     case 'rstklas': addKlas(); break;
     case 'betopen': openBetrokke(); break;
@@ -4844,7 +4872,7 @@ async function openOorsig(mode){
   modalBody.innerHTML = `<h3>Opkoms-oorsig</h3>
     <p class="hint" style="margin:-8px 0 10px">Laaste ${held.length} byeenkoms${held.length === 1 ? '' : 'te'} met opkoms, ${mems.length} lede.</p>
     ${tab}
-    <div class="pt-list">${rows.map(r=>`<div class="pt-row"><div class="pt-bar" style="flex:1"><i style="width:${Math.max(4,r.pct)}%;background:${col(r.pct)}"></i><span>${escapeHtml(r.k)} · ${r.n}</span></div><b style="min-width:42px;text-align:right">${r.pct}%</b></div>`).join('')}</div>
+    <div class="pt-list">${rows.map(r=>`<div class="ov-row"><div class="ov-t"><span>${escapeHtml(r.k)} <small>${r.n} ${r.n === 1 ? 'man' : 'manne'}</small></span><b>${r.pct}%</b></div><div class="ov-trk"><i style="width:${Math.max(3,r.pct)}%;background:${col(r.pct)}"></i></div></div>`).join('')}</div>
     <div class="sec-h">Het die laaste 3 gemis${miss.length ? ' (' + miss.length + ')' : ''}</div>
     ${held.length < 3 ? '<p class="hint">Eers na 3 byeenkomste met opkoms.</p>' : miss.length ? miss.slice(0,25).map(m=>`<button class="hrow" data-act="kontoor" data-uid="${m.uid}" style="cursor:pointer;width:100%;text-align:left;background:none;border:0;font:inherit"><div class="t"><b>${escapeHtml(m.naam)}</b><small>${escapeHtml(m.p.jaar||'')}${m.p.kamer ? ' · kamer ' + escapeHtml(m.p.kamer) : ''}</small></div><span>›</span></button>`).join('') + (miss.length > 25 ? `<p class="hint">En ${miss.length - 25} meer.</p>` : '') : '<p class="hint">Almal was ten minste een keer daar. Mooi so.</p>'}
     <div class="modal-actions"><button class="btn btn-secondary" data-act="mclose">Sluit</button></div>`;
@@ -5909,6 +5937,19 @@ async function delRst(id){
   catch(e){ showToast('Kon nie: ' + e.message); }
 }
 
+// Foutverslag: die app onthou die laaste 20 foute op die foon, sodat iemand dit kan stuur.
+const FOUT_KEY = 'hennops-foute';
+function foutTeks(){
+  const l = JSON.parse(lsGet(FOUT_KEY) || '[]');
+  const sw = navigator.serviceWorker && navigator.serviceWorker.controller ? 'aan' : 'af';
+  return `Huis Hennops-foutverslag\nToestel: ${navigator.userAgent}\nSkerm: ${screen.width}x${screen.height}, venster ${innerWidth}x${innerHeight}\nApp-modus: ${matchMedia('(display-mode: standalone)').matches ? 'tuisskerm' : 'blaaier'} · service worker ${sw}\n\n` + (l.length ? l.map(x=>`${new Date(x.at).toLocaleString('af-ZA')} [${x.p}] ${x.m}`).join('\n') : 'Geen foute aangeteken nie.');
+}
+function openFoutverslag(){
+  modalBody.innerHTML = `<h3>Foutverslag</h3><p class="hint" style="margin:-8px 0 10px">Lyk iets verkeerd? Neem ook 'n skermskoot, en stuur dit saam met hierdie verslag.</p><pre class="fout-pre">${escapeHtml(foutTeks())}</pre>
+    <div class="modal-actions"><button class="btn btn-secondary" data-act="foutkopie">Kopieer</button><button class="btn btn-primary" data-act="foutwa">Stuur op WhatsApp</button></div>
+    <button class="link-btn" data-act="foutskoon" style="margin-top:8px">Vee die lys skoon</button>`;
+  openModal();
+}
 // ---------- START ----------
 initApp();
 </script>

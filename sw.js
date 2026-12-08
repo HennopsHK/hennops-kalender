@@ -2,7 +2,7 @@
 // Bladsye, kode en style (html, js, json, css) kom eers van die netwerk, sodat almal die nuutste weergawe kry, en val terug op die kopie.
 // Prente en ikone kom eers uit die kopie en word in die agtergrond opgedateer.
 // Verhoog WEERGAWE as jy die lys hieronder verander.
-const WEERGAWE = 'hennops-v13';
+const WEERGAWE = 'hennops-v14';
 const LEERS = [
   './', 'index.html', 'kamers.html', 'shared.js', 'brand.css', 'manifest.json',
   'icon-180.png', 'icon-192.png', 'icon-512.png',

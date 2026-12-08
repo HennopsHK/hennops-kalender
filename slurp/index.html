@@ -1,0 +1,1761 @@
+<!doctype html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Slurp · Huis Hennops</title>
+<meta name="description" content="Die Slurp: Huis Hennops se blad. Nuus, sport, kultuur en die gange.">
+<meta name="theme-color" content="#ECE8E1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* ===== Die Slurp: styl ===== */
+:root{
+  --papier:#ECE8E1; --kaart:#FBF8F3; --ink:#191D1B; --grys:#4A514D; --lyn:rgba(25,29,27,.25);
+  --roes:#8E5A43; --roes-lig:#A86E53; --roes-pastel:#E0A98A; --groen:#5F6E63; --sand:#D9D0C3;
+  --opskrif:Anton,Impact,"Arial Narrow",sans-serif; --etiket:Jost,system-ui,sans-serif;
+  --lees:Newsreader,Georgia,serif; --hand:Caveat,cursive;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--ink);font-family:var(--etiket)}
+img{max-width:100%;display:block}
+a{color:var(--roes)} a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--roes-lig);outline-offset:2px}
+.blad{max-width:720px;margin:0 auto;background:var(--papier);min-height:100vh;position:relative;overflow-x:clip}
+.an{font-family:var(--opskrif);font-weight:400;text-transform:uppercase;letter-spacing:-.005em;line-height:.9;margin:0}
+.kl{margin:0;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--grys)}
+.nr{display:flex;align-items:center;gap:12px;margin:0;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.nr::after{content:"";flex:1;height:1px;background:var(--ink);opacity:.3}
+.les p{margin:14px 0 0;font-family:var(--lees);font-size:18px;line-height:1.65;max-width:62ch}
+.les p:first-child{font-size:20px;line-height:1.55}
+.deur{margin:12px 0 0;font-size:13px;color:var(--grys)}
+.wrap{padding:0 20px}
+.knop{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:var(--roes);color:#fff;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.knop:hover{color:#fff;background:var(--ink)}
+.knop.lig{background:var(--papier);color:var(--ink)}
+.teks-knop{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+
+/* kop en seksiebalk */
+.kop{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--lyn);background:rgba(236,232,225,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .4s,border-color .4s,color .4s}
+.kop .naam,.kop small,.kop .datum{transition:color .4s}
+body.toe-blaai .kop{background:transparent;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.toe-blaai .kop .naam,body.toe-blaai .kop small,body.toe-blaai .kop .datum{color:var(--papier)}
+body.toe-blaai .kop .streep{background:rgba(236,232,225,.3)}
+.kop .naam{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.kop .naam .an{font-size:22px;line-height:1}
+.kop .streep{width:1px;height:22px;background:var(--lyn)}
+.kop small{font-size:9.5px;font-weight:600;letter-spacing:.14em;line-height:1.3;color:var(--grys)}
+.kop .datum{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--grys);text-transform:uppercase;white-space:nowrap}
+.kop small{white-space:nowrap}
+@media (max-width:420px){.kop .tweede{display:none}}
+.balk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--lyn)}
+.balk a{padding:14px 0;text-align:center;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-left:1px solid var(--lyn)}
+.balk a:first-child{border-left:0}
+.balk a[aria-current="page"]{background:var(--ink);color:var(--papier)}
+
+/* nota */
+.nota{position:relative;margin:34px 26px 0;padding:18px 18px 14px;background:var(--kaart);box-shadow:0 12px 24px -16px rgba(25,29,27,.6);transform:rotate(-1.5deg);max-width:560px}
+.nota::before{content:"";position:absolute;top:-10px;left:50%;width:86px;height:20px;margin-left:-43px;background:rgba(168,110,83,.4)}
+.nota b{display:block;font-family:var(--hand);font-weight:700;font-size:30px;line-height:1;color:var(--roes)}
+.nota p{margin:6px 0 0;font-family:var(--lees);font-size:18px;line-height:1.5}
+
+/* storielys */
+.ry{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--lyn);text-decoration:none;color:var(--ink)}
+.ry:last-child{border-bottom:1px solid var(--lyn)}
+.ry img{width:110px;height:84px;object-fit:cover;filter:grayscale(1) contrast(1.1);flex:none}
+.ry .an{font-size:24px;line-height:1;margin-top:4px}
+.ry:hover .an{color:var(--roes)}
+.pyl{width:30px;height:30px;border-radius:50%;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+
+/* voet */
+.voet{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:40px;padding:16px 20px 22px;border-top:1px solid var(--lyn);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--grys)}
+.voet .an{font-size:18px;letter-spacing:0;color:var(--ink)}
+
+/* voorblad */
+.held-nuus{position:relative;padding:22px 20px 0}
+.held-nuus .bo{display:flex;justify-content:space-between;align-items:center}
+.held-nuus h1{margin-top:14px;font-size:clamp(78px,22.5vw,158px);line-height:.85;white-space:nowrap}
+.held-nuus .krul{display:block;width:62%;max-width:420px;height:auto;margin:4px 0 0 2px}
+.held-nuus .krul path{stroke-dasharray:420;stroke-dashoffset:0}
+.held-nuus .onder{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:18px}
+.voorblad-hoof{position:relative;display:block;margin:30px 20px 0;color:#fff;text-decoration:none;overflow:hidden;aspect-ratio:4/5;max-height:640px}
+@media (min-width:560px){.voorblad-hoof{aspect-ratio:auto;height:600px}}
+@media (max-width:480px){.kop .datum{display:none}}
+.voorblad-hoof img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(1) contrast(1.1);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .8s}
+.voorblad-hoof:hover img{transform:scale(1.05);filter:grayscale(.2) contrast(1.05)}
+.voorblad-hoof::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,29,27,0) 35%,rgba(25,29,27,.88))}
+.voorblad-hoof .son{position:absolute;z-index:1;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:var(--roes-lig);mix-blend-mode:multiply}
+.voorblad-hoof .teks{position:absolute;z-index:2;left:20px;right:20px;bottom:22px}
+.voorblad-hoof .tag{display:inline-block;padding:5px 9px;background:var(--roes);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.voorblad-hoof h2{margin-top:12px;font-size:clamp(46px,13vw,76px);line-height:.9}
+.voorblad-hoof p{margin:10px 0 0;font-family:var(--lees);font-size:18px;line-height:1.5;color:#EDE7DF;max-width:46ch}
+.voorblad-hoof .lees{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.voorblad-hoof .lees span{transition:transform .3s}
+.voorblad-hoof:hover .lees span{transform:translateX(6px)}
+.donker-blok{position:relative;margin-top:30px;padding:28px 20px 30px;background:var(--ink);color:var(--papier);overflow:hidden}
+.donker-blok .son{position:absolute;right:-50px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:var(--roes-lig)}
+
+/* sport */
+.held-sport{position:relative;min-height:600px;color:#fff;overflow:hidden}
+.held-sport>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.held-sport::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,29,27,.55),rgba(25,29,27,0) 45%,rgba(25,29,27,.35))}
+.held-sport h1{position:relative;z-index:1;padding:22px 20px 0;font-size:clamp(96px,27vw,140px);line-height:.86}
+.glas{position:absolute;z-index:1;left:16px;bottom:24px;width:200px;padding:12px 14px;background:rgba(236,232,225,.16);border:1px solid rgba(236,232,225,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.telling{position:relative;height:430px;margin:22px 20px 0}
+.telling img{width:100%;height:100%;object-fit:cover}
+.telling .chips{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:1fr 1fr 54px;gap:8px}
+.chip{padding:10px 12px;background:rgba(25,29,27,.78);color:#fff;text-decoration:none}
+.groot-syfer{margin:24px 20px 0;display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:end}
+.skuif{margin-top:18px;display:flex;gap:10px;overflow-x:auto;padding:0 20px;scroll-snap-type:x mandatory}
+.skuif figure{flex:none;width:200px;margin:0;scroll-snap-align:start}
+.skuif img{width:200px;height:250px;object-fit:cover}
+.skuif figcaption{margin-top:8px;font-size:14px;font-weight:600}
+.dae{margin:18px 20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dae div{padding-top:12px;border-top:2px solid var(--ink)}
+.dae div+div{border-color:var(--roes)}
+.dae p{margin:6px 0 0;font-size:15.5px;line-height:1.45}
+
+/* kultuur */
+.held-kultuur{position:relative;min-height:720px;overflow:hidden}
+.held-kultuur .son{position:absolute;right:24px;top:36px;width:150px;height:150px;border-radius:50%;background:var(--roes-lig)}
+.held-kultuur .lae{position:absolute;left:0;bottom:0;width:100%;height:420px}
+.held-kultuur .foto{position:absolute;left:0;right:0;bottom:0;width:100%;height:330px;object-fit:cover;object-position:center 25%;clip-path:polygon(0 18%,8% 14%,16% 19%,25% 11%,34% 16%,43% 8%,52% 13%,61% 6%,70% 11%,79% 4%,88% 9%,100% 2%,100% 100%,0 100%)}
+.hand{font-family:var(--hand);font-weight:700}
+.skeur{clip-path:polygon(0 0,100% 0,100% 92%,92% 95%,84% 91%,75% 96%,66% 92%,57% 97%,48% 93%,39% 97%,30% 92%,21% 96%,12% 92%,5% 96%,0 93%)}
+.dank{position:relative;margin:34px 20px 0;padding:24px 20px;background:var(--groen);color:#fff;clip-path:polygon(0 3%,10% 0,22% 3%,35% 0,48% 3%,61% 0,74% 3%,87% 0,100% 2%,100% 97%,88% 100%,75% 97%,62% 100%,49% 97%,36% 100%,23% 97%,10% 100%,0 97%)}
+.dank .nr::after{background:#fff}
+.dank .an{font-size:24px;line-height:1.1;margin-top:4px}
+.dank small{display:block;margin-top:2px;font-size:14px;color:#E6EAE4}
+
+/* artikel */
+.artikel h1{font-size:clamp(46px,13vw,72px);line-height:.92;margin-top:16px}
+.artikel .foto-hou{margin-top:20px}
+.artikel .hoof-foto{width:100%;aspect-ratio:4/3;object-fit:cover}
+
+/* ===== kieslys ===== */
+.kop-regs{display:flex;align-items:center;gap:12px}
+.kieslys-knop{position:relative;z-index:31;width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:background .3s,transform .3s}
+.kieslys-knop span{position:absolute;width:16px;height:2px;border-radius:2px;background:var(--papier);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.kieslys-knop span:first-child{transform:translateY(-3px)}
+.kieslys-knop span:last-child{transform:translateY(3px)}
+.kieslys-knop:hover{transform:scale(1.07)}
+.kieslys-knop[aria-expanded="true"]{background:var(--roes-lig)}
+.kieslys-knop[aria-expanded="true"] span:first-child{transform:rotate(45deg)}
+.kieslys-knop[aria-expanded="true"] span:last-child{transform:rotate(-45deg)}
+.kieslys{position:fixed;inset:0;z-index:30;max-width:720px;margin:0 auto;background:var(--ink);color:var(--papier);padding:92px 24px 28px;display:flex;flex-direction:column;overflow-y:auto;clip-path:circle(0px at calc(100% - 42px) 38px);transition:clip-path .75s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.kieslys.oop{clip-path:circle(150% at calc(100% - 42px) 38px);visibility:visible}
+.kieslys .son{position:absolute;right:-90px;bottom:-90px;width:260px;height:260px;border-radius:50%;background:var(--roes-lig);opacity:.9;transform:scale(.3);transition:transform 1s cubic-bezier(.2,.7,.2,1) .25s}
+.kieslys.oop .son{transform:scale(1)}
+.kieslys ol{position:relative;list-style:none;margin:0;padding:0}
+.kieslys li{border-top:1px solid rgba(236,232,225,.18);overflow:hidden}
+.kieslys li:last-child{border-bottom:1px solid rgba(236,232,225,.18)}
+.kieslys .item{display:flex;align-items:center;gap:16px;padding:16px 0;color:var(--papier);text-decoration:none;transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.7,.2,1),padding .35s,color .3s}
+.kieslys.oop .item{transform:none;transition-delay:calc(.22s + var(--i) * .07s),0s,0s}
+.kieslys .item small{width:26px;flex:none;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--roes-pastel)}
+.kieslys .item .an{font-size:clamp(42px,12vw,64px);line-height:.95}
+.kieslys .item em{display:block;margin-top:4px;font-style:normal;font-size:13px;color:#BDB7AD}
+.kieslys .item b{margin-left:auto;font-size:22px;font-weight:400;opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .3s}
+.kieslys .item:hover,.kieslys .item:focus-visible{padding-left:10px;color:var(--roes-pastel)}
+.kieslys .item:hover b,.kieslys .item:focus-visible b{opacity:1;transform:none}
+.kieslys .onder{position:relative;margin-top:auto;padding-top:30px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .5s .6s}
+.kieslys.oop .onder{opacity:1}
+.kieslys .onder a{color:var(--papier);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.kieslys .onder a:hover{color:var(--roes-pastel)}
+body.toe-blaai{overflow:hidden}
+
+/* ===== galery ===== */
+.galery{margin:22px 20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.galery figure{margin:0}
+.galery figure.wyd{grid-column:1 / -1}
+.galery button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
+.galery img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+.galery .wyd img{aspect-ratio:16/10}
+.galery button:hover img{transform:scale(1.05)}
+.galery figcaption{margin-top:8px}
+.galery figcaption p{margin:4px 0 0;font-family:var(--lees);font-size:16px;line-height:1.45}
+dialog.groot{max-width:min(92vw,900px);padding:0;border:0;background:transparent;color:var(--papier)}
+dialog.groot::backdrop{background:rgba(25,29,27,.88);backdrop-filter:blur(4px)}
+dialog.groot img{max-height:78vh;width:auto;margin:0 auto}
+dialog.groot p{margin:12px 0 0;font-family:var(--lees);font-size:17px;text-align:center}
+dialog.groot button{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:var(--papier);color:var(--ink);font-size:20px;cursor:pointer}
+dialog.groot[open]{animation:inzoem .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes inzoem{from{opacity:0;transform:scale(.94)}}
+
+/* ===== vorm ===== */
+.stappe{margin:22px 20px 0;display:grid;gap:12px}
+.stap{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--lyn)}
+.stap .an{font-size:40px;color:var(--roes)}
+.stap p{margin:2px 0 0;font-family:var(--lees);font-size:17px;line-height:1.5}
+.vorm{margin:24px 20px 0;padding:22px 18px;background:var(--kaart);box-shadow:0 14px 30px -22px rgba(25,29,27,.6)}
+.veld{display:grid;gap:6px;margin-top:16px}
+.veld:first-child{margin-top:0}
+.veld label,.veld legend{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.veld input[type=text],.veld input[type=email],.veld select,.veld textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid rgba(25,29,27,.35);border-radius:0;background:#fff;font-family:var(--etiket);font-size:16px;color:var(--ink);transition:border-color .25s,box-shadow .25s}
+.veld textarea{min-height:180px;font-family:var(--lees);font-size:17px;line-height:1.55;resize:vertical}
+.veld input:focus,.veld select:focus,.veld textarea:focus{outline:none;border-color:var(--roes);box-shadow:0 0 0 3px rgba(168,110,83,.25)}
+.veld small{font-size:13px;color:var(--grys)}
+.oplaai{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;border:1.5px dashed rgba(25,29,27,.45);cursor:pointer;transition:border-color .25s,background .25s}
+.oplaai:hover{border-color:var(--roes);background:rgba(168,110,83,.06)}
+.oplaai input{position:absolute;opacity:0;width:1px;height:1px}
+.merk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px;line-height:1.4;cursor:pointer}
+.merk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--roes);flex:none}
+.rolle{display:none;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rolle.wys{display:flex}
+.rolle label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--lyn);font-size:14px;cursor:pointer}
+.rolle input{accent-color:var(--roes)}
+.boodskap{margin-top:14px;padding:12px 14px;font-size:15px;line-height:1.45;background:#E9EFE9;border-left:0}
+.span{margin:22px 20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.span div{padding:14px 12px;background:var(--ink);color:var(--papier);transition:transform .35s,background .35s}
+.span div:hover{transform:translateY(-4px);background:var(--roes)}
+.span .an{font-size:22px}
+.span p{margin:6px 0 0;font-size:13px;line-height:1.4;color:#D6D0C6}
+@media (max-width:420px){.span{grid-template-columns:1fr}}
+
+/* ===== afwerking ===== */
+a,button{-webkit-tap-highlight-color:transparent}
+.ry{margin:0 -8px;padding-left:8px;padding-right:8px;transition:background .3s}
+.ry:hover{background:rgba(25,29,27,.04)}
+.ry:focus-visible{outline-offset:-3px}
+.artikel .les p:first-child::first-letter{float:left;font-family:var(--opskrif);font-size:76px;line-height:.82;margin:6px 10px 0 0;color:var(--roes)}
+section+section{scroll-margin-top:12px}
+.balk a:focus-visible{outline-offset:-3px}
+.knop:active,.teks-knop:active,.ry:active{opacity:.85}
+
+/* ===== beweging en hover ===== */
+html{scroll-behavior:smooth}
+#vordering{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--roes-lig);transform:scaleX(0);transform-origin:left;z-index:20;pointer-events:none}
+.foto-hou{overflow:hidden}
+.foto-hou img,.telling img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.foto-hou:hover img,.telling:hover img{transform:scale(1.04)}
+.telling{overflow:hidden}
+.ry img{transition:filter .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.ry:hover img,.ry:focus-visible img{filter:none;transform:scale(1.06)}
+.ry .an{transition:color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.ry:hover .an{transform:translateX(4px)}
+.pyl{transition:background .3s,color .3s,border-color .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.ry:hover .pyl{background:var(--roes);border-color:var(--roes);color:#fff;transform:translateX(4px) rotate(-45deg)}
+.knop span,.teks-knop span{display:inline-block;transition:transform .3s}
+.knop:hover span,.teks-knop:hover span{transform:translateX(5px)}
+.knop{transition:background .3s,color .3s}
+.teks-knop{background-image:linear-gradient(var(--roes),var(--roes));background-size:0 2px;background-repeat:no-repeat;background-position:0 80%;transition:background-size .35s,color .3s}
+.teks-knop:hover{background-size:100% 2px;color:var(--roes)}
+.balk a{position:relative;transition:background .3s,color .3s}
+.balk a::after{content:"";position:absolute;left:25%;right:25%;bottom:8px;height:2px;background:var(--roes-lig);transform:scaleX(0);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.balk a:hover::after{transform:scaleX(1)}
+.balk a[aria-current="page"]::after{display:none}
+.skuif figure{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.skuif figure:hover{transform:translateY(-6px) rotate(-1deg)}
+.nota{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.nota:hover{transform:rotate(0) scale(1.02);box-shadow:0 18px 30px -16px rgba(25,29,27,.6)}
+.chip{transition:background .3s,transform .3s}
+a.chip:hover{background:var(--roes);transform:translateY(-3px)}
+.dae div{transition:transform .35s}
+.dae div:hover{transform:translateY(-4px)}
+.lyn-masker{display:block;overflow:hidden;padding-bottom:.04em}
+.lyn-masker>span{display:block}
+@media (hover:none){.ry img{filter:grayscale(.3)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+.artikel figcaption{margin-top:8px;font-size:13px;color:var(--grys)}
+
+@media (min-width:721px){ body{background:#DCD6CC} .blad{box-shadow:0 0 0 1px var(--lyn)} }
+@media (prefers-reduced-motion:reduce){ *{scroll-behavior:auto} }
+
+/* ===== Rekening, likes, kommentaar, teken en ranglys ===== */
+.rek-knop{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 12px;border:1px solid var(--ink);border-radius:22px;background:transparent;color:var(--ink);font:600 11px/1 var(--etiket);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.rek-knop.in{padding:0;border:0}
+.avatar{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--groen);color:var(--papier);font:600 14px/1 var(--etiket);letter-spacing:.04em;flex:none}
+.avatar.klein{width:34px;height:34px;font-size:12px}
+.avatar.rol-redakteur{background:var(--roes);box-shadow:0 0 0 3px var(--papier),0 0 0 5px var(--roes)}
+.avatar.rol-hk{background:var(--ink);box-shadow:0 0 0 3px var(--papier),0 0 0 5px var(--groen)}
+.merk{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:12px;font:600 10px/1.2 var(--etiket);letter-spacing:.12em;text-transform:uppercase;vertical-align:middle}
+.merk svg{width:12px;height:12px}
+.merk.rol-redakteur{background:var(--roes);color:#fff}
+.merk.rol-hk{background:var(--groen);color:#fff}
+.gepos{display:flex;align-items:center;gap:12px;margin:26px 0 0;padding-top:14px;border-top:1px solid var(--lyn);font-size:13px;line-height:1.45;color:var(--grys)}
+.gepos b{color:var(--ink)}
+.ekstra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+.ekstra figure{margin:0}.ekstra figure:first-child{grid-column:1/-1}
+.ekstra button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.ekstra img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%}
+.ekstra figcaption{margin-top:6px;font-size:12px;color:var(--grys)}
+.terug-blok{padding-top:34px;padding-bottom:6px;margin-top:30px;background:var(--sand)}
+.terug-blok .ry img{filter:sepia(.55) contrast(1.05)}
+.reaksies{padding-top:22px}
+.reaksies .laai{font-size:13px;color:var(--grys)}
+.reaksie-balk{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.like{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:22px;background:transparent;color:var(--ink);font:600 13px/1 var(--etiket);cursor:pointer;transition:background .25s,color .25s,transform .15s}
+.like svg{width:18px;height:18px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.like[aria-pressed="true"]{background:var(--roes);border-color:var(--roes);color:#fff}
+.like[aria-pressed="true"] svg{transform:scale(1.15)}
+.like:active{transform:scale(.96)}
+.kom-tel{font-size:13px;color:var(--grys)}
+.kom-lys{list-style:none;margin:16px 0 0;padding:0}
+.kom-lys li{padding:14px 0;border-top:1px solid var(--lyn)}
+.kom-lys .wie{display:flex;align-items:center;gap:10px;font-size:14px}
+.kom-lys .wie small{color:var(--grys)}
+.kom-lys p{margin:8px 0 0 50px;font-family:var(--lees);font-size:17px;line-height:1.5}
+.kom-lys .versteek p{opacity:.45}
+.kom-aksies{display:flex;gap:14px;margin:6px 0 0 50px}
+.kom-aksies button{padding:6px 0;border:0;background:none;color:var(--grys);font:600 11px/1 var(--etiket);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.kom-aksies button:hover{color:var(--roes)}
+.vorm-klein{margin-top:14px}
+.vorm-klein textarea{width:100%;min-height:92px;padding:12px;border:1px solid var(--ink);background:var(--kaart);font:16px/1.5 var(--lees);color:var(--ink);resize:vertical;box-sizing:border-box}
+.vorm-klein .ry-onder{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--grys)}
+.vorm-klein button[type=submit]{min-height:44px;padding:0 18px;border:0;background:var(--ink);color:var(--papier);font:600 12px/1 var(--etiket);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.teken-in-kaart{margin-top:14px;padding:16px;background:var(--kaart);border:1px dashed var(--grys);font-size:15px}
+.teken-in-kaart button{margin-top:10px}
+.knop-skoon{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 12px/1 var(--etiket);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.demo-strook{margin:0;padding:8px 20px;background:var(--roes-pastel);color:var(--ink);font-size:12px;line-height:1.4}
+dialog.aanteken{width:min(420px,calc(100% - 32px));padding:0;border:0;background:var(--papier);color:var(--ink)}
+dialog.aanteken::backdrop{background:rgba(25,29,27,.6)}
+dialog.aanteken form{padding:22px 20px 20px}
+dialog.aanteken h2{margin:0;font-size:40px;line-height:.95}
+dialog.aanteken label{display:block;margin-top:14px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+dialog.aanteken input,dialog.aanteken select{display:block;width:100%;margin-top:6px;min-height:46px;padding:0 12px;border:1px solid var(--ink);background:var(--kaart);font:16px var(--etiket);color:var(--ink);box-sizing:border-box}
+dialog.aanteken .knoppe{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+dialog.aanteken .knoppe button{min-height:48px;border:0;font:600 12px/1 var(--etiket);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+dialog.aanteken .hoof{background:var(--ink);color:var(--papier)}
+dialog.aanteken .google{background:var(--kaart);color:var(--ink);border:1px solid var(--ink)!important}
+dialog.aanteken .toe{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--ink)}
+dialog.aanteken .fout{min-height:18px;margin:10px 0 0;font-size:13px;color:#9B2C1F}
+.rek-banner{position:relative;overflow:hidden;padding:34px 20px 26px;background:var(--groen);color:var(--papier)}
+.rek-banner.rol-redakteur{background:var(--roes)}
+.rek-banner.rol-hk{background:var(--ink)}
+.rek-banner .son{position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(236,232,225,.14)}
+.rek-banner .avatar{width:76px;height:76px;font-size:26px;background:var(--papier);color:var(--ink);box-shadow:none}
+.rek-banner h1{position:relative;margin:16px 0 0;font-size:52px;line-height:.92}
+.rek-banner .onder{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;font-size:14px}
+.rek-banner .merk{background:var(--papier);color:var(--ink)}
+.syfers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.syfers div{padding:12px;background:var(--kaart)}
+.syfers b{display:block;font-family:var(--opskrif);font-weight:400;font-size:34px;line-height:1}
+.syfers span{font-size:12px;color:var(--grys)}
+.staaf{display:grid;grid-template-columns:96px minmax(0,1fr) 28px;gap:10px;align-items:center;margin-top:8px;font-size:13px}
+.staaf i{display:block;height:12px;background:var(--groen)}
+.staaf.hoog i{background:var(--roes)}
+.staaf b{text-align:right;font-weight:600}
+.betrokke{position:relative;overflow:hidden;margin-top:30px;padding:24px 20px;background:var(--ink);color:var(--papier)}
+.betrokke .son{position:absolute;right:-50px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:var(--roes-lig)}
+.handtekeninge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.handtekening{position:relative;padding:14px 12px 12px;background:var(--kaart);box-shadow:0 10px 20px -16px rgba(25,29,27,.7)}
+.handtekening:nth-child(3n+1){transform:rotate(-1.4deg)}.handtekening:nth-child(3n+2){transform:rotate(1.1deg)}
+.handtekening p{margin:0;font-family:var(--hand);font-weight:700;font-size:22px;line-height:1.15;overflow-wrap:anywhere}
+.handtekening small{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--grys)}
+.ranglys{list-style:none;margin:12px 0 0;padding:0;counter-reset:r}
+.ranglys li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--lyn)}
+.ranglys li::before{counter-increment:r;content:counter(r);font-family:var(--opskrif);font-size:28px;line-height:1;color:var(--roes)}
+.ranglys a{color:var(--ink);text-decoration:none;font-weight:600}
+.ranglys b{font-family:var(--opskrif);font-weight:400;font-size:20px;white-space:nowrap}
+.leeg{margin-top:12px;font-family:var(--lees);font-size:17px;color:var(--grys)}
+
+.les h3.tussen{margin:30px 0 0;font-family:var(--opskrif);font-weight:400;font-size:26px;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.les blockquote.aanhaal{position:relative;margin:26px 0;padding:6px 0 6px 22px;border-left:4px solid var(--roes-lig);font-family:var(--hand);font-weight:700;font-size:30px;line-height:1.15;color:var(--roes)}
+.ekstra figure:last-child:nth-child(even){grid-column:1/-1}
+</style>
+</head>
+<body>
+<div class="blad">
+  <header class="kop">
+    <a class="naam" href="#/"><span class="an">Die Slurp</span><span class="streep" aria-hidden="true"></span><small>HUIS HENNOPS<span class="tweede"><br>NUUS · SPORT · KULTUUR</span></small></a>
+    <div class="kop-regs">
+      <span class="datum" id="uitgawe"></span>
+      <button type="button" class="rek-knop" id="rek-knop" aria-label="Teken in">Teken in</button>
+      <button type="button" class="kieslys-knop" aria-expanded="false" aria-controls="kieslys" aria-label="Kieslys"><span></span><span></span></button>
+    </div>
+  </header>
+  <nav id="kieslys" class="kieslys" aria-label="Kieslys" inert>
+    <div class="son" aria-hidden="true"></div>
+    <ol>
+      <li><a class="item" href="#/oor" style="--i:0"><small>01</small><span><span class="an">Oor Die Slurp</span><em>Wat dit is en hoekom ons dit maak</em></span><b aria-hidden="true">→</b></a></li>
+      <li><a class="item" href="#/galery" style="--i:1"><small>02</small><span><span class="an">Galery</span><em>Foto’s uit die Huis</em></span><b aria-hidden="true">→</b></a></li>
+      <li><a class="item" href="#/skryf" style="--i:2"><small>03</small><span><span class="an">Skryf vir ons</span><em>Stuur ’n storie in of raak deel van die span</em></span><b aria-hidden="true">→</b></a></li>
+      <li><a class="item" href="#/stories" style="--i:3"><small>04</small><span><span class="an">Alle stories</span><em>Elke storie in Die Slurp</em></span><b aria-hidden="true">→</b></a></li>
+      <li><a class="item" href="#/teken" style="--i:4"><small>05</small><span><span class="an">Teken Die Slurp</span><em>Los jou boodskap vir die jaarboek</em></span><b aria-hidden="true">→</b></a></li>
+      <li><a class="item" href="#/ranglys" style="--i:5"><small>06</small><span><span class="an">Ranglys</span><em>Die mees gelykte stories</em></span><b aria-hidden="true">→</b></a></li>
+      <li><a class="item" href="#/rekening" style="--i:6"><small>07</small><span><span class="an">My rekening</span><em>Wat jy gelees en geskryf het</em></span><b aria-hidden="true">→</b></a></li>
+    </ol>
+    <div class="onder">
+      <a href="mailto:huishennops@akademiastudente.co.za">E-pos</a>
+      <a href="https://www.instagram.com/huis_hennops/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </nav>
+  <nav class="balk" aria-label="Seksies">
+    <a href="#/" data-seksie="nuus">Nuus</a>
+    <a href="#/sport" data-seksie="sport">Sport</a>
+    <a href="#/kultuur" data-seksie="kultuur">Kultuur</a>
+    <a href="#/gange" data-seksie="gange">Gange</a>
+  </nav>
+  <div id="vordering" aria-hidden="true"></div>
+  <main id="inhoud" tabindex="-1"></main>
+  <dialog class="aanteken" id="aanteken" aria-labelledby="aanteken-titel">
+    <form id="aanteken-vorm" method="dialog" novalidate>
+      <button type="button" class="toe" data-aksie="sluit-aanteken" aria-label="Maak toe">×</button>
+      <p class="nr">Die Slurp</p>
+      <h2 class="an" id="aanteken-titel" style="margin-top:12px">Teken in</h2>
+      <p style="margin:10px 0 0;font-size:15px;line-height:1.5" id="aanteken-uitleg">Gebruik dieselfde rekening as die Hennops-app.</p>
+      <div id="aanteken-velde"></div>
+      <p class="fout" id="aanteken-fout" role="alert"></p>
+    </form>
+  </dialog>
+  <footer class="voet"><span class="an">Die Slurp</span><span>Huis Hennops · Sedert 2022</span></footer>
+</div>
+
+<dialog class="groot" id="groot" aria-label="Foto">
+  <button type="button" aria-label="Maak toe" onclick="this.closest('dialog').close()">×</button>
+  <img src="" alt=""><p></p>
+</dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* =====================================================================
+   DIE SLURP: inhoud
+   Om 'n nuwe storie by te sit: kopieer een van die blokke hieronder,
+   gee dit 'n nuwe "id", en sit die foto in die fotos-vouer.
+   seksie: "nuus" | "sport" | "kultuur" | "gange"
+   ===================================================================== */
+const UITGAWE = { nommer: 1, maand: "Desember 2026" };
+
+const STORIES = [
+  {
+    id: "derby-karoo",
+    seksie: "sport",
+    etiket: "Terugflits · 18 Julie 2026",
+    titel: "Derby-dag: 20–20 teen Karoo",
+    kort: "20–20 teen Karoo",
+    inleiding: "Vir die tweede jaar in ’n ry het Hennops en Karoo in die Fontie-spele finaal teen mekaar gespeel. Ná die eindfluitjie was dit gelykop.",
+    foto: "fotos/rugby-kring.jpg",
+    alt: "Hennops se rugbyspan in ’n kring",
+    deur: "die Sport-HK", leestyd: 2,
+    ekstra: [
+      { foto: "fotos/rugby-hardloop.jpg", teks: "Die ondersteuners met groen letters op die bors." },
+      { foto: "fotos/toeskouers.jpg", teks: "Die manne langs die veld." }
+    ],
+    teks: [
+      "Op 18 Julie 2026 het Hennops en Karoo vir die tweede jaar in ’n ry in die Fontie-spele finaal teen mekaar te staan gekom, in ’n kragmeting wat die hele Centurion laat ruk het.",
+      "Ná die eindfluitjie het die telbord 20–20 gewys. Karoo het egter hoër op die ligalog geëindig en die trofee gevat.",
+      "Dankie vir ’n puik wedstryd, Huis Karoo. Ons sien julle volgende jaar weer."
+    ],
+    telling: { ons: 20, hulle: 20, teenstander: "Karoo" }
+  },
+  {
+    id: "fontie-spele-3",
+    seksie: "sport",
+    etiket: "Terugflits · 2 en 3 Oktober 2026",
+    titel: "Fontie Spele 3: een vir die boeke",
+    kort: "Fontie Spele 3",
+    inleiding: "Twee dae se hokkie, rugby, krieket en sleep-netbal, en die Prego-stalletjie was weer terug.",
+    foto: "fotos/prego.jpg",
+    alt: "’n Hennops-man met die Prego-bord voor die stalletjie",
+    deur: "die Sport-HK", leestyd: 2,
+    teks: [
+      "Op 2 Oktober het die spele afgeskop met Fontie-spreke, gevolg deur sleep-netbal in die aand en Akademia-hokkie onder die ligte.",
+      "Op 3 Oktober het die Akademia-rugbyspan die veld betree, en ons Hennops-krieketspan het twee wedstryde gespeel.",
+      "Ons Prego-stalletjie het ook weer sy verskyning gemaak, en soos altyd was die verkope vinnig en die preggos vars.",
+      "Fontie Spele 3 was weer ’n hoogtepunt vir die Akademia-spanne. Een vir die boeke."
+    ],
+    nota: "Die Prego-burger by Fontie Spele 3 het net R32 gekos, en was weer vinnig uitverkoop."
+  },
+  {
+    id: "oseaan-se-roep",
+    seksie: "kultuur",
+    etiket: "As jy Sêr 2026 · 28 Julie",
+    titel: "Die Oseaan se Roep",
+    kort: "Vikings vat As jy Sêr",
+    inleiding: "Huis Hennops se Vikings vaar uit, en kom as wenners terug.",
+    foto: "fotos/vikings-kleur.jpg",
+    alt: "Twee Sêr-manne as Vikings met blou en wit verf op die gesig",
+    deur: "die Bemarking-HK", leestyd: 3,
+    ekstra: [
+      { foto: "fotos/ser-wenners.jpg", teks: "Die Sêr-groep vier die oorwinning." },
+      { foto: "fotos/vikings-sw.jpg", teks: "Skild en spies op die verhoog." }
+    ],
+    teks: [
+      "Die gordyne het oopgewaai, en ’n groep Vikings het die oop see aangedurf op soek na roem en ’n nuwe bestemming.",
+      "Ons het die storie vertel van ’n reis oor woelige waters, ’n geveg wat alles verander het, en ’n tuiskoms wat vreugde en hartseer in een asem gedra het.",
+      "Van die skip tot die oorlogsveld was elke toneel ’n stuk van onsself: oor waag, veg, liefhê en telkens weer opstaan, ongeag wat die getye bring.",
+      "Hierdie is nie net ’n oorwinning op ’n sertifikaat nie. Dit is bewys van wat gebeur wanneer ’n huis soos familie saamstaan. Huis Hennops, ons vaar altyd voort."
+    ],
+    nota: "Die Sêr-manne het vir hierdie oorwinning vroeë oggende en lang oefeninge ingesit."
+  },
+  {
+    id: "trapdag-472",
+    seksie: "nuus",
+    etiket: "Gemeenskap",
+    titel: "472 km op Trapdag",
+    kort: "472 km op Trapdag",
+    inleiding: "Die manne het saam vir Trap vir jou Toekoms getrap, en die Huis het sy verste afstand nog behaal.",
+    foto: "fotos/trapdag.jpg",
+    alt: "Hennops-manne op Trapdag",
+    deur: "die Bemarking-HK", leestyd: 1,
+    teks: [
+      "Die manne het vir Trap vir jou Toekoms getrap en saam 472 km afgelê, ’n nuwe rekord vir die Huis."
+    ]
+  },
+  {
+    id: "gangbeker-forte",
+    seksie: "gange",
+    etiket: "Gangbeker 2026",
+    titel: "Forte vat die Gangbeker",
+    kort: "Forte vat die Gangbeker",
+    inleiding: "Forte het die 2026-Gangbeker gewen, met 6,5 punte.",
+    foto: "fotos/forte.jpg",
+    alt: "Die Forte-gang",
+    deur: "die Sport-HK", leestyd: 1,
+    teks: [ "Forte het die 2026-Gangbeker gewen, met 6,5 punte. Baie geluk, Forte." ]
+  },
+  {
+    id: "kentekens",
+    seksie: "nuus",
+    etiket: "In die app",
+    titel: "Kentekens kom na die app",
+    kort: "Kentekens kom na die app",
+    inleiding: "Binnekort verdien elke man kentekens op sy profiel as hy deelneem.",
+    foto: "",
+    alt: "",
+    deur: "die Bemarking-HK", leestyd: 1,
+    teks: [ "Binnekort verdien elke man kentekens op sy profiel as hy deelneem. Mylpale tel oor al jou jare in die Huis." ]
+  },
+  {
+    id: "omgeeweek-3",
+    seksie: "nuus",
+    etiket: "Omgeeweek 3 · November 2026",
+    titel: "Omgeeweek 3: drie dae van omgee",
+    kort: "Omgeeweek 3",
+    inleiding: "Komplimente, die DBV, Rusoord en ’n neon-draf. So het Hennops die week omgee gewys.",
+    foto: "fotos/ig-omgee.jpg",
+    alt: "Dahlia-dames onder die Hennops-tent",
+    deur: "die Bemarking-HK", leestyd: 4,
+    gepos: { deur: "Matthew Lues", rol: "Primarius", datum: "2026-12-08" },
+    teks: [
+      "Omgeeweek is in sy derde jaar. Hier kyk ons terug na die eerste drie dae, en elkeen het ’n ander soort omgee gekry.",
+      "## Dag 1: Komplimentedag",
+      "Ons het die week met Komplimentedag afgeskop. Die gedagte was eenvoudig: ’n paar woorde kos niks, maar kan iemand se hele dag draai. Een vriendelike sin laat iemand sy kop lig, sy skouers regop trek en glimlag.",
+      "> Olifante vergeet mos nooit nie. Dis hoekom ons wil seker maak dat dit wat mense van ’n Hennopsman onthou, goeie woorde is.",
+      "## Dag 2: By die DBV",
+      "Op Dag 2 het Huis Hennops en Huis Dahlia in hul massas by die DBV opgedaag. Die diere wat daar skuil, kan nie vir hulself praat nie, maar hulle voel wanneer iemand omgee. ’n Bietjie tyd, ’n bietjie liefde en ’n helpende hand kan vir hulle die verskil beteken tussen aangaan en opgee.",
+      "Olifante is die sagte reuse van die natuur, en ware krag wys in hoe jy die kwesbaarstes behandel. Dankie, Dahlia, dat julle saam met ons gekom het.",
+      "## Dag 3: Rusoord Centurion",
+      "Dag 3 het ons na ’n ou gunsteling op ons kalender geneem. Die manne het in hul getalle by Rusoord Centurion opgedaag om die wyses en gryses spesiaal te laat voel.",
+      "Elke gesig daar dra ’n storie, en elke storie dra ’n les. Hulle het die pad lank voor ons gestap, en ’n uur van ons tyd is die minste wat ons kan teruggee vir ’n leeftyd se wysheid.",
+      "## Dag 3, deel 2: Neon-draf en koffie",
+      "Die dag was nog lank nie klaar nie. Die aand het ons in neon gegloei met ’n draf vol kleur, lag en energie. Daarna het ons eerste amptelike draf-en-koffie bymekaargekom, want die beste gesprekke gebeur dikwels ná ’n draf, oor ’n warm koppie.",
+      "Omgee gaan nie net oor groot gebare nie. Dit gaan ook oor saam wees, saam beweeg en tyd maak vir mekaar. Olifante stap nooit alleen nie."
+    ],
+    nota: "In ’n olifanttrop word die oudstes gerespekteer en gevolg, want hulle ken die pad."
+  },
+  {
+    id: "voortrekkermonument",
+    seksie: "nuus",
+    etiket: "Terugflits · 15 Oktober 2026",
+    titel: "Die HK by die Voortrekkermonument",
+    kort: "Toekomsbou by die Monument",
+    inleiding: "Die Huiskomitee en ons koshuisvader het die Toekomsbou Museumteater besoek.",
+    foto: "fotos/museum-pet.jpg",
+    alt: "’n Hennops-pet voor die Toekomsbou-embleem",
+    fokus: "center 50%",
+    deur: "die Bemarking-HK", leestyd: 3,
+    gepos: { deur: "Matthew Lues", rol: "Primarius", datum: "2026-12-08" },
+    ekstra: [
+      { foto: "fotos/museum-embleem.jpg", teks: "Die Toekomsbou-embleem: Die toekoms is myne." },
+      { foto: "fotos/museum-portrette.jpg", teks: "Portrette van Afrikaanse kunstenaars in die teater." },
+      { foto: "fotos/ig-monument.jpg", teks: "Die embleem van naby." }
+    ],
+    teks: [
+      "Op 15 Oktober 2026 het die Huiskomitee saam met ons koshuisvader die Voortrekkermonument besoek, vir ’n toer deur die Toekomsbou Museumteater.",
+      "## Twaalf tonele, van 1902 tot vandag",
+      "Die museumteater vertel sy verhaal in twaalf tonele: ’n verhaal van swaarkry, geloof, hoop en toekomsbou, wat in 1902 begin en tot vandag loop. Jy stap van toneel tot toneel deur die geskiedenis.", "By die ingang hang die Toekomsbou-embleem, ’n wawiel met ’n figuur in die middel en die woorde “Die toekoms is myne”. Die muur daaragter is vol vanne. Verder in hang portrette van Afrikaanse kunstenaars, soos Al Debbo, Dulcie van den Berg en George Ballot.",
+      "Vir ’n HK wat pas begin het om ’n Huis te lei, was dit ’n goeie plek om te staan en te dink oor waar ons vandaan kom.",
+      "> Olifante vergeet mos nooit nie, en ’n trop wat weet waar hy vandaan kom, weet ook waarheen hy op pad is.",
+      "## Gaan kyk self",
+      "Ons het daar weggestap met nuwe dankbaarheid en ’n dieper begrip van ons erfenis. Ons beveel die toer hartlik aan vir enigiemand wat dit nog nie gedoen het nie, en is dankbaar vir die voorreg."
+    ]
+  },
+  {
+    id: "skildery-bernardus",
+    seksie: "gange",
+    etiket: "Mense · Oktober 2026",
+    titel: "Ses maande, een skildery en ’n studiefonds",
+    kort: "Bernardus se skildery",
+    inleiding: "Bernardus Roode het tussen 50 en 60 uur aan een skildery gewerk. Die wins gaan na studente wat sukkel om koshuisgeld te betaal.",
+    foto: "fotos/bernardus.jpg",
+    alt: "Bernardus Roode langs sy skildery van ’n olifant",
+    fokus: "center 40%",
+    deur: "die Bemarking-HK", leestyd: 2,
+    gepos: { deur: "Matthew Lues", rol: "Primarius", datum: "2026-12-08" },
+    ekstra: [
+      { foto: "fotos/ig-skildery.jpg", teks: "Die olifant voor die groot geel son." }
+    ],
+    teks: [
+      "Ses maande. Tussen 50 en 60 uur. Een skildery.",
+      "Bernardus Roode, ’n senior in Huis Hennops, het sy talent ingespan om studente te help wat sukkel om hul koshuisgeld te betaal. Die skildery wys ’n olifant wat reguit op jou afstap, met sy tande vooruit, voor ’n groot geel son in ’n oranje lug. Dit is dieselfde dier wat op ons handelsmerk staan.",
+      "## Kuns met ’n doel",
+      "Die skildery is nie net vir die muur nie. Afdrukke daarvan gaan verkoop word, en al die wins gaan na ’n studiefonds vir studente wat sukkel om hul koshuisgeld te betaal.",
+      "## Die droom",
+      "Bernardus wil die hele Akademia hierby betrek. Eendag wil hy hê sy kuns moet die mure van die nuwe kampus versier.",
+      "> Dankie, Bernardus, dat jy jou gawe gebruik om ander te dien.",
+      "## Wil jy ’n afdruk hê?",
+      "Hou Die Slurp en die Huis se Instagram dop. Sodra die afdrukke te koop is, sê ons hier."
+    ],
+    nota: "Die skildery het tussen 50 en 60 uur geneem, oor ses maande."
+  },
+  {
+    id: "tuine-2026",
+    seksie: "kultuur",
+    etiket: "Terugflits · 24 Julie 2026",
+    titel: "Tuine 2026: meer as 700 mense",
+    kort: "Tuine 2026",
+    inleiding: "Huis Hennops se grootste diamantaksie tot nog toe.",
+    foto: "fotos/ig-tuine.jpg",
+    alt: "Die skare voor die verhoog by Tuine 2026",
+    fokus: "center 70%",
+    deur: "die Bemarking-HK", leestyd: 2,
+    gepos: { deur: "Matthew Lues", rol: "Primarius", datum: "2026-12-08" },
+    teks: [
+      "Op 24 Julie het meer as 700 mense saam met die Hennopsmanne by Tuine 2026 opgedaag. Dit was Huis Hennops se grootste diamantaksie tot nog toe.",
+      "## Die aand",
+      "Dit was ’n aand vol musiek, vermaak en herinneringe, met ’n atmosfeer wat die manne nie gou sal vergeet nie.",
+      "## Op die verhoog",
+      "Anri & Band, Jolan, Zandre Gower, Luan Fourie en Henru & Schwabie het opgetree, en ONS het die aand afgesluit. Dankie aan elkeen van die kunstenaars vir hul optredes.",
+      "## Agter die skerms",
+      "Sol-Tech en Spys het die plek gegee en baie van die werk agter die skerms gedoen. Ons videograaf, @shotntime, het elke oomblik van die aand vasgevang.",
+      "> Ons kan nie wag vir Tuine 2027 nie!",
+      "En aan elkeen wat op 24 Julie saam met ons daar was: dankie vir julle ondersteuning en ’n aand om te onthou."
+    ],
+    nota: "Meer as 700 mense was by Tuine 2026."
+  },
+  {
+    id: "aksie-krieket",
+    seksie: "sport",
+    etiket: "Terugflits · 19 Augustus 2026",
+    titel: "HK teen HK: aksiekrieket teen Magalies",
+    kort: "Aksiekrieket teen Magalies",
+    inleiding: "Die nuwe Huiskomitees van Hennops en Magalies het vir die eerste keer teen mekaar gespeel.",
+    foto: "fotos/krieket-span.jpg",
+    alt: "Die Hennops-HK in roes-en-wit hemde op die aksiekrieketbaan",
+    fokus: "center 55%",
+    deur: "die Sport-HK", leestyd: 2,
+    gepos: { deur: "Matthew Lues", rol: "Primarius", datum: "2026-12-08" },
+    ekstra: [
+      { foto: "fotos/krieket-vier.jpg", teks: "Twee vingers in die lug." },
+      { foto: "fotos/ig-krieket.jpg", teks: "Hennops en Magalies ná die wedstryd." }
+    ],
+    teks: [
+      "Op 19 Augustus het die nuutgekose Huiskomitees van Huis Hennops en Huis Magalies vir die eerste keer teen mekaar te staan gekom, in ’n aksiekrieket-wedstryd by die Centurion Action Centre.",
+      "## Die wedstryd",
+      "Die HK het in roes-en-wit hemde met die olifant op die bors gespeel, op die blou baan binne die net. Dit was ’n aand wat meer oor die lag as oor die telling gegaan het.",
+      "> Daar was gelag, twyfelagtige boultegnieke en ’n aand om te onthou!",
+      "## Dankie",
+      "Dankie aan ons ondersteuners wat kom kyk het, en aan Huis Magalies vir goeie sportmanskap. Dankie ook aan Oom Louis, wat die tyd gemaak het om die aand saam met ons te geniet.",
+      "## Volgende rondte",
+      "Ons sien al uit na die volgende rondte, en is dankbaar dat ons saam met Huis Magalies hierdie nuwe tradisie kon begin."
+    ]
+  },
+  {
+    id: "mannekamp-2026",
+    seksie: "nuus",
+    etiket: "Terugflits · Mannekamp 2026",
+    titel: "Mannekamp 2026",
+    kort: "Mannekamp 2026",
+    inleiding: "’n Naweek van broederskap en groei tussen die bome.",
+    foto: "fotos/kamp-koppie.jpg",
+    alt: "Hennops-manne sit op ’n koppie en kyk na die sonsondergang",
+    fokus: "center 60%",
+    deur: "die Bemarking-HK", leestyd: 2,
+    gepos: { deur: "Matthew Lues", rol: "Primarius", datum: "2026-12-08" },
+    ekstra: [
+      { foto: "fotos/ig-kamp.jpg", teks: "Arm-in-arm tussen die hoë bome." }
+    ],
+    teks: [
+      "Mannekamp 2026 was ’n naweek van broederskap, groei en herinneringe wat bly.",
+      "## Tussen die bome",
+      "Die manne het arm-in-arm in ’n kring tussen die hoë bome gestaan.",
+      "## Op die koppie",
+      "Teen sonsondergang het hulle op die rotse bo-op ’n koppie gaan sit en oor die veld uitgekyk, terwyl die son wegsak.",
+      "> Dit was meer as net ’n kamp.",
+      "Dit was ’n geleentheid waar die Hennops-manne saam die waardes van ons koshuis uitgeleef het."
+    ]
+  },
+  {
+    id: "eerstejaarskonsert-2026",
+    seksie: "kultuur",
+    etiket: "Terugflits · Februarie 2026",
+    titel: "Hennelie wen die Eerstejaarskonsert",
+    kort: "Hennelie wen",
+    inleiding: "Hennops en Daglelie het saam as Hennelie die Eerstejaarskonsert van 2026 gewen.",
+    foto: "fotos/ig-konsert26.jpg",
+    alt: "Die Hennelie-groep vier op die verhoog",
+    fokus: "center 75%",
+    deur: "die Bemarking-HK", leestyd: 2,
+    gepos: { deur: "Matthew Lues", rol: "Primarius", datum: "2026-12-08" },
+    ekstra: [
+      { foto: "fotos/konsert-dans.jpg", teks: "’n Dansnommer onder die groen ligte." },
+      { foto: "fotos/konsert-verhoog.jpg", teks: "Alleen op die verhoog." },
+      { foto: "fotos/konsert-sing.jpg", teks: "Die manne sing saam van die kant af." }
+    ],
+    teks: [
+      "Hennelie, die span van Huis Hennops en Huis Daglelie, het Akademia se Eerstejaarskonsert 2026 gewen.",
+      "## Op die verhoog",
+      "Die eerstejaars het gedans, gespeel en gesing, met geverfde agterdoeke en ligte wat die verhoog groen en rooi gekleur het.",
+      "## Van die kant af",
+      "Die seniors het nie stilgesit nie. Hulle het saamgesing en geskree, met stokke in die hand, asof hulle self op die verhoog was.",
+      "> ’n Aand wat ons herinner aan wat bereik kan word deur eenheid en volgehoue toewyding.",
+      "Die prys was lekker, maar die eintlike beloning was die samewerking, die passie en die uithouvermoë."
+    ]
+  },
+  {
+    id: "primum-ludo",
+    seksie: "sport",
+    etiket: "Terugflits · Februarie 2026",
+    titel: "Primum Ludo 2026",
+    kort: "Primum Ludo",
+    inleiding: "Hokkie en rugby om die sportjaar oop te maak.",
+    foto: "fotos/primum-skop.jpg",
+    alt: "’n Hennops-speler skop die rugbybal oor die gras",
+    fokus: "center 45%",
+    deur: "die Sport-HK", leestyd: 2,
+    gepos: { deur: "Matthew Lues", rol: "Primarius", datum: "2026-12-08" },
+    ekstra: [
+      { foto: "fotos/primum-heining.jpg", teks: "Die manne agter die heining, met ’n kartonbord: Hennops." },
+      { foto: "fotos/primum-rugby.jpg", teks: "Nommer 8 volg die skrum." },
+      { foto: "fotos/primum-hokkie.jpg", teks: "Op die Astro met die hokkiestok." },
+      { foto: "fotos/primum-tennis.jpg", teks: "Afslaan op die tennisbaan." },
+      { foto: "fotos/ig-primum.jpg", teks: "Die gestreepte Hennops-trui op die gras." }
+    ],
+    teks: [
+      "Primum Ludo het die sportjaar oopgemaak, en Huis Hennops was oral.",
+      "## Op die veld",
+      "Die rugbymanne het in hul grys-en-wit gestreepte truie gespeel, met die olifant op die kraag. Op die Astro het die hokkiespelers hul plek ingeneem, en op die harde bane is daar ook tennis gespeel.",
+      "## Langs die veld",
+      "Wie nie gespeel het nie, het agter die heining gestaan, in die Hennops-pette, met ’n kartonbord waarop net een woord staan: Hennops.",
+      "> Onvergeetlike oomblikke, sportgees en samehorigheid!",
+      "Dit was ’n dag wat die manne nie gou sal vergeet nie, en ’n goeie begin vir die res van die sportjaar."
+    ]
+  },
+  {
+    id: "eerstejaarstennis",
+    seksie: "sport",
+    etiket: "Terugflits · Februarie 2026",
+    titel: "Eerstejaarstennis: die uitdunne",
+    kort: "Tennis-uitdunne",
+    inleiding: "Nuwe talent het sy merk gemaak, en die Huis het langs die baan gestaan.",
+    foto: "fotos/ig-tennis.jpg",
+    alt: "Hennops-manne skree langs die tennisbaan",
+    fokus: "center 85%",
+    deur: "die Sport-HK", leestyd: 1,
+    gepos: { deur: "Matthew Lues", rol: "Primarius", datum: "2026-12-08" },
+    teks: [
+      "By Akademia se eerstejaarstennis-uitdunne het nuwe talent sy merk gemaak.",
+      "Huis Hennops het langs die heining gestaan en agter elke hou geskree."
+    ]
+  },
+  {
+    id: "sport-afsluiting",
+    seksie: "sport",
+    etiket: "Sport-afsluiting 2026",
+    titel: "Sport-afsluiting: padel onder die ligte",
+    kort: "Padel onder die ligte",
+    inleiding: "Die Huis het die sportjaar op die padelbane afgesluit.",
+    foto: "fotos/padel-2.jpg",
+    alt: "’n Hennops-man slaan die bal op die padelbaan",
+    deur: "die Sport-HK", leestyd: 2,
+    gepos: { deur: "Matthew Lues", rol: "Primarius", datum: "2026-12-08" },
+    ekstra: [
+      { foto: "fotos/padel-1.jpg", teks: "Twee spelers op die baan." },
+      { foto: "fotos/padel-3.jpg", teks: "Gereed vir die afslaan." },
+      { foto: "fotos/padel-4.jpg", teks: "Onder die ligte." },
+      { foto: "fotos/padel-5.jpg", teks: "Die raket gereed." },
+      { foto: "fotos/padel-6.jpg", teks: "Langs die baan." }
+    ],
+    teks: [
+      "Om die sportjaar af te sluit, het Huis Hennops ’n aand op die padelbane gehou.",
+      "## Onder die ligte",
+      "Die manne het onder die groen hokke en die skerp ligte gespeel, en wie nie op die baan was nie, het agter die glas gestaan en aangemoedig.",
+      "## ’n Jaar op die veld",
+      "Dit was ’n jaar van die derby teen Karoo, Fontie Spele 3, Primum Ludo, die tennis-uitdunne en die HK se aksiekrieket teen Magalies. Die padel was ’n lekker manier om dit alles af te sluit.",
+      "Dankie aan elke man wat vanjaar vir Hennops gespeel het, op watter veld of baan ook al."
+    ]
+  },
+  {
+    id: "die-drie-gange",
+    seksie: "gange",
+    etiket: "Gange en mense",
+    titel: "Forte, Tetra en Sesmyl",
+    kort: "Die drie gange",
+    inleiding: "Drie gange, drie kleure en een Gangbeker. So werk die gange van Hennops.",
+    foto: "fotos/forte.jpg",
+    alt: "Die Forte-gang",
+    deur: "die Bemarking-HK", leestyd: 2,
+    gepos: { deur: "Matthew Lues", rol: "Primarius", datum: "2026-12-08" },
+    teks: [
+      "Huis Hennops het drie gange. Elkeen het sy eie kleur, sy eie wapen en sy eie kamers.",
+      "## Tetra",
+      "Tetra se kleur is geel. Die gang hou kamers 1 tot 20, oor twee verdiepings.",
+      "## Forte",
+      "Forte se kleur is rooi. Die gang hou kamers 21 tot 39, oor twee verdiepings.",
+      "## Sesmyl",
+      "Sesmyl se kleur is groen. Die gang hou kamers 40 tot 57, met ’n lang vleuel en ’n skuins vleuel.",
+      "## Die Gangbeker",
+      "Die gange speel die hele jaar teen mekaar vir die Gangbeker. Dit tel soos gholf: die wenner van ’n aksie kry 1 punt, tweede kry 2 en derde 3. Die gang met die laagste totaal wen.",
+      "In 2026 het Forte die Gangbeker gewen, met 6,5 punte."
+    ],
+    nota: "Die Gangbeker tel soos gholf: hoe minder punte, hoe beter."
+  },
+  {
+    id: "stigting-2022",
+    seksie: "terug",
+    etiket: "Terug in tyd · 4 April 2022",
+    titel: "Hoe Huis Hennops begin het",
+    kort: "Hoe Hennops begin het",
+    inleiding: "Op 4 April 2022 het Akademia die handelsmerke van drie nuwe koshuise bekendgestel. Een daarvan was ons s’n.",
+    foto: "fotos/stig-muur.jpg",
+    alt: "Die Hennops-olifant op die baksteenmuur",
+    fokus: "center 45%",
+    deur: "die Bemarking-HK", leestyd: 4,
+    gepos: { deur: "Matthew Lues", rol: "Primarius", datum: "2026-12-08" },
+    teks: [
+      "Op 4 April 2022 het Akademia die handelsmerke van drie koshuise amptelik bekendgestel: Huis Valorem, Huis Strelitzia en Huis Hennops. Hennops was een van twee nuwe koshuise in 2022.",
+      "Op dieselfde geleentheid het Akademia ook die woord “koshuis” by die WAT gekoop.",
+      "## Waar die naam vandaan kom",
+      "Die naam kom van die Hennopsrivier, wat deur Centurion vloei en aan ons perseel grens. Die rivier ontspring uit die Olifantspruit, en daarom staan daar ’n olifant op ons handelsmerk.",
+      "## Die kleure",
+      "Die Huis se kleure is sandbruin, donkerblou vir die water en groen vir die natuur. Volgens Akademia staan dit vir ontspanning, uithouvermoë en selfversekering.",
+      "Ons koshuisouer, Tinus Dodds, het toe al gepraat van wat hy in die Huis raakgesien het:",
+      "> Die hegte eenheid tussen mekaar.",
+      "## Die eerste jaar",
+      "Die eerste primarius was Jandré du Plessis. Die drie nuwe koshuise het daardie jaar saam reeds 107 inwoners gehad, en teen November 2022 was Hennops alleen die tuiste van 64 manne.",
+      "## Waar ons bly: Leriba",
+      "Hennops woon op die koshuis@Leriba-perseel in Centurion. Dit was eens die Leriba Hotel & Spa, met kamers in twee-verdieping-geboue en tussen 8 en 12 hektaar inheemse bos op die oewer van die Hennopsrivier.",
+      "Vandag deel twee manne ’n kamer met ’n eie badkamer. Elkeen het ’n lessenaar, en daar is ’n koffiestasie en ’n klein yskas. Die Huis het ’n swembad, ’n braai-area, studiekamers en ’n gimnasium, en is omtrent 2 km van die Centurion-kampus af."
+    ],
+    ekstra: [
+      { foto: "fotos/stig-borde.jpg", teks: "Die drie nuwe handelsmerke op die stigtingsdag." },
+      { foto: "fotos/stig-manne.jpg", teks: "Die eerste Hennops-manne." },
+      { foto: "fotos/stig-dag.jpg", teks: "Hennops en Strelitzia by die bekendstelling." },
+      { foto: "fotos/stig-bord.jpg", teks: "Die Hennops-naambord op die stigtingsdag." },
+      { foto: "fotos/stig-manne-2.jpg", teks: "Die eerste Hennops-manne, 2022." }
+    ],
+    nota: "Die olifant op ons handelsmerk kom van die Olifantspruit, waaruit die Hennopsrivier ontspring."
+  },
+  {
+    id: "terug-2022",
+    seksie: "terug",
+    etiket: "Terug in tyd · November 2022",
+    titel: "2022: tuiste van 64 manne",
+    kort: "Tuiste van 64 manne",
+    inleiding: "In sy eerste jaar was Huis Hennops reeds die tuiste van 64 manstudente.",
+    foto: "fotos/ig-stig.jpg",
+    alt: "Die eerste Hennops-manne voor die olifant op die muur",
+    deur: "die Bemarking-HK", leestyd: 2,
+    gepos: { deur: "Matthew Lues", rol: "Primarius", datum: "2026-12-08" },
+    teks: [
+      "In November 2022, ná die Huis se eerste jaar, het Hennops homself só op Instagram voorgestel:",
+      "> Huis Hennops is gestig in 2022 en is die trotse tuiste van 64 manstudente.",
+      "Die naam kom van die Hennopsrivier wat aan die perseel grens, en die olifant in die handelsmerk staan vir krag en wysheid.",
+      "## Toe en nou",
+      "Van 64 manne in die eerste jaar het die Huis gegroei. Volgens Akademia se inligtingsblad van 2024 is daar plek vir 75 studente, in drie gange: Forte, Tetra en Sesmyl."
+    ]
+  },
+  {
+    id: "terug-klerasie-2023",
+    seksie: "terug",
+    etiket: "Terug in tyd · Februarie 2023",
+    titel: "Die seniors kry hul klerasie",
+    kort: "Klerasie, 2023",
+    inleiding: "In Februarie 2023 het die senior manne hul koshuisklerasie gekry.",
+    foto: "fotos/ig-klerasie.jpg",
+    alt: "Senior manne in wit hemde en bruin dasse",
+    fokus: "center 60%",
+    deur: "die Bemarking-HK", leestyd: 1,
+    gepos: { deur: "Matthew Lues", rol: "Primarius", datum: "2026-12-08" },
+    teks: [
+      "In Februarie 2023 het die senior manne van Huis Hennops hul koshuisklerasie gekry: wit hemde, bruin dasse en die Hennops-pet.",
+      "Hulle het baie deftig gelyk."
+    ]
+  },
+  {
+    id: "terug-konsert-2023",
+    seksie: "terug",
+    etiket: "Terug in tyd · Februarie 2023",
+    titel: "Eerstejaarskonsert 2023: die eerstejaars wen",
+    kort: "Konsertwenners, 2023",
+    inleiding: "Ná twee weke se harde werk het Hennops se eerstejaars die konsert gewen.",
+    foto: "fotos/ig-konsert23.jpg",
+    alt: "Eerstejaars met kitare op die verhoog onder ’n grasdak",
+    fokus: "center 80%",
+    deur: "die Bemarking-HK", leestyd: 1,
+    gepos: { deur: "Matthew Lues", rol: "Primarius", datum: "2026-12-08" },
+    teks: [
+      "In Februarie 2023 het Huis Hennops se eerstejaars die eerstejaarskonsert gewen, ná twee weke se harde werk en deursettingsvermoë.",
+      "Die foto wys hulle op die verhoog onder ’n grasdak, met kitare en mikrofone.",
+      "## Drie jaar later",
+      "In 2026 het die eerstejaars dit weer gedoen. Hierdie keer saam met Huis Daglelie, as Hennelie."
+    ]
+  }
+];
+
+/* Waar ingestuurde stories heen gaan. Laat "adres" leeg, dan maak die vorm 'n e-pos oop.
+   Wil jy hê dit moet reguit van die blad af stuur (met foto's)? Maak 'n gratis vorm by 'n
+   diens soos Formspree of Web3Forms en plak hul adres hier. */
+const INSTUUR = { adres: "", epos: "huishennops@akademiastudente.co.za" };
+
+const GALERY = [
+  { foto: "fotos/rugby-hardloop.jpg", etiket: "Sport", teks: "Die ondersteuners met groen letters op die bors by die derby teen Karoo.", wyd: true },
+  { foto: "fotos/rugby-kring.jpg", etiket: "Sport", teks: "Die span in ’n kring by die derby teen Karoo." },
+  { foto: "fotos/toeskouers.jpg", etiket: "Sport", teks: "Die manne langs die veld. Die olifant was ook daar." },
+  { foto: "fotos/ser-wenners.jpg", etiket: "Kultuur", teks: "Die Sêr-groep vier die oorwinning, 28 Julie 2026.", wyd: true },
+  { foto: "fotos/vikings-kleur.jpg", etiket: "Kultuur", teks: "Twee Vikings op die verhoog in Die Oseaan se Roep." },
+  { foto: "fotos/vikings-sw.jpg", etiket: "Kultuur", teks: "Skild en spies op die verhoog by As jy Sêr 2026." },
+  { foto: "fotos/prego.jpg", etiket: "Fontie Spele 3", teks: "Die Prego-stalletjie. Die burger het R32 gekos." },
+  { foto: "fotos/trapdag.jpg", etiket: "Gemeenskap", teks: "Trapdag 2026: saam 472 km." },
+  { foto: "fotos/forte.jpg", etiket: "Gange", teks: "Forte, die Gangbeker-wenners van 2026.", wyd: true },
+  { foto: "fotos/ig-tuine.jpg", etiket: "Kultuur", teks: "Meer as 700 mense by Tuine 2026.", wyd: true },
+  { foto: "fotos/ig-skildery.jpg", etiket: "Mense", teks: "Bernardus Roode se skildery vir die studiefonds." },
+  { foto: "fotos/ig-konsert26.jpg", etiket: "Kultuur", teks: "Hennelie wen die Eerstejaarskonsert 2026." },
+  { foto: "fotos/stig-borde.jpg", etiket: "Terug in tyd", teks: "Die stigtingsdag, 4 April 2022.", wyd: true },
+  { foto: "fotos/ig-klerasie.jpg", etiket: "Terug in tyd", teks: "Seniors in hul klerasie, Februarie 2023." },
+  { foto: "fotos/ig-konsert23.jpg", etiket: "Terug in tyd", teks: "Die eerstejaars wen die konsert, 2023." },
+  { foto: "fotos/padel-2.jpg", etiket: "Sport", teks: "Sport-afsluiting op die padelbane.", wyd: true },
+  { foto: "fotos/padel-5.jpg", etiket: "Sport", teks: "Onder die ligte by die sport-afsluiting." },
+  { foto: "fotos/stig-manne-2.jpg", etiket: "Terug in tyd", teks: "Die eerste Hennops-manne, 2022." },
+  { foto: "fotos/primum-heining.jpg", etiket: "Sport", teks: "Agter die heining by Primum Ludo." },
+  { foto: "fotos/kamp-koppie.jpg", etiket: "Mannekamp", teks: "Sonsondergang op die koppie by Mannekamp.", wyd: true },
+  { foto: "fotos/bernardus.jpg", etiket: "Mense", teks: "Bernardus Roode by sy skildery." },
+  { foto: "fotos/konsert-dans.jpg", etiket: "Kultuur", teks: "Die Eerstejaarskonsert 2026." },
+  { foto: "fotos/krieket-span.jpg", etiket: "Sport", teks: "Die HK by die aksiekrieket teen Magalies." },
+  { foto: "fotos/museum-pet.jpg", etiket: "Nuus", teks: "Die Hennops-pet by Toekomsbou." }
+];
+
+const NOTAS = {
+  nuus: "Huis Hennops bestaan sedert 2022. Die Slurp se eerste uitgawe verskyn in Desember 2026.",
+  gange: "Hennops het drie gange: Forte, Tetra en Sesmyl.",
+  terug: "Die Hennopsrivier ontspring uit die Olifantspruit. Daarom die olifant."
+};
+
+/* ===================== Hieronder hoef jy niks te verander nie ===================== */
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const vind = (id) => STORIES.find((s) => s.id === id);
+const per = (seksie) => STORIES.filter((s) => s.seksie === seksie);
+const SEKSIE_NAAM = { nuus: "Nuus", sport: "Sport", kultuur: "Kultuur", gange: "Gange en mense", terug: "Terug in tyd" };
+STORIES.forEach((s) => { s.gepos = s.gepos || { deur: "Matthew Lues", rol: "Primarius", datum: "2026-12-01" }; });
+const MAANDE = ["Januarie","Februarie","Maart","April","Mei","Junie","Julie","Augustus","September","Oktober","November","Desember"];
+const datum = (d) => { const x = new Date(d); return isNaN(x) ? "" : x.getDate() + " " + MAANDE[x.getMonth()] + " " + x.getFullYear(); };
+
+function nota(t) { return t ? `<aside class="nota"><b>Wis jy?</b><p>${esc(t)}</p></aside>` : ""; }
+
+function lys(stories, begin = 1) {
+  return `<div style="margin-top:12px">${stories.map((s, i) => `
+    <a class="ry" href="#/storie/${esc(s.id)}">
+      ${s.foto ? `<img src="${esc(s.foto)}" alt="" loading="lazy">` : ""}
+      <div style="flex:1"><p class="kl">${String(begin + i).padStart(3, "0")} · ${esc(SEKSIE_NAAM[s.seksie])}</p><p class="an">${esc(s.kort || s.titel)}</p></div>
+      <span class="pyl" aria-hidden="true">→</span>
+    </a>`).join("")}</div>`;
+}
+
+function voorblad() {
+  const hoof = vind("derby-karoo");
+  const ander = STORIES.filter((s) => s !== hoof && s.seksie !== "terug").slice(0, 6);
+  return `
+  <section class="held-nuus">
+    <div class="bo"><p class="nr" style="width:130px">01 · Nuus</p><p class="kl">${esc(UITGAWE.maand)}</p></div>
+    <h1 class="an" data-split>Die Slurp</h1>
+    <svg class="krul" viewBox="0 0 300 40" aria-hidden="true"><path d="M8 14 C90 32 200 32 262 16 C286 10 298 24 286 32 C278 37 268 31 273 24" fill="none" stroke="#A86E53" stroke-width="3.4" stroke-linecap="round"/></svg>
+    <div class="onder">
+      <p class="kl" style="max-width:190px;font-size:12.5px;line-height:1.6;letter-spacing:.16em;color:var(--ink)">Die nuus wat Hennops opslurp</p>
+      <p class="kl" style="text-align:right;font-size:10.5px;line-height:1.7">Uitgawe ${UITGAWE.nommer}</p>
+    </div>
+  </section>
+  <a class="voorblad-hoof" id="hoof" href="#/storie/${hoof.id}">
+    <img src="fotos/toeskouers.jpg" alt="Hennops-manne langs die veld by die derby teen Karoo">
+    <span class="son" aria-hidden="true"></span>
+    <span class="teks">
+      <span class="tag">Hoofstorie · Sport</span>
+      <h2 class="an">${esc(hoof.kort)}</h2>
+      <p>${esc(hoof.inleiding)}</p>
+      <span class="lees">Lees die storie <span aria-hidden="true">→</span></span>
+    </span>
+  </a>
+  <section class="wrap" style="padding-top:34px">
+    <p class="nr">02 · Meer stories</p>
+    ${lys(ander)}
+    <a class="teks-knop" href="#/stories" style="margin-top:6px">Alle stories <span aria-hidden="true">→</span></a>
+  </section>
+  <section class="wrap terug-blok">
+    <p class="nr">03 · Terug in tyd</p>
+    <h2 class="an" style="margin-top:14px;font-size:44px;line-height:.95">Hoe dit was</h2>
+    ${lys(per("terug"))}
+  </section>
+  ${nota(NOTAS.nuus)}
+  <section class="donker-blok">
+    <div class="son" aria-hidden="true"></div>
+    <p class="nr" style="color:var(--papier)">04 · Skryf saam</p>
+    <h2 class="an" style="position:relative;margin-top:16px;font-size:56px">Het jy<br>’n storie?</h2>
+    <p class="hand" style="position:relative;margin:6px 0 0;font-size:30px;color:var(--roes-pastel)">Die Slurp luister.</p>
+    <p style="position:relative;margin:10px 0 0;max-width:260px;font-size:15px;line-height:1.5;color:#CFC9C0">Stuur jou storie of foto’s in, of raak deel van die span.</p>
+    <a class="knop lig" href="#/skryf" style="position:relative;margin-top:18px">Skryf vir ons <span aria-hidden="true">→</span></a>
+  </section>`;
+}
+
+function sport() {
+  const derby = vind("derby-karoo"), f3 = vind("fontie-spele-3");
+  const t = derby.telling;
+  return `
+  <section class="held-sport">
+    <img src="fotos/rugby-hardloop.jpg" alt="Hennops-manne met groen letters op die bors hardloop oor die veld">
+    <h1 class="an" data-split>Speel<br>hard</h1>
+    <div class="glas"><p class="kl" style="color:#EDE7DF;font-size:10px">01 · Sport</p><p style="margin:6px 0 0;font-size:17px;line-height:1.3">Op die veld en langs die kantlyn.</p></div>
+  </section>
+  <section class="wrap" style="padding-top:28px">
+    <p class="nr">02 · ${esc(derby.etiket)}</p>
+    <h2 class="an" style="margin-top:18px;font-size:46px;line-height:.95">${esc(derby.titel)}</h2>
+    <div class="les"><p style="font-size:18px">${esc(derby.teks[0])}</p><p>${esc(derby.teks[1])}</p></div>
+    <p class="deur">Deur ${esc(derby.deur)} · ${derby.leestyd} min lees</p>
+  </section>
+  <section class="telling">
+    <img src="${esc(derby.foto)}" alt="${esc(derby.alt)}">
+    <div class="chips">
+      <div class="chip"><p class="an" data-tel style="font-size:30px;line-height:1;color:var(--roes-pastel)">${t.ons}</p><p style="margin:4px 0 0;font-size:13px;font-weight:600">Hennops</p></div>
+      <div class="chip"><p class="an" data-tel style="font-size:30px;line-height:1">${t.hulle}</p><p style="margin:4px 0 0;font-size:13px;font-weight:600">${esc(t.teenstander)}</p></div>
+      <a class="chip" href="#/storie/${derby.id}" aria-label="Lees die hele storie" style="display:flex;align-items:center;justify-content:center;font-size:22px">↗</a>
+    </div>
+  </section>
+  <section class="groot-syfer">
+    <img src="fotos/toeskouers.jpg" alt="Hennops-manne langs die veld" style="width:150px;height:190px;object-fit:cover">
+    <div><p class="an" data-tel style="font-size:96px;line-height:.85;color:var(--groen)">2</p><p style="margin:6px 0 0;font-size:16px;font-weight:500;line-height:1.3">jaar in ’n ry in die finaal teen Karoo</p></div>
+  </section>
+  <section style="padding-top:34px">
+    <p class="nr wrap">03 · ${esc(f3.etiket.replace("Terugflits · ", "Fontie Spele 3 · "))}</p>
+    <h2 class="an wrap" style="margin-top:18px;font-size:46px;line-height:.95">Een vir die boeke</h2>
+    <div class="skuif">
+      <figure><img src="fotos/prego.jpg" alt="Die Prego-stalletjie" loading="lazy"><figcaption>Die Prego-stalletjie</figcaption></figure>
+      <figure><img src="fotos/rugby-kring.jpg" alt="Die rugbykring" loading="lazy"><figcaption>Akademia-rugby</figcaption></figure>
+      <figure><img src="fotos/toeskouers.jpg" alt="Hennops-manne langs die veld" loading="lazy"><figcaption>Langs die veld</figcaption></figure>
+    </div>
+    <div class="dae">
+      <div><p class="an" style="font-size:28px">Vr 2</p><p>Fontie-spreke, sleep-netbal en Akademia-hokkie onder die ligte</p></div>
+      <div><p class="an" style="font-size:28px;color:var(--roes)">Sa 3</p><p>Akademia-rugby, twee krieketwedstryde en vars preggos</p></div>
+    </div>
+    <div class="wrap"><a class="teks-knop" href="#/storie/${f3.id}" style="margin-top:10px">Lees die hele storie <span aria-hidden="true">→</span></a></div>
+  </section>
+  ${nota(f3.nota)}`;
+}
+
+function kultuur() {
+  const s = vind("oseaan-se-roep");
+  return `
+  <section class="held-kultuur">
+    <div class="son" aria-hidden="true"></div>
+    <div style="position:relative;z-index:1;padding:22px 20px 0">
+      <p class="nr" style="width:120px">01 · Kultuur</p>
+      <p class="kl" style="margin-top:14px">${esc(s.etiket)}</p>
+      <h1 class="an" style="margin-top:10px;font-size:60px;max-width:240px">${esc(s.titel)}</h1>
+      <p style="margin:12px 0 0;max-width:210px;font-size:15px;line-height:1.5;color:#3B4640">${esc(s.inleiding)}</p>
+      <p style="margin:16px 0 0;display:inline-block;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--papier);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">1ste plek</p>
+    </div>
+    <svg class="lae" viewBox="0 0 390 420" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 150 L30 142 L55 148 L80 132 L110 138 L140 122 L170 128 L200 110 L230 118 L260 100 L290 106 L320 90 L350 96 L390 78 L390 140 L360 150 L330 146 L300 160 L270 156 L240 170 L210 164 L180 180 L150 174 L120 190 L90 184 L60 200 L30 194 L0 208 Z" fill="#D9D0C3"/>
+      <path d="M0 196 L26 188 L52 196 L78 182 L104 190 L132 174 L160 182 L188 166 L216 174 L244 158 L272 166 L300 150 L330 158 L360 142 L390 150 L390 230 L360 238 L330 232 L300 246 L270 240 L240 254 L210 248 L180 262 L150 256 L120 270 L90 264 L60 278 L30 272 L0 286 Z" fill="#5F6E63"/>
+      <path d="M0 270 L40 262 L70 270 L100 258 L130 266 L160 254 L190 262 L220 250 L250 258 L280 246 L310 254 L340 242 L390 250 L390 420 L0 420 Z" fill="#A86E53" opacity=".9"/>
+    </svg>
+    <img class="foto" src="${esc(s.foto)}" alt="${esc(s.alt)}">
+    <p class="hand" style="position:absolute;right:20px;top:200px;margin:0;font-size:32px;line-height:.95;text-align:right;transform:rotate(-7deg)">Ons vaar<br>altyd voort</p>
+  </section>
+  <section class="wrap" style="padding-top:28px">
+    <p class="nr">02 · Die storie</p>
+    <div class="les"><p>${esc(s.teks[0])}</p><p>${esc(s.teks[1])}</p></div>
+    <p class="deur">Deur ${esc(s.deur)} · ${s.leestyd} min lees</p>
+  </section>
+  <section style="padding-top:30px">
+    <p class="nr wrap">03 · In drie bedrywe</p>
+    <h2 class="an wrap" style="margin-top:16px;font-size:44px;line-height:.95">Van die skip tot die oorlogsveld</h2>
+    <div class="skuif" style="gap:12px">
+      <figure style="width:190px"><img class="skeur" src="fotos/vikings-kleur.jpg" alt="Vikings op die verhoog" loading="lazy" style="width:190px;height:220px"><figcaption><p class="kl" style="margin-top:10px;color:var(--roes)">Bedryf I</p><p class="an" style="margin-top:6px;font-size:22px">Die reis</p></figcaption></figure>
+      <figure style="width:190px"><img class="skeur" src="fotos/vikings-sw.jpg" alt="’n Sêr-man met skild en spies" loading="lazy" style="width:190px;height:220px"><figcaption><p class="kl" style="margin-top:10px;color:var(--roes)">Bedryf II</p><p class="an" style="margin-top:6px;font-size:22px">Die geveg</p></figcaption></figure>
+      <figure style="width:190px"><img class="skeur" src="fotos/ser-wenners.jpg" alt="Die Sêr-groep vier op die verhoog" loading="lazy" style="width:190px;height:220px"><figcaption><p class="kl" style="margin-top:10px;color:var(--roes)">Bedryf III</p><p class="an" style="margin-top:6px;font-size:22px">Die tuiskoms</p></figcaption></figure>
+    </div>
+  </section>
+  <section class="dank">
+    <p class="nr" style="color:#fff">04 · Met dank aan</p>
+    <div style="margin-top:14px;display:grid;gap:14px">
+      <div><p class="kl" style="color:#DDE3DC">Visie en leiding</p><p class="an">Juan Neuhoff</p><small>Ons Kuns en Kultuur-HK</small></div>
+      <div><p class="kl" style="color:#DDE3DC">Sêr-afrigter</p><p class="an">Anton Pottas</p><small>Jou passie was die vuur</small></div>
+      <div><p class="kl" style="color:#DDE3DC">En</p><p class="an">Elke Sêr-man</p><small>Julle ís die storie</small></div>
+    </div>
+  </section>
+  <div class="wrap" style="margin-top:22px"><a class="teks-knop" href="#/storie/${s.id}">Lees die hele storie <span aria-hidden="true">→</span></a></div>
+  ${nota(s.nota)}`;
+}
+
+function oor() {
+  return `
+  <section class="wrap" style="padding-top:26px">
+    <p class="nr">01 · Oor Die Slurp</p>
+    <h1 class="an" data-split style="margin-top:16px;font-size:clamp(84px,24vw,130px);line-height:.86">Ons<br>eie blad</h1>
+    <div class="les" style="margin-top:6px">
+      <p>Die Slurp is Huis Hennops se blad. Hier lees jy wat in die Huis gebeur: op die veld, op die verhoog, in die gange en by die mense wat dit alles laat gebeur.</p>
+      <p>’n Olifant slurp alles op met sy slurp. Die Slurp doen dieselfde met die Huis se nuus, sodat niks verlore gaan nie.</p>
+    </div>
+  </section>
+  <section class="wrap" style="padding-top:30px">
+    <p class="nr">02 · Hoekom ons dit maak</p>
+    <div class="les">
+      <p style="font-size:18px">Elke man moet kan sien wat sy broers doen, ook as hy nie self daar was nie. ’n Derby, ’n Sêr-aand of ’n uitreik verdien meer as ’n foto wat in ’n groep verdwyn.</p>
+      <p>Ons wil dit ook onthou. Elke uitgawe word deel van die Huis se geskiedenis, en die Klein Poote van volgende jaar lees hier wat Hennops voor hulle gedoen het.</p>
+    </div>
+  </section>
+  <section class="wrap" style="padding-top:30px">
+    <p class="nr">03 · Wie skryf</p>
+    <div class="les"><p style="font-size:18px">Vir nou skryf die Bemarking-HK en die Sport-HK die stories. Later kry Die Slurp ’n eie redaksiespan van manne uit die Huis, en jy kan deel daarvan wees.</p></div>
+    <div style="margin-top:18px">
+      <a class="ry" href="#/"><div style="flex:1"><p class="kl">Nuus</p><p class="an">Wat in die Huis gebeur</p></div><span class="pyl" aria-hidden="true">→</span></a>
+      <a class="ry" href="#/sport"><div style="flex:1"><p class="kl">Sport</p><p class="an">Uitslae en terugflitse</p></div><span class="pyl" aria-hidden="true">→</span></a>
+      <a class="ry" href="#/kultuur"><div style="flex:1"><p class="kl">Kultuur</p><p class="an">Die verhoog en die koor</p></div><span class="pyl" aria-hidden="true">→</span></a>
+      <a class="ry" href="#/gange"><div style="flex:1"><p class="kl">Gange en mense</p><p class="an">Forte, Tetra en Sesmyl</p></div><span class="pyl" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  ${nota(NOTAS.nuus)}
+  <div class="wrap" style="margin-top:30px"><a class="knop" href="#/skryf">Skryf vir ons <span aria-hidden="true">→</span></a></div>`;
+}
+
+function galery() {
+  return `
+  <section class="wrap" style="padding-top:26px">
+    <p class="nr">01 · Galery</p>
+    <h1 class="an" data-split style="margin-top:16px;font-size:clamp(84px,24vw,130px);line-height:.86">Uit die<br>Huis</h1>
+    <p style="margin:14px 0 0;font-family:var(--lees);font-size:18px;line-height:1.6">Tik op ’n foto om dit groot te sien.</p>
+  </section>
+  <div class="galery">${GALERY.map((g) => `
+    <figure class="${g.wyd ? "wyd" : ""}">
+      <button type="button" data-groot="${esc(g.foto)}" data-teks="${esc(g.teks)}" aria-label="Wys groot: ${esc(g.teks)}"><img src="${esc(g.foto)}" alt="${esc(g.teks)}" loading="lazy"></button>
+      <figcaption><p class="kl" style="color:var(--roes)">${esc(g.etiket)}</p><p>${esc(g.teks)}</p></figcaption>
+    </figure>`).join("")}
+  </div>
+  <div class="wrap" style="margin-top:26px"><p style="margin:0;font-family:var(--lees);font-size:17px">Het jy ’n goeie foto? <a href="#/skryf">Stuur dit vir ons</a>.</p></div>`;
+}
+
+function skryf() {
+  return `
+  <section class="wrap" style="padding-top:26px">
+    <p class="nr">01 · Skryf vir ons</p>
+    <h1 class="an" data-split style="margin-top:16px;font-size:clamp(72px,21vw,118px);line-height:.88">Het jy<br>’n storie?</h1>
+    <p style="margin:14px 0 0;font-family:var(--lees);font-size:18px;line-height:1.6">Enige man in Hennops kan ’n storie of foto’s instuur. Die Bemarking-HK lees alles en publiseer dit hier.</p>
+  </section>
+  <section style="padding-top:28px">
+    <p class="nr wrap">02 · So werk dit</p>
+    <div class="stappe">
+      <div class="stap"><p class="an">1</p><div><p class="kl" style="color:var(--ink)">Vul die vorm in</p><p>Skryf jou storie en heg ’n foto of twee aan.</p></div></div>
+      <div class="stap"><p class="an">2</p><div><p class="kl" style="color:var(--ink)">Ons lees dit</p><p>Die Bemarking-HK kyk daarna en kontak jou as iets nog nodig is.</p></div></div>
+      <div class="stap" style="border-bottom:1px solid var(--lyn)"><p class="an">3</p><div><p class="kl" style="color:var(--ink)">Dit verskyn in Die Slurp</p><p>Met jou naam by die storie.</p></div></div>
+    </div>
+  </section>
+  <aside class="nota"><b>’n Paar wenke</b><p>Sê bo-aan wie, wat, waar en wanneer. Skryf soos jy praat. Een skerp foto is beter as tien vaal een.</p></aside>
+  <section style="padding-top:30px">
+    <p class="nr wrap">03 · Stuur jou storie in</p>
+    <form class="vorm" id="instuur" novalidate>
+      <div class="veld"><label for="v-naam">Naam en van</label><input type="text" id="v-naam" name="naam" autocomplete="name" required></div>
+      <div class="veld"><label for="v-gang">Gang</label><select id="v-gang" name="gang"><option value="">Kies jou gang</option><option>Forte</option><option>Tetra</option><option>Sesmyl</option><option>Ander</option></select></div>
+      <div class="veld"><label for="v-kontak">Selfoon of e-pos</label><input type="text" id="v-kontak" name="kontak" autocomplete="email" required><small>Net sodat ons jou kan kontak oor jou storie.</small></div>
+      <div class="veld"><label for="v-seksie">Seksie</label><select id="v-seksie" name="seksie"><option>Nuus</option><option>Sport</option><option>Kultuur</option><option>Gange en mense</option></select></div>
+      <div class="veld"><label for="v-opskrif">Opskrif</label><input type="text" id="v-opskrif" name="opskrif" required></div>
+      <div class="veld"><label for="v-storie">Jou storie</label><textarea id="v-storie" name="storie" required></textarea></div>
+      <div class="veld"><span class="kl" style="color:var(--ink)">Foto’s</span>
+        <label class="oplaai" for="v-fotos"><span class="pyl" aria-hidden="true">+</span><span id="v-fotos-teks">Kies foto’s om aan te heg</span><input type="file" id="v-fotos" name="fotos" accept="image/*" multiple></label>
+      </div>
+      <label class="merk"><input type="checkbox" name="toestemming" id="v-toestemming" required><span>Die mense op my foto’s weet dat dit in Die Slurp kan verskyn.</span></label>
+      <label class="merk"><input type="checkbox" name="span" id="v-span"><span>Ek wil graag deel wees van Die Slurp se span.</span></label>
+      <div class="rolle" id="v-rolle"><label><input type="checkbox" name="rol" value="Skrywer"> Skryf</label><label><input type="checkbox" name="rol" value="Fotograaf"> Foto’s neem</label><label><input type="checkbox" name="rol" value="Redigeerder"> Redigeer</label></div>
+      <button type="submit" class="knop" style="margin-top:20px;border:0;cursor:pointer;font-family:var(--etiket)">Stuur in <span aria-hidden="true">→</span></button>
+      <div id="v-boodskap" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+  <section style="padding-top:30px">
+    <p class="nr wrap">04 · Raak deel van die span</p>
+    <p class="wrap" style="margin:14px 0 0;font-family:var(--lees);font-size:18px;line-height:1.6">Die Slurp kry binnekort ’n eie redaksiespan. Merk die blokkie in die vorm, of praat met die Bemarking-HK.</p>
+    <div class="span">
+      <div><p class="an">Skrywers</p><p>Skryf oor wedstryde, aande en die manne.</p></div>
+      <div><p class="an">Fotograwe</p><p>Neem die foto’s by events.</p></div>
+      <div><p class="an">Redigeerders</p><p>Lees stories deur voor dit verskyn.</p></div>
+    </div>
+  </section>
+  <section class="donker-blok">
+    <div class="son" aria-hidden="true"></div>
+    <p class="nr" style="color:var(--papier)">05 · Kontak ons</p>
+    <h2 class="an" style="position:relative;margin-top:16px;font-size:48px">Praat met ons</h2>
+    <p style="position:relative;margin:12px 0 0;font-size:16px;line-height:1.7"><a href="mailto:huishennops@akademiastudente.co.za" style="color:var(--roes-pastel)">huishennops@akademiastudente.co.za</a><br><a href="https://www.instagram.com/huis_hennops/" target="_blank" rel="noopener" style="color:var(--roes-pastel)">@huis_hennops</a> op Instagram</p>
+  </section>`;
+}
+
+function alleStories() {
+  return `
+  <section class="wrap" style="padding-top:26px">
+    <p class="nr">01 · Alle stories</p>
+    <h1 class="an" data-split style="margin-top:16px;font-size:clamp(72px,21vw,118px);line-height:.88">Elke<br>storie</h1>
+  </section>
+  ${["nuus", "sport", "kultuur", "gange", "terug"].map((s, i) => per(s).length ? `
+  <section class="wrap" style="padding-top:26px"><p class="nr">0${i + 2} · ${esc(SEKSIE_NAAM[s])}</p>${lys(per(s))}</section>` : "").join("")}`;
+}
+
+function koppelVorm() {
+  const vorm = $("#instuur");
+  if (!vorm) return;
+  const fotos = $("#v-fotos"), span = $("#v-span"), boodskap = $("#v-boodskap");
+  fotos.addEventListener("change", () => { $("#v-fotos-teks").textContent = fotos.files.length ? fotos.files.length + " foto(’s) gekies" : "Kies foto’s om aan te heg"; });
+  span.addEventListener("change", () => $("#v-rolle").classList.toggle("wys", span.checked));
+  vorm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const leeg = [...vorm.querySelectorAll("[required]")].find((v) => v.type === "checkbox" ? !v.checked : !v.value.trim());
+    if (leeg) { boodskap.className = "boodskap"; boodskap.style.background = "#F3E3DA"; boodskap.textContent = "Vul asseblief alles in en merk die toestemming-blokkie."; leeg.focus(); return; }
+    const d = new FormData(vorm);
+    const rolle = d.getAll("rol").join(", ");
+    if (INSTUUR.adres) {
+      try {
+        const r = await fetch(INSTUUR.adres, { method: "POST", body: d, headers: { Accept: "application/json" } });
+        if (!r.ok) throw new Error();
+        vorm.reset(); $("#v-rolle").classList.remove("wys"); $("#v-fotos-teks").textContent = "Kies foto’s om aan te heg";
+        boodskap.className = "boodskap"; boodskap.style.background = ""; boodskap.textContent = "Dankie! Jou storie is by die Bemarking-HK.";
+      } catch { boodskap.className = "boodskap"; boodskap.style.background = "#F3E3DA"; boodskap.textContent = "Dit het nie gestuur nie. Probeer weer, of e-pos dit na " + INSTUUR.epos + "."; }
+      return;
+    }
+    const lyf = ["Naam: " + d.get("naam"), "Gang: " + (d.get("gang") || "-"), "Kontak: " + d.get("kontak"), "Seksie: " + d.get("seksie"), "", d.get("opskrif"), "", d.get("storie"), "", span.checked ? "Wil deel wees van die span: " + (rolle || "ja") : ""].join("\n");
+    location.href = "mailto:" + INSTUUR.epos + "?subject=" + encodeURIComponent("Die Slurp: " + d.get("opskrif")) + "&body=" + encodeURIComponent(lyf);
+    boodskap.className = "boodskap"; boodskap.style.background = "";
+    boodskap.textContent = "Jou e-pos maak nou oop met jou storie daarin. Heg jou foto’s aan die e-pos voor jy dit stuur.";
+  });
+}
+
+function gange() {
+  const st = per("gange");
+  return `
+  <section class="wrap" style="padding-top:26px">
+    <p class="nr">01 · Gange en mense</p>
+    <h1 class="an" style="margin-top:16px;font-size:72px">Forte.<br>Tetra.<br>Sesmyl.</h1>
+    <p style="margin:14px 0 0;font-family:var(--lees);font-size:18px;line-height:1.6">Stories oor die gange en die manne wat hulle maak.</p>
+  </section>
+  <section class="wrap" style="padding-top:22px">
+    <p class="nr">02 · Stories</p>
+    ${st.length ? lys(st) : `<p style="margin-top:14px;font-family:var(--lees);font-size:18px">Die eerste stories kom binnekort.</p>`}
+  </section>
+  ${nota(NOTAS.gange)}`;
+}
+
+function artikel(s) {
+  const ander = STORIES.filter((x) => x.seksie === s.seksie && x.id !== s.id).concat(STORIES.filter((x) => x.seksie !== s.seksie)).slice(0, 3);
+  return `
+  <article class="artikel wrap" style="padding-top:26px">
+    <p class="nr">${esc(SEKSIE_NAAM[s.seksie])} · ${esc(s.etiket)}</p>
+    <h1 class="an">${esc(s.titel)}</h1>
+    <p style="margin:14px 0 0;font-size:17px;line-height:1.5;color:#3B4640">${esc(s.inleiding)}</p>
+    <p class="deur">Deur ${esc(s.deur)} · ${s.leestyd} min lees</p>
+    ${s.foto ? `<figure class="foto-hou" style="margin:20px 0 0"><img class="hoof-foto" src="${esc(s.foto)}" alt="${esc(s.alt)}" style="object-position:${esc(s.fokus || "center 25%")}"></figure>` : ""}
+    <div class="les" style="margin-top:8px">${s.teks.map((p) => p.startsWith("## ") ? `<h3 class="tussen">${esc(p.slice(3))}</h3>` : p.startsWith("> ") ? `<blockquote class="aanhaal">${esc(p.slice(2))}</blockquote>` : `<p>${esc(p)}</p>`).join("")}</div>
+    ${s.ekstra ? `<div class="ekstra">${s.ekstra.map((e) => `<figure><button type="button" data-groot="${esc(e.foto)}" data-teks="${esc(e.teks)}" aria-label="Wys foto groot: ${esc(e.teks)}"><img src="${esc(e.foto)}" alt="${esc(e.teks)}" loading="lazy"></button><figcaption>${esc(e.teks)}</figcaption></figure>`).join("")}</div>` : ""}
+    <p class="gepos"><span class="avatar klein" aria-hidden="true">${esc(voorletters(s.gepos.deur))}</span><span>Gepos deur <b>${esc(s.gepos.deur)}</b>${s.gepos.rol ? " · " + esc(s.gepos.rol) : ""}<br>${esc(datum(s.gepos.datum))}</span></p>
+  </article>
+  <section class="wrap reaksies" id="reaksies" data-storie="${esc(s.id)}" aria-live="polite"><p class="laai">Laai reaksies…</p></section>
+  ${nota(s.nota)}
+  <section class="wrap" style="padding-top:30px">
+    <p class="nr">Lees ook</p>
+    ${lys(ander)}
+    <a class="teks-knop" href="#/${s.seksie === "nuus" ? "" : (s.seksie === "terug" ? "stories" : s.seksie)}" style="margin-top:10px">← Terug na ${esc(s.seksie === "terug" ? "alle stories" : SEKSIE_NAAM[s.seksie])}</a>
+  </section>`;
+}
+
+function wys() {
+  const pad = (location.hash.replace(/^#\/?/, "") || "").split("/");
+  let seksie = pad[0] || "nuus", html;
+  if (seksie === "storie" && vind(pad[1])) { const s = vind(pad[1]); html = artikel(s); seksie = s.seksie; document.title = s.titel + " · Die Slurp"; }
+  else {
+    const BLAAIE = { sport, kultuur, gange, oor, galery, skryf, stories: alleStories, teken: tekenBlad, ranglys: ranglysBlad, rekening: rekeningBlad, hk: hkBlad };
+    const TITELS = { oor: "Oor Die Slurp", galery: "Galery", skryf: "Skryf vir ons", stories: "Alle stories", teken: "Teken Die Slurp", ranglys: "Ranglys", rekening: "My rekening", hk: "HK" };
+    html = BLAAIE[seksie]?.() ?? (seksie = "nuus", voorblad());
+    if (seksie === "sport" || seksie === "kultuur") {
+      const vas = seksie === "sport" ? ["derby-karoo", "fontie-spele-3"] : ["oseaan-se-roep"];
+      const meer = per(seksie).filter((s) => !vas.includes(s.id));
+      if (meer.length) html += `<section class="wrap" style="padding-top:30px"><p class="nr">Meer ${esc(SEKSIE_NAAM[seksie].toLowerCase())}</p>${lys(meer)}</section>`;
+    }
+    document.title = (seksie === "nuus" ? "Die Slurp" : (SEKSIE_NAAM[seksie] || TITELS[seksie]) + " · Die Slurp") + " · Huis Hennops";
+  }
+  $("#inhoud").innerHTML = html;
+  document.querySelectorAll(".balk a").forEach((a) => {
+    if (a.dataset.seksie === seksie) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  if (location.hash !== "#hoof") { window.scrollTo({ top: 0, behavior: "instant" }); $("#inhoud").focus({ preventScroll: true }); }
+  $("#vordering").style.display = seksie && location.hash.includes("storie") ? "block" : "none";
+  koppelVorm();
+  beweeg();
+  vulDinamies();
+}
+
+/* ===== Beweging (GSAP + ScrollTrigger). Sonder GSAP of met "minder beweging" wys alles net gewoon. ===== */
+function beweeg() {
+  if (!window.gsap || !window.ScrollTrigger || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.getAll().forEach((t) => t.kill());
+  const m = $("#inhoud");
+  const op = (el, start = "top 88%") => ({ trigger: el, start, once: true });
+
+  // Groot opskrifte: elke reël skuif van onder af in
+  m.querySelectorAll("[data-split]").forEach((h) => {
+    h.innerHTML = h.innerHTML.split(/<br\s*\/?>/i).map((t) => `<span class="lyn-masker"><span>${t}</span></span>`).join("");
+    gsap.from(h.querySelectorAll(".lyn-masker>span"), { yPercent: 110, duration: 1.1, ease: "power4.out", stagger: 0.12, delay: 0.05 });
+  });
+  // Ander opskrifte en etikette
+  [...m.querySelectorAll("h1.an:not([data-split]),h2.an,.nr")].filter((el) => !el.closest(".voorblad-hoof")).forEach((el) =>
+    gsap.from(el, { y: 28, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: op(el) }));
+  // Leesteks
+  m.querySelectorAll(".les p,.deur").forEach((el) =>
+    gsap.from(el, { y: 18, opacity: 0, duration: 0.7, ease: "power2.out", scrollTrigger: op(el, "top 92%") }));
+  // Foto's: gordyn wat oopgaan
+  [...m.querySelectorAll(".foto-hou img,.telling>img,.groot-syfer img")].forEach((img) =>
+    gsap.fromTo(img, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.2, ease: "power3.inOut", scrollTrigger: op(img, "top 90%") }));
+  // Storielyste en kaarte skuif een-een in
+  ScrollTrigger.batch(m.querySelectorAll(".ry,.skuif figure,.dae div,.dank > div > div,.galery figure,.stap,.span div,.veld"), {
+    start: "top 92%", once: true,
+    onEnter: (b) => gsap.from(b, { y: 34, opacity: 0, duration: 0.7, ease: "power3.out", stagger: 0.1, clearProps: "transform,opacity" })
+  });
+  // Nota val in plek
+  m.querySelectorAll(".nota").forEach((n) =>
+    gsap.from(n, { y: 50, rotate: -10, opacity: 0, duration: 1, ease: "back.out(1.6)", clearProps: "transform,opacity", scrollTrigger: op(n) }));
+  // Syfers tel op
+  m.querySelectorAll("[data-tel]").forEach((el) =>
+    gsap.from(el, { textContent: 0, duration: 1.4, ease: "power2.out", snap: { textContent: 1 }, scrollTrigger: op(el, "top 92%") }));
+  // Son: groei in en beweeg stadig saam met die blaai
+  m.querySelectorAll(".son").forEach((s) => {
+    gsap.from(s, { scale: 0.4, opacity: 0, duration: 1.3, ease: "expo.out", scrollTrigger: op(s, "top 95%") });
+    gsap.to(s, { yPercent: 25, ease: "none", scrollTrigger: { trigger: s.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
+  });
+  // Sport: foto beweeg stadiger as die bladsy (parallaks)
+  const hs = m.querySelector(".held-sport>img");
+  if (hs) gsap.to(hs, { yPercent: 12, scale: 1.08, ease: "none", scrollTrigger: { trigger: ".held-sport", start: "top top", end: "bottom top", scrub: true } });
+  const glas = m.querySelector(".glas");
+  if (glas) gsap.from(glas, { x: -40, opacity: 0, duration: 0.9, delay: 0.5, ease: "power3.out" });
+  // Kultuur: geskeurde papier skuif laag vir laag op
+  const lae = m.querySelectorAll(".held-kultuur .lae path");
+  if (lae.length) {
+    gsap.from(lae, { y: 90, opacity: 0, duration: 1.1, ease: "power3.out", stagger: 0.14, delay: 0.15 });
+    gsap.from(".held-kultuur .foto", { y: 70, opacity: 0, duration: 1.2, ease: "power3.out", delay: 0.45 });
+    gsap.from(".held-kultuur .hand", { scale: 0.6, rotate: -20, opacity: 0, duration: 0.9, ease: "back.out(2)", delay: 0.9 });
+  }
+  // Voorblad: slurp-krul teken homself en die hoofstorie skuif in
+  const krul = m.querySelector(".krul path");
+  if (krul) gsap.fromTo(krul, { strokeDashoffset: 420 }, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut", delay: 0.5 });
+  const vh = m.querySelector(".voorblad-hoof");
+  if (vh) {
+    gsap.fromTo(vh, { clipPath: "inset(12% 8% 12% 8%)", opacity: 0 }, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 1.3, ease: "power3.out", delay: 0.3 });
+    gsap.from(vh.querySelectorAll(".teks > *"), { y: 30, opacity: 0, duration: 0.8, stagger: 0.1, delay: 0.9, ease: "power3.out" });
+    gsap.to(vh.querySelector("img"), { yPercent: 8, ease: "none", scrollTrigger: { trigger: vh, start: "top bottom", end: "bottom top", scrub: true } });
+  }
+  // Leesvordering bo-aan 'n artikel
+  if (m.querySelector(".artikel")) {
+    gsap.set("#vordering", { scaleX: 0 });
+    gsap.to("#vordering", { scaleX: 1, ease: "none", scrollTrigger: { trigger: ".artikel", start: "top top", end: "bottom bottom", scrub: 0.3 } });
+  }
+  ScrollTrigger.refresh();
+}
+
+/* ===================== Aanteken, likes, kommentaar, teken en ranglys =====================
+   Die Slurp gebruik dieselfde Firebase-projek as die Hennops-app, so 'n man teken met dieselfde rekening in.
+   Plak die app se sleutels hier (Firebase-konsole → Projekinstellings → Jou apps → Konfigurasie).
+   Bly apiKey leeg, dan werk alles in 'n DEMO-modus wat net op hierdie toestel stoor. */
+const FIREBASE = { apiKey: "", authDomain: "", projectId: "", appId: "" };
+const PROFIELE = "users";          // versameling waar die app se profiele lê: { naam, gang, rol }
+const ROL_REDAKTEUR = "redakteur";  // rol-waarde vir die redaksiespan
+const ROL_HK = "hk";                // rol-waarde vir die HK (mag kommentaar wegsteek en skrap)
+const GOOGLE_AANTEKEN = true;       // wys 'n "Teken in met Google"-knoppie
+const JAAR = 2026;                  // die jaarboek waarvoor manne "teken"
+
+const DEMO = !FIREBASE.apiKey || !window.firebase;
+let fb = null, ek = null;
+const kas = {};
+
+const IKOON = {
+  hart: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.7 1.2 4.6 2.6l.7 1 .7-1c.9-1.4 2.5-2.6 4.6-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>',
+  hartLeeg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.3-9-8.6C1.6 8.3 3.5 5 6.8 5c1.9 0 3.4 1.1 4.2 2.4L12 9l1-1.6C13.8 6.1 15.3 5 17.2 5c3.3 0 5.2 3.3 3.8 6.4C19 15.7 12 20 12 20z"/></svg>',
+  pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 6l3 3"/></svg>',
+  skild: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/></svg>'
+};
+const voorletters = (n) => String(n || "?").split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+const rolKlas = (r) => (r === ROL_REDAKTEUR || r === ROL_HK) ? "rol-" + r : "";
+function merk(r) {
+  if (r === ROL_REDAKTEUR) return `<span class="merk rol-redakteur">${IKOON.pen}Redaksie</span>`;
+  if (r === ROL_HK) return `<span class="merk rol-hk">${IKOON.skild}HK</span>`;
+  return "";
+}
+const isHK = () => ek && ek.rol === ROL_HK;
+
+/* ---------- Stoor: Firebase, of die demo op hierdie toestel ---------- */
+function demoKry(kol) { try { return JSON.parse(localStorage.getItem("slurp-demo-" + kol) || "{}"); } catch { return {}; } }
+function demoSit(kol, o) { try { localStorage.setItem("slurp-demo-" + kol, JSON.stringify(o)); } catch {} }
+const Stoor = {
+  async alles(kol) {
+    if (kas[kol]) return kas[kol];
+    try {
+      if (DEMO) kas[kol] = Object.entries(demoKry(kol)).map(([id, d]) => ({ id, ...d }));
+      else {
+        const s = await fb.db.collection(kol).get();
+        kas[kol] = s.docs.map((d) => { const x = d.data(); return { id: d.id, ...x, at: x.at?.toMillis ? x.at.toMillis() : (x.at || Date.now()) }; });
+      }
+    } catch (e) { console.warn("Slurp:", kol, e.message); kas[kol] = []; }
+    return kas[kol];
+  },
+  async myne(kol) {
+    if (!ek) return [];
+    if (DEMO) return (await this.alles(kol)).filter((d) => d.uid === ek.uid);
+    try {
+      const s = await fb.db.collection(kol).where("uid", "==", ek.uid).get();
+      return s.docs.map((d) => { const x = d.data(); return { id: d.id, ...x, at: x.at?.toMillis ? x.at.toMillis() : Date.now() }; });
+    } catch (e) { console.warn("Slurp:", kol, e.message); return []; }
+  },
+  async stel(kol, id, data) {
+    delete kas[kol];
+    if (DEMO) { const o = demoKry(kol); o[id] = { ...data, at: Date.now() }; demoSit(kol, o); return; }
+    await fb.db.collection(kol).doc(id).set({ ...data, at: firebase.firestore.FieldValue.serverTimestamp() });
+  },
+  async voeg(kol, data) {
+    const id = DEMO ? "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) : fb.db.collection(kol).doc().id;
+    return this.stel(kol, id, data);
+  },
+  async wysig(kol, id, plak) {
+    delete kas[kol];
+    if (DEMO) { const o = demoKry(kol); if (o[id]) { Object.assign(o[id], plak); demoSit(kol, o); } return; }
+    await fb.db.collection(kol).doc(id).update(plak);
+  },
+  async skrap(kol, id) {
+    delete kas[kol];
+    if (DEMO) { const o = demoKry(kol); delete o[id]; demoSit(kol, o); return; }
+    await fb.db.collection(kol).doc(id).delete();
+  }
+};
+
+/* Demo: 'n paar gemaakte reaksies sodat die ranglys en kommentaar nie leeg lyk nie. Die name is nie regte mense nie. */
+function demoSaad() {
+  if (!DEMO) return;
+  try { if (localStorage.getItem("slurp-demo-gesaai")) return; localStorage.setItem("slurp-demo-gesaai", "1"); } catch { return; }
+  const mense = [["d1", "R. Botha"], ["d2", "T. Steyn"], ["d3", "W. Nel"], ["d4", "K. Joubert"], ["d5", "M. Venter"]];
+  const likes = {}, kom = {}, teken = {};
+  const gee = { "tuine-2026": 5, "derby-karoo": 4, "omgeeweek-3": 4, "skildery-bernardus": 3, "stigting-2022": 3, "oseaan-se-roep": 2, "aksie-krieket": 2 };
+  Object.entries(gee).forEach(([s, n]) => mense.slice(0, n).forEach(([uid]) => { likes[s + "_" + uid] = { story: s, uid, at: Date.now() - 86400000 }; }));
+  [["tuine-2026", 0, "Beste aand van die jaar. Wanneer is 2027?"], ["tuine-2026", 2, "Daai skare was mal!"], ["derby-karoo", 1, "Volgende jaar is die trofee ons s’n."], ["skildery-bernardus", 3, "Ek wil een van die afdrukke koop."], ["omgeeweek-3", 4, "Rusoord was weer lekker. Die tannies onthou ons al."]]
+    .forEach(([s, i, teks], n) => { kom["dk" + n] = { story: s, uid: mense[i][0], naam: mense[i][1], rol: i === 1 ? ROL_REDAKTEUR : "lid", teks, versteek: false, gerapporteer: false, at: Date.now() - (n + 1) * 3600000 }; });
+  [[0, "Vier jaar in Hennops. Dankie vir alles, manne."], [1, "Forte bo! Sien julle volgende jaar."], [3, "Beste koshuis in Centurion, punt."]]
+    .forEach(([i, teks]) => { teken[JAAR + "_" + mense[i][0]] = { uid: mense[i][0], naam: mense[i][1], rol: i === 1 ? ROL_REDAKTEUR : "lid", teks, jaar: JAAR, at: Date.now() - i * 7200000 }; });
+  demoSit("slurp_likes", likes); demoSit("slurp_kommentaar", kom); demoSit("slurp_teken", teken);
+}
+
+/* ---------- Aanteken ---------- */
+async function laaiProfiel(u) {
+  let p = {};
+  try { const d = await fb.db.collection(PROFIELE).doc(u.uid).get(); if (d.exists) p = d.data(); } catch (e) { console.warn("Slurp: profiel", e.message); }
+  return { uid: u.uid, naam: p.naam || p.name || u.displayName || (u.email || "").split("@")[0], gang: p.gang || "", rol: p.rol || p.role || "lid" };
+}
+function wysAanteken() {
+  const v = $("#aanteken-velde");
+  $("#aanteken-fout").textContent = "";
+  if (DEMO) {
+    $("#aanteken-uitleg").textContent = "Demo: die Firebase-sleutels is nog nie ingesit nie. Kies ’n naam en rol om te sien hoe dit lyk. Dit stoor net op hierdie toestel.";
+    v.innerHTML = `
+      <label for="a-naam">Naam</label><input id="a-naam" autocomplete="name" required>
+      <label for="a-gang">Gang</label><select id="a-gang"><option>Forte</option><option>Tetra</option><option>Sesmyl</option></select>
+      <label for="a-rol">Rol (net vir die demo)</label><select id="a-rol"><option value="lid">Lid</option><option value="${ROL_REDAKTEUR}">Redaksie</option><option value="${ROL_HK}">HK</option></select>
+      <div class="knoppe"><button type="submit" class="hoof">Teken in</button></div>`;
+  } else {
+    $("#aanteken-uitleg").textContent = "Gebruik dieselfde rekening as die Hennops-app.";
+    v.innerHTML = `
+      <label for="a-epos">E-pos</label><input id="a-epos" type="email" autocomplete="email" required>
+      <label for="a-wagwoord">Wagwoord</label><input id="a-wagwoord" type="password" autocomplete="current-password" required>
+      <div class="knoppe"><button type="submit" class="hoof">Teken in</button>${GOOGLE_AANTEKEN ? '<button type="button" class="google" data-aksie="google">Teken in met Google</button>' : ""}</div>`;
+  }
+  $("#aanteken").showModal();
+  setTimeout(() => v.querySelector("input")?.focus(), 50);
+}
+async function tekenIn() {
+  const fout = $("#aanteken-fout");
+  if (DEMO) {
+    const naam = $("#a-naam").value.trim();
+    if (!naam) { fout.textContent = "Vul jou naam in."; return; }
+    ek = { uid: "demo-" + naam.toLowerCase().replace(/[^a-z0-9]+/g, "-"), naam, gang: $("#a-gang").value, rol: $("#a-rol").value };
+    try { localStorage.setItem("slurp-demo-ek", JSON.stringify(ek)); } catch {}
+    $("#aanteken").close(); naAanteken(); return;
+  }
+  try { await fb.auth.signInWithEmailAndPassword($("#a-epos").value.trim(), $("#a-wagwoord").value); $("#aanteken").close(); }
+  catch (e) { fout.textContent = e.code === "auth/invalid-credential" || e.code === "auth/wrong-password" ? "Die e-pos of wagwoord is verkeerd." : "Kon nie inteken nie. Probeer weer."; }
+}
+async function tekenUit() {
+  if (DEMO) { ek = null; try { localStorage.removeItem("slurp-demo-ek"); } catch {} naAanteken(); return; }
+  await fb.auth.signOut();
+}
+function naAanteken() {
+  Object.keys(kas).forEach((k) => delete kas[k]);
+  const k = $("#rek-knop");
+  if (ek) { k.className = "rek-knop in"; k.innerHTML = `<span class="avatar ${rolKlas(ek.rol)}">${esc(voorletters(ek.naam))}</span>`; k.setAttribute("aria-label", "My rekening: " + ek.naam); }
+  else { k.className = "rek-knop"; k.textContent = "Teken in"; k.setAttribute("aria-label", "Teken in"); }
+  vulDinamies();
+}
+
+/* ---------- Lees-geskiedenis ---------- */
+function onthouLees(s) {
+  try {
+    const l = JSON.parse(localStorage.getItem("slurp-gelees") || "[]").filter((x) => x.story !== s.id);
+    l.unshift({ story: s.id, seksie: s.seksie, at: Date.now() });
+    localStorage.setItem("slurp-gelees", JSON.stringify(l.slice(0, 60)));
+  } catch {}
+  if (ek) Stoor.stel("slurp_lees", ek.uid + "_" + s.id, { uid: ek.uid, story: s.id, seksie: s.seksie }).catch(() => {});
+}
+async function myLees() {
+  let l = [];
+  if (ek && !DEMO) l = await Stoor.myne("slurp_lees");
+  if (!l.length) { try { l = JSON.parse(localStorage.getItem("slurp-gelees") || "[]"); } catch {} }
+  return l.filter((x) => vind(x.story)).sort((a, b) => b.at - a.at);
+}
+
+/* ---------- Bladsye ---------- */
+const vraAanteken = (teks) => `<div class="teken-in-kaart"><p style="margin:0">${esc(teks)}</p><button type="button" class="knop-skoon" data-aksie="aanteken">Teken in</button></div>`;
+
+function tekenBlad() {
+  return `
+  <section class="wrap" style="padding-top:26px">
+    <p class="nr">01 · Jaarboek ${JAAR}</p>
+    <h1 class="an" data-split style="margin-top:16px;font-size:clamp(64px,19vw,110px);line-height:.88">Teken<br>Die Slurp</h1>
+    <p style="margin:14px 0 0;font-family:var(--lees);font-size:18px;line-height:1.6">Los ’n boodskap vir die Huis, soos in ’n jaarboek. Aan die einde van die jaar druk ons dit saam met die jaar se stories.</p>
+    <div id="teken-vorm"></div>
+  </section>
+  <section class="wrap" style="padding-top:30px">
+    <p class="nr" id="teken-tel">02 · Wie het al geteken</p>
+    <div id="teken-lys"><p class="leeg">Laai…</p></div>
+  </section>`;
+}
+function ranglysBlad() {
+  return `
+  <section class="wrap" style="padding-top:26px">
+    <p class="nr">01 · Ranglys</p>
+    <h1 class="an" data-split style="margin-top:16px;font-size:clamp(64px,19vw,110px);line-height:.88">Wat die<br>Huis lees</h1>
+  </section>
+  <div id="ranglys-inhoud"><p class="leeg wrap">Laai…</p></div>`;
+}
+function rekeningBlad() { return `<div id="rek-inhoud"><p class="leeg wrap" style="padding-top:26px">Laai…</p></div>`; }
+function hkBlad() { return `<section class="wrap" style="padding-top:26px"><p class="nr">HK · Kommentaar</p><h1 class="an" style="margin-top:16px;font-size:64px;line-height:.9">Hou dit<br>skoon</h1><div id="hk-inhoud"><p class="leeg">Laai…</p></div></section>`; }
+
+function kommentaarHTML(k) {
+  const eie = ek && k.uid === ek.uid;
+  const aksies = [];
+  if (ek && !eie && !k.gerapporteer) aksies.push(`<button type="button" data-aksie="rapporteer" data-id="${esc(k.id)}">Rapporteer</button>`);
+  if (isHK()) aksies.push(`<button type="button" data-aksie="versteek" data-id="${esc(k.id)}" data-waarde="${k.versteek ? "0" : "1"}">${k.versteek ? "Wys weer" : "Steek weg"}</button>`);
+  if (eie || isHK()) aksies.push(`<button type="button" data-aksie="skrap-kom" data-id="${esc(k.id)}">Skrap</button>`);
+  return `<li class="${k.versteek ? "versteek" : ""}">
+    <div class="wie"><span class="avatar klein ${rolKlas(k.rol)}" aria-hidden="true">${esc(voorletters(k.naam))}</span><span><b>${esc(k.naam)}</b> ${merk(k.rol)}<br><small>${esc(datum(k.at))}${k.versteek ? " · weggesteek" : ""}${isHK() && k.gerapporteer ? " · gerapporteer" : ""}</small></span></div>
+    <p>${esc(k.teks)}</p>
+    ${aksies.length ? `<div class="kom-aksies">${aksies.join("")}</div>` : ""}
+  </li>`;
+}
+
+async function vulReaksies(el) {
+  const id = el.dataset.storie;
+  const likes = (await Stoor.alles("slurp_likes")).filter((l) => l.story === id);
+  const gelyk = ek && likes.some((l) => l.uid === ek.uid);
+  let kom = [];
+  if (ek) kom = (await Stoor.alles("slurp_kommentaar")).filter((k) => k.story === id && (!k.versteek || isHK() || k.uid === ek.uid)).sort((a, b) => a.at - b.at);
+  el.innerHTML = `
+    <p class="nr">Reaksies</p>
+    <div class="reaksie-balk" style="margin-top:14px">
+      <button type="button" class="like" data-aksie="like" aria-pressed="${gelyk}" aria-label="${gelyk ? "Haal jou like weg" : "Like hierdie storie"}">${gelyk ? IKOON.hart : IKOON.hartLeeg}<span>${likes.length}</span></button>
+      <span class="kom-tel">${ek ? kom.length + " kommentaar" : ""}</span>
+    </div>
+    ${ek ? `
+      <ul class="kom-lys">${kom.map(kommentaarHTML).join("") || '<li style="border:0"><p class="leeg" style="margin:0">Nog geen kommentaar nie. Wees die eerste.</p></li>'}</ul>
+      <form class="vorm-klein" data-vorm="kommentaar">
+        <label class="nr" for="k-teks">Jou kommentaar</label>
+        <textarea id="k-teks" name="teks" maxlength="500" required placeholder="Sê iets lekkers…"></textarea>
+        <div class="ry-onder"><span>Jy plaas as ${esc(ek.naam)}. Hou dit ordentlik.</span><button type="submit">Plaas</button></div>
+      </form>` : vraAanteken("Teken in om te like, kommentaar te lees en self iets te sê.")}`;
+}
+
+async function vulTeken() {
+  const lysEl = $("#teken-lys"); if (!lysEl) return;
+  const vorm = $("#teken-vorm");
+  if (!ek) { vorm.innerHTML = vraAanteken("Teken in om Die Slurp te teken en die boodskappe te lees."); lysEl.innerHTML = ""; $("#teken-tel").textContent = "02 · Wie het al geteken"; return; }
+  const alle = (await Stoor.alles("slurp_teken")).filter((x) => x.jaar === JAAR).sort((a, b) => b.at - a.at);
+  const myne = alle.find((x) => x.uid === ek.uid);
+  vorm.innerHTML = `
+    <form class="vorm-klein" data-vorm="teken">
+      <label class="nr" for="t-teks">${myne ? "Verander jou boodskap" : "Jou boodskap"}</label>
+      <textarea id="t-teks" name="teks" maxlength="280" required placeholder="Wat wil jy vir die Huis sê?">${esc(myne?.teks || "")}</textarea>
+      <div class="ry-onder"><span>${myne ? "Jy het al geteken." : "Een boodskap per man, tot 280 letters."}</span><button type="submit">${myne ? "Stoor" : "Teken"}</button></div>
+    </form>`;
+  $("#teken-tel").textContent = `02 · ${alle.length} ${alle.length === 1 ? "man het" : "manne het"} al geteken`;
+  lysEl.innerHTML = alle.length ? `<div class="handtekeninge">${alle.map((x) => `
+    <div class="handtekening"><p>${esc(x.teks)}</p><small><span class="avatar klein ${rolKlas(x.rol)}" style="width:24px;height:24px;font-size:9px" aria-hidden="true">${esc(voorletters(x.naam))}</span>${esc(x.naam)}</small></div>`).join("")}</div>`
+    : `<p class="leeg">Nog niemand nie. Teken jy eerste?</p>`;
+}
+
+function bo5(lys, n = 5) { return Object.entries(lys).sort((a, b) => b[1] - a[1]).slice(0, n); }
+async function vulRanglys() {
+  const el = $("#ranglys-inhoud"); if (!el) return;
+  const likes = await Stoor.alles("slurp_likes");
+  const perStorie = {}; likes.forEach((l) => { if (vind(l.story)) perStorie[l.story] = (perStorie[l.story] || 0) + 1; });
+  const blok = (nr, titel, rye) => `<section class="wrap" style="padding-top:26px"><p class="nr">${nr} · ${titel}</p>${rye.length ? `<ol class="ranglys">${rye.join("")}</ol>` : '<p class="leeg">Nog niks hier nie.</p>'}</section>`;
+  let html = blok("02", "Mees gelyk", bo5(perStorie).map(([id, n]) => `<li><a href="#/storie/${esc(id)}">${esc(vind(id).kort || vind(id).titel)}</a><b>${n} ♥</b></li>`));
+  if (ek) {
+    const kom = (await Stoor.alles("slurp_kommentaar")).filter((k) => !k.versteek);
+    const perK = {}, mense = {}, name = {};
+    kom.forEach((k) => { if (vind(k.story)) perK[k.story] = (perK[k.story] || 0) + 1; mense[k.uid] = (mense[k.uid] || 0) + 1; name[k.uid] = k; });
+    html += blok("03", "Meeste kommentaar", bo5(perK).map(([id, n]) => `<li><a href="#/storie/${esc(id)}">${esc(vind(id).kort || vind(id).titel)}</a><b>${n}</b></li>`));
+    html += blok("04", "Die Huis se grootste praters", bo5(mense).map(([uid, n]) => `<li><span><span style="font-weight:600">${esc(name[uid].naam)}</span> ${merk(name[uid].rol)}</span><b>${n}</b></li>`));
+  } else html += `<section class="wrap" style="padding-top:22px">${vraAanteken("Teken in om ook die kommentaar-ranglys te sien.")}</section>`;
+  el.innerHTML = html;
+}
+
+async function vulRekening() {
+  const el = $("#rek-inhoud"); if (!el) return;
+  if (!ek) { el.innerHTML = `<section class="wrap" style="padding-top:26px"><p class="nr">01 · My rekening</p><h1 class="an" style="margin-top:16px;font-size:64px;line-height:.9">Teken<br>eers in</h1>${vraAanteken("Gebruik dieselfde rekening as die Hennops-app. Dan sien jy wat jy gelees het, en jou eie stories.")}</section>`; return; }
+  const [lees, likes, kom] = await Promise.all([myLees(), Stoor.alles("slurp_likes"), Stoor.alles("slurp_kommentaar")]);
+  const myLikes = likes.filter((l) => l.uid === ek.uid).length, myKom = kom.filter((k) => k.uid === ek.uid).length;
+  const telling = {}; lees.forEach((x) => { const s = vind(x.story); if (s) telling[s.seksie] = (telling[s.seksie] || 0) + 1; });
+  const ry = Object.entries(telling).sort((a, b) => b[1] - a[1]);
+  const mees = ry[0], maks = mees ? mees[1] : 1;
+  const myStories = STORIES.filter((s) => s.gepos?.uid === ek.uid || (s.gepos?.deur || "").toLowerCase() === ek.naam.toLowerCase());
+  const redaksie = ek.rol === ROL_REDAKTEUR || ek.rol === ROL_HK;
+  el.innerHTML = `
+  <section class="rek-banner ${rolKlas(ek.rol)}">
+    <div class="son" aria-hidden="true"></div>
+    <span class="avatar" aria-hidden="true">${esc(voorletters(ek.naam))}</span>
+    <h1 class="an">${esc(ek.naam)}</h1>
+    <div class="onder">${ek.gang ? `<span>${esc(ek.gang)}</span>` : ""}${merk(ek.rol) || "<span>Lid van Huis Hennops</span>"}</div>
+  </section>
+  <section class="wrap" style="padding-top:24px">
+    <p class="nr">01 · Jou jaar in Die Slurp</p>
+    <div class="syfers"><div><b>${lees.length}</b><span>stories gelees</span></div><div><b>${myLikes}</b><span>likes gegee</span></div><div><b>${myKom}</b><span>kommentaar</span></div></div>
+    ${mees ? `<p style="margin:18px 0 0;font-family:var(--lees);font-size:18px">Jy lees meestal <b>${esc(SEKSIE_NAAM[mees[0]])}</b>.</p>${ry.map(([s, n], i) => `<div class="staaf ${i === 0 ? "hoog" : ""}"><span>${esc(SEKSIE_NAAM[s])}</span><i style="width:${Math.max(6, Math.round(n / maks * 100))}%"></i><b>${n}</b></div>`).join("")}` : `<p class="leeg">Lees ’n paar stories, dan wys ons hier wat jy die meeste lees.</p>`}
+  </section>
+  <section class="wrap" style="padding-top:28px">
+    <p class="nr">02 · Onlangs gelees</p>
+    ${lees.length ? lys(lees.slice(0, 5).map((x) => vind(x.story))) : '<p class="leeg">Nog niks gelees nie.</p>'}
+  </section>
+  ${myStories.length ? `<section class="wrap" style="padding-top:28px"><p class="nr">03 · Jou stories</p>${lys(myStories)}</section>` : ""}
+  ${isHK() ? `<section class="wrap" style="padding-top:22px"><a class="knop" href="#/hk">Kommentaar nagaan <span aria-hidden="true">→</span></a></section>` : ""}
+  <section class="betrokke">
+    <div class="son" aria-hidden="true"></div>
+    <p class="nr" style="position:relative;color:var(--papier)">${myStories.length ? "04" : "03"} · ${redaksie ? "Die redaksie" : "Raak betrokke"}</p>
+    <h2 class="an" style="position:relative;margin:14px 0 0;font-size:46px;line-height:.92">${redaksie ? "Dankie dat<br>jy saamskryf" : "Wil jy<br>betrokke raak?"}</h2>
+    <p style="position:relative;margin:10px 0 0;max-width:280px;font-size:15px;line-height:1.5;color:#CFC9C0">${redaksie ? "Het jy ’n storie in gedagte? Stuur dit in, dan help die span jou om dit klaar te kry." : "Skryf, neem foto’s, of help om stories te redigeer. As jy by die redaksie aansluit, kry jou profiel die redaksie-merk."}</p>
+    <a class="knop lig" href="#/skryf" style="position:relative;margin-top:16px">${redaksie ? "Stuur ’n storie in" : "Raak deel van die span"} <span aria-hidden="true">→</span></a>
+  </section>
+  <section class="wrap" style="padding:22px 20px 10px"><button type="button" class="knop-skoon" data-aksie="teken-uit">Teken uit</button></section>`;
+}
+
+async function vulHK() {
+  const el = $("#hk-inhoud"); if (!el) return;
+  if (!isHK()) { el.innerHTML = `<p class="leeg">Net die HK kan hierdie bladsy sien.</p>`; return; }
+  const kom = (await Stoor.alles("slurp_kommentaar")).sort((a, b) => (b.gerapporteer - a.gerapporteer) || (b.at - a.at)).slice(0, 60);
+  el.innerHTML = kom.length ? kom.map((k) => `<p class="kl" style="margin-top:18px"><a href="#/storie/${esc(k.story)}">${esc(vind(k.story)?.kort || k.story)}</a></p><ul class="kom-lys" style="margin-top:4px">${kommentaarHTML(k)}</ul>`).join("") : `<p class="leeg">Nog geen kommentaar nie.</p>`;
+}
+
+function vulDinamies() {
+  const r = $("#reaksies");
+  if (r) { const s = vind(r.dataset.storie); if (s && !r.dataset.gelees) { r.dataset.gelees = "1"; onthouLees(s); } vulReaksies(r); }
+  vulTeken(); vulRanglys(); vulRekening(); vulHK();
+}
+
+/* ---------- Klikke en vorms ---------- */
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-aksie]"); if (!b) return;
+  const a = b.dataset.aksie;
+  try {
+    if (a === "aanteken") return wysAanteken();
+    if (a === "sluit-aanteken") return $("#aanteken").close();
+    if (a === "google") { await fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); $("#aanteken").close(); return; }
+    if (a === "teken-uit") return tekenUit();
+    if (a === "like") {
+      if (!ek) return wysAanteken();
+      const id = $("#reaksies").dataset.storie, key = id + "_" + ek.uid;
+      const het = (await Stoor.alles("slurp_likes")).some((l) => l.id === key);
+      if (het) await Stoor.skrap("slurp_likes", key); else await Stoor.stel("slurp_likes", key, { story: id, uid: ek.uid });
+      return vulReaksies($("#reaksies"));
+    }
+    if (a === "rapporteer") { await Stoor.wysig("slurp_kommentaar", b.dataset.id, { gerapporteer: true }); b.textContent = "Gerapporteer"; b.disabled = true; return; }
+    if (a === "versteek") { await Stoor.wysig("slurp_kommentaar", b.dataset.id, { versteek: b.dataset.waarde === "1" }); return vulDinamies(); }
+    if (a === "skrap-kom") { if (!confirm("Skrap hierdie kommentaar? Dit kan nie terug nie.")) return; await Stoor.skrap("slurp_kommentaar", b.dataset.id); return vulDinamies(); }
+  } catch (err) { console.warn("Slurp:", err.message); alert("Dit het nie gewerk nie. Probeer weer."); }
+});
+$("#rek-knop").addEventListener("click", () => { if (ek) location.hash = "#/rekening"; else wysAanteken(); });
+$("#aanteken-vorm").addEventListener("submit", (e) => { e.preventDefault(); tekenIn(); });
+document.addEventListener("submit", async (e) => {
+  const v = e.target.closest("[data-vorm]"); if (!v) return;
+  e.preventDefault();
+  if (!ek) return wysAanteken();
+  const teks = v.teks.value.trim(); if (!teks) return;
+  const knop = v.querySelector("[type=submit]"); knop.disabled = true;
+  try {
+    if (v.dataset.vorm === "kommentaar") {
+      await Stoor.voeg("slurp_kommentaar", { story: $("#reaksies").dataset.storie, uid: ek.uid, naam: ek.naam, rol: ek.rol, teks: teks.slice(0, 500), versteek: false, gerapporteer: false });
+      await vulReaksies($("#reaksies"));
+    } else if (v.dataset.vorm === "teken") {
+      await Stoor.stel("slurp_teken", JAAR + "_" + ek.uid, { uid: ek.uid, naam: ek.naam, rol: ek.rol, teks: teks.slice(0, 280), jaar: JAAR });
+      await vulTeken();
+    }
+  } catch (err) { console.warn("Slurp:", err.message); knop.disabled = false; alert("Dit het nie gestoor nie. Probeer weer."); }
+});
+
+/* ---------- Begin ---------- */
+function begin() {
+  if (DEMO) {
+    demoSaad();
+    try { ek = JSON.parse(localStorage.getItem("slurp-demo-ek") || "null"); } catch { ek = null; }
+    const st = document.createElement("p"); st.className = "demo-strook";
+    st.textContent = "Demo: likes, kommentaar en handtekeninge stoor net op hierdie toestel totdat die Firebase-sleutels ingesit is.";
+    document.querySelector(".balk").after(st);
+    wys(); naAanteken(); return;
+  }
+  fb = { app: firebase.initializeApp(FIREBASE) };
+  fb.auth = firebase.auth(); fb.db = firebase.firestore();
+  let eerste = true;
+  fb.auth.onAuthStateChanged(async (u) => {
+    ek = u ? await laaiProfiel(u) : null;
+    if (eerste) { eerste = false; wys(); }
+    naAanteken();
+  });
+}
+
+$("#uitgawe").textContent = "Uitgawe " + UITGAWE.nommer;
+
+/* Kieslys bo regs */
+const kKnop = $(".kieslys-knop"), kPaneel = $("#kieslys");
+function stelKieslys(oop) {
+  kKnop.setAttribute("aria-expanded", String(oop));
+  kKnop.setAttribute("aria-label", oop ? "Maak kieslys toe" : "Kieslys");
+  kPaneel.classList.toggle("oop", oop);
+  kPaneel.inert = !oop;
+  document.body.classList.toggle("toe-blaai", oop);
+  if (oop) setTimeout(() => kPaneel.querySelector(".item").focus({ preventScroll: true }), 300);
+}
+kKnop.addEventListener("click", () => stelKieslys(kKnop.getAttribute("aria-expanded") !== "true"));
+kPaneel.addEventListener("click", (e) => { if (e.target.closest("a")) stelKieslys(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && kPaneel.classList.contains("oop")) { stelKieslys(false); kKnop.focus(); } });
+
+/* Galery: tik op 'n foto om dit groot te sien */
+$("#inhoud").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-groot]");
+  if (!b) return;
+  const d = $("#groot");
+  d.querySelector("img").src = b.dataset.groot;
+  d.querySelector("img").alt = b.dataset.teks;
+  d.querySelector("p").textContent = b.dataset.teks;
+  d.showModal();
+});
+$("#groot").addEventListener("click", (e) => { if (e.target.id === "groot") e.target.close(); });
+window.addEventListener("hashchange", () => {
+  if (location.hash === "#hoof") return;
+  if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(wys);
+  else wys();
+});
+begin();
+</script>
+<a href="../index.html" class="hh-terug" aria-label="Terug na die app">‹ App</a>
+<style>.hh-terug{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9999;height:40px;padding:0 16px;border-radius:20px;background:#1B1B19;color:#F3EEE6;font:600 14px/40px Jost,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}</style>
+</body>
+</html>

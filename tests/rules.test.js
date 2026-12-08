@@ -122,6 +122,13 @@ test('opkoms met QR werk net met die huidige (of vorige) kode', async () => {
   await assertFails(db('lid1').ref('opkoms/e1/lid2').set({ name: 'Piet', at: 1, how: 'qr', c: 'AB12' }));
 });
 
+test('net die HK ken kentekens toe; jy sien net joune', async () => {
+  await assertFails(db('lid1').ref('kentekens/lid1/trapdag-wenners').set({ at: 1, by: 'self' }));
+  await assertSucceeds(db('hk1').ref('kentekens/lid1/trapdag-wenners').set({ at: 1, by: 'HK' }));
+  await assertSucceeds(db('lid1').ref('kentekens/lid1').once('value'));
+  await assertFails(db('lid2').ref('kentekens/lid1').once('value'));
+});
+
 test('nie-lede sien nie die ledelys nie', async () => {
   await assertFails(db('vreemd').ref('profiles').once('value'));
   await assertSucceeds(db('lid1').ref('profiles').once('value'));
