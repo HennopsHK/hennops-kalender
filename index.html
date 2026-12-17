@@ -1366,6 +1366,56 @@ h4 small{font:500 12px var(--hh-font);color:var(--hh-ink-2);margin-left:4px}
 .card-actions .link-btn.ik{flex:0 0 42px!important;width:42px!important;padding:0!important;font-size:18px!important}
 .event-title{padding-right:112px}
 .event-title{overflow-wrap:break-word!important;hyphens:auto}
+/* Rondte 9: beweging */
+.btn,.link-btn,.mini-btn,.chip,.bn,.hkb,.inf-row,.seg button,.ics-btn,.gb2-kop{-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:no-preference){
+.btn,.link-btn,.mini-btn,.chip,.bn,.hkb,.seg button,.ics-btn,.gb2-kop{transition:transform .12s cubic-bezier(.2,.8,.2,1),background .15s,color .15s}
+.btn:active,.link-btn:active,.mini-btn:active,.chip:active,.bn:active,.hkb:active,.seg button:active,.ics-btn:active,.gb2-kop:active{transform:scale(.96)}
+.link-btn.pop{animation:hhSquash .42s cubic-bezier(.2,.8,.2,1)}
+.link-btn.pop .vink path{stroke-dasharray:24;stroke-dashoffset:24;animation:hhTeken .35s .16s ease-out forwards}
+.card-actions .manage{animation:hhMenu .18s cubic-bezier(.2,.8,.2,1)}
+.vars #content .event-card,.vars #content>section,.vars #content>.sec-h{animation:hhIn .35s cubic-bezier(.2,.8,.2,1) both}
+.vars #content .event-card:nth-child(2){animation-delay:.04s}.vars #content .event-card:nth-child(3){animation-delay:.08s}.vars #content .event-card:nth-child(n+4){animation-delay:.12s}
+.sk-kaart i{animation:hhSkim 1.2s ease-in-out infinite}
+.tst{animation:hhToast .25s cubic-bezier(.2,.8,.2,1)}
+.seg button.on{animation:hhIn .2s ease both}
+}
+@keyframes hhSquash{30%{transform:scale(.9,.84)}60%{transform:scale(1.05,1.08)}100%{transform:none}}
+@keyframes hhTeken{to{stroke-dashoffset:0}}
+@keyframes hhMenu{from{opacity:0;transform:scale(.5)}}
+@keyframes hhIn{from{opacity:0;transform:translateY(8px)}}
+@keyframes hhSkim{50%{opacity:.45}}
+@keyframes hhToast{from{opacity:0;transform:translateY(12px) scale(.96)}}
+.vink{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.odo{display:inline-block;height:1.2em;line-height:1.2em;overflow:hidden;vertical-align:bottom}.odo-r{display:flex;flex-direction:column}.odo-r i{font-style:inherit;font-weight:inherit;height:1.2em}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-group(*){animation-duration:.26s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.chip.active{view-transition-name:hh-filter}.bn.on{view-transition-name:hh-nav}
+/* ⋯-kieslys groei uit die knoppie */
+.card-actions{position:relative}
+.event-card:has(.manage){overflow:visible!important;z-index:20}
+.card-actions .manage{position:absolute;right:0;bottom:calc(100% + 6px);z-index:30;display:flex!important;flex-direction:column;gap:2px;min-width:210px;margin:0!important;padding:6px;background:var(--hh-kaart);border-radius:16px;box-shadow:0 18px 40px rgba(30,25,20,.22),0 0 0 1px rgba(0,0,0,.05);transform-origin:bottom right}
+.card-actions .manage.onder{bottom:auto;top:calc(100% + 6px);transform-origin:top right}
+.card-actions .manage .mini-btn{border:0!important;background:transparent!important;text-align:left;justify-content:flex-start;min-height:44px;border-radius:10px;padding:0 12px;width:100%;font-size:15px}
+.card-actions .manage .mini-btn:hover{background:var(--hh-room)!important}
+.link-btn.ik.oop{background:var(--hh-ink)!important;color:#fff!important;border-color:var(--hh-ink)!important}
+/* Hou in: 'n balk vul die knoppie oor een sekonde */
+[data-hold]{position:relative;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+[data-hold]::after{content:"";position:absolute;inset:0;background:rgba(155,59,47,.22);transform:scaleX(0);transform-origin:left;pointer-events:none}
+[data-hold].hou::after{transform:scaleX(1);transition:transform 1s linear}
+/* Skelet terwyl die kalender laai */
+.skelet{display:flex;flex-direction:column;gap:12px;padding:16px 0}
+.sk-kaart{background:var(--hh-kaart);border-radius:var(--hh-r-kaart,18px);padding:18px;display:flex;flex-direction:column;gap:10px}
+.sk-kaart i{display:block;height:12px;border-radius:6px;background:var(--hh-room-2,#E6DED1)}
+.sk-kaart i:first-child{width:62%;height:16px}.sk-kaart i:nth-child(2){width:40%}.sk-kaart i:nth-child(3){width:80%;height:36px;border-radius:12px}
+/* Toasts: 'n stapel bo die kieslys */
+.toasts{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9000;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(92vw,420px);pointer-events:none}
+.tst{pointer-events:auto;display:flex;align-items:center;gap:16px;background:#1B1B19;color:#F3EEE6;border-radius:14px;padding:12px 16px;font-size:14px;box-shadow:0 10px 28px rgba(0,0,0,.25);transition:opacity .2s,transform .2s}
+.tst:not(:last-child){opacity:.8;transform:scale(.95)}
+.tst.uit{opacity:0;transform:translateY(8px)}
+.tst button{background:none;border:0;color:#F0B99A;font:600 14px var(--hh-font);padding:6px 0;min-height:32px;cursor:pointer}
+/* Bord-karrousel: hoe verder van die middel, hoe kleiner en dowwer */
+.h2-bord .h2-note,.h2-bord .h2-note.on{transform:rotate(calc(var(--rot) * var(--k,1))) scale(calc(1 - .08 * var(--k,1)));opacity:calc(1 - .35 * var(--k,1));transition:transform .08s linear,opacity .08s linear,box-shadow .35s}
 /* Rondte 8: knoppies krimp nooit kleiner as hul woorde nie (op 'n klein foon spring hulle eerder 'n ry af) */
 .card-actions{flex-wrap:wrap!important}
 .card-actions .link-btn{flex:1 1 auto!important;min-width:max-content!important;padding:0 12px!important}
@@ -1393,7 +1443,7 @@ h4 small{font:500 12px var(--hh-font);color:var(--hh-ink-2);margin-left:4px}
     <div class="hdr-actions"><button class="hk-btn" id="meBtn">Teken in</button><button class="hk-btn" id="hkMenuBtn" style="display:none">HK ⚙</button></div>
   </header>
 
-  <main id="content"><div class="empty-state"><p>Laai...</p></div></main>
+  <main id="content"><div class="skelet" role="status" aria-label="Laai"><div class="sk-kaart"><i></i><i></i><i></i></div><div class="sk-kaart"><i></i><i></i><i></i></div><div class="sk-kaart"><i></i><i></i><i></i></div><div class="sk-kaart"><i></i><i></i><i></i></div></div></main>
 </div>
 
 <button class="back-today-btn" id="backTodayBtn">↑ Vandag</button>
@@ -1406,7 +1456,7 @@ h4 small{font:500 12px var(--hh-font);color:var(--hh-ink-2);margin-left:4px}
 <div class="evfs" id="evfs" hidden></div>
 <div class="qrfs" id="qrfs" hidden></div>
 <div class="bdpop" id="bdpop" hidden></div>
-<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="toasts" id="toast" role="status" aria-live="polite"></div>
 
 <!-- Gewone skrip (nie module nie): wys 'n duidelike boodskap as die kalender nie kon begin nie,
      bv. as die lêer in 'n voorskou-venster oopgemaak is wat kode blokkeer. -->
@@ -1455,6 +1505,11 @@ let loading = true;
 let connected = false;
 let slowConnection = false;
 let confirmingId = null;
+const SKELET = `<div class="skelet" role="status" aria-label="Laai"><div class="sk-kaart"><i></i><i></i><i></i></div><div class="sk-kaart"><i></i><i></i><i></i></div><div class="sk-kaart"><i></i><i></i><i></i></div><div class="sk-kaart"><i></i><i></i><i></i></div></div>`;
+const BEWEEG = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const vt = fn => { if(!BEWEEG || !document.startViewTransition) return fn(); const t = document.startViewTransition(fn); t.ready.catch(()=>{}); t.finished.catch(()=>{}); };   // pille gly (Safari 18+, Chrome); ouer fone spring net
+let _net = null;   // die event waarvoor jy pas "Ek gaan" gedruk het
+const VINK = '<svg class="vink" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 let searchQuery = '';
 let showPast = false;
 let activePortfolio = 'all';
@@ -1511,10 +1566,13 @@ const meBtnEl = document.getElementById('meBtn');
 
 // ---------- HELPERS ----------
 
-function showToast(msg){
-  toastEl.textContent = msg;
-  toastEl.classList.add('show');
-  setTimeout(()=>toastEl.classList.remove('show'), 2600);
+function showToast(msg, ontdoen){
+  const t = document.createElement('div'); t.className = 'tst'; t.textContent = msg;
+  const weg = ()=>{ t.classList.add('uit'); setTimeout(()=>t.remove(), 220); };
+  if(ontdoen){ const b = document.createElement('button'); b.textContent = 'Ontdoen'; b.onclick = ()=>{ weg(); Promise.resolve(ontdoen()).catch(e=>showToast('Kon nie ontdoen nie: ' + e.message)); }; t.append(b); }
+  toastEl.append(t);
+  [...toastEl.children].slice(0, -3).forEach(x=>x.remove());   // hoogstens 3 op 'n slag
+  setTimeout(weg, ontdoen ? 5000 : 2600);
 }
 
 function escapeHtml(str){
@@ -1780,7 +1838,7 @@ function render(){
   meBtn.textContent = me ? ('👤 ' + ((myProfile && myProfile.naam) || (me.email||'Ek').split('@')[0]).slice(0,12)) : 'Teken in';
 
   if(loading){
-    content.innerHTML = `<div class="empty-state"><p>Laai...</p></div>`;
+    content.innerHTML = SKELET;
     return;
   }
   if(firebaseError){
@@ -1861,18 +1919,18 @@ function cardHtml(e, today){
       ${e.notes ? `<div class="event-notes">${escapeHtml(e.notes)}</div>` : ''}
       <div class="card-actions">
         <button class="link-btn" data-act="evopen" data-id="${e.id}">Meer ›</button>
-        ${canRsvp ? `<button class="link-btn ${iGo?'on':''}" data-act="rsvp" data-id="${e.id}">${iGo?'Jy gaan ✓':'Ek gaan'}${rsCount?`<i class="rs-n">${rsCount}</i>`:''}</button>` : ''}
-        ${unlocked ? `<button class="link-btn ik" data-share-event="${e.id}" aria-label="Deel op WhatsApp">↗</button>` : ''}${unlocked && !isConfirming ? `<button class="link-btn ik" data-open-confirm="${e.id}" title="Opsies" aria-label="Opsies">⋯</button>` : ''}
-      </div>
-      ${unlocked && rsCount ? `<div class="event-notes" style="margin-top:2px">Gaan: ${Object.values(rs).map(x=>escapeHtml(x.name||'(sonder naam)')).join(', ')}</div>` : ''}
-      ${unlocked && isConfirming ? `<div class="manage">
+        ${canRsvp ? `<button class="link-btn ${iGo?'on':''}${iGo && _net === e.id ? ' pop' : ''}" data-act="rsvp" data-id="${e.id}">${iGo?'Jy gaan ' + VINK:'Ek gaan'}${rsCount?`<i class="rs-n" data-tel="rs-${e.id}">${rsCount}</i>`:''}</button>` : ''}
+        ${unlocked ? `<button class="link-btn ik" data-share-event="${e.id}" aria-label="Deel op WhatsApp">↗</button>` : ''}${unlocked ? `<button class="link-btn ik${isConfirming ? ' oop' : ''}" data-open-confirm="${e.id}" title="Opsies" aria-label="Opsies" aria-expanded="${isConfirming}">⋯</button>` : ''}
+      ${unlocked && isConfirming ? `<div class="manage" role="menu">
         <button class="mini-btn" data-edit-event="${e.id}">Wysig</button>
         <button class="mini-btn" data-copy-event="${e.id}">Kopieer</button>
         ${!isCancelled ? `<button class="mini-btn" data-cancel-event="${e.id}">Kanselleer</button>` : `<button class="mini-btn" data-restore-event="${e.id}">Herstel</button>`}
-        <button class="mini-btn danger" data-remove-event="${e.id}">Verwyder heeltemal</button>
-        ${e.seriesId ? `<button class="mini-btn danger" data-remove-series="${e.id}">Verwyder hele reeks</button>` : ''}
+        <button class="mini-btn danger" data-hold="Verwyder hierdie event heeltemal?" data-remove-event="${e.id}">Hou in: verwyder heeltemal</button>
+        ${e.seriesId ? `<button class="mini-btn danger" data-hold="Verwyder die hele reeks?" data-remove-series="${e.id}">Hou in: verwyder hele reeks</button>` : ''}
         <button class="mini-btn" data-close-confirm="1">Los dit</button>
       </div>` : ''}
+      </div>
+      ${unlocked && rsCount ? `<div class="event-notes" style="margin-top:2px">Gaan: ${Object.values(rs).map(x=>escapeHtml(x.name||'(sonder naam)')).join(', ')}</div>` : ''}
     </div>
     <div class="event-side">
       ${isCancelled ? `<span class="cat-tag" style="background:#B84A3E">Gekanselleer</span>` : `<span class="cat-tag" style="background:${cat.hex}">${cat.label}</span>`}
@@ -1956,7 +2014,7 @@ function bindListHandlers(rootId){
     });
   });
   root.querySelectorAll('[data-open-confirm]').forEach(b=>{
-    b.addEventListener('click', ()=>{ confirmingId = b.dataset.openConfirm; render(); });
+    b.addEventListener('click', ()=>{ confirmingId = confirmingId === b.dataset.openConfirm ? null : b.dataset.openConfirm; render(); });
   });
   root.querySelectorAll('[data-close-confirm]').forEach(b=>{
     b.addEventListener('click', ()=>{ confirmingId = null; render(); });
@@ -2057,7 +2115,7 @@ function renderNav(){
   nav.innerHTML = items.map(([k,l,ic])=>`<button class="bn ${(page===k || (page==='bord' && k==='huis'))?'on':''}" data-act="nav" data-p="${k}" aria-label="${l}${k==='hk'&&wt?' ('+wt+' wag)':''}" ${page===k?'aria-current="page"':''}>${navIcon(ic)}<span>${l}</span>${k==='hk'&&wt?`<b class="bdg">${wt>99?'99+':wt}</b>`:''}</button>`).join('');
 }
 let _lastPg = '';
-function setPage(p){ page = p; render(); window.scrollTo({top:0}); }
+function setPage(p){ vt(()=>{ page = p; render(); window.scrollTo({top:0}); }); }
 function greetHtml(){
   const hr = new Date().getHours();
   const g = hr < 12 ? 'Goeiemôre' : hr < 18 ? 'Goeiemiddag' : 'Goeienaand';
@@ -2834,7 +2892,7 @@ function huisBordHtml(){
 function wireBord(){
   const rail = document.getElementById('bordRail'); if(!rail) return;
   const notes = [...rail.children], dots = [...(document.getElementById('bordDots') || {children:[]}).children];
-  const upd = ()=>{ const mid = rail.scrollLeft + rail.clientWidth / 2; let best = 0, bd = 1e9; notes.forEach((n,i)=>{ const d = Math.abs(n.offsetLeft + n.offsetWidth / 2 - mid); if(d < bd){ bd = d; best = i; } }); notes.forEach((n,i)=>n.classList.toggle('on', i === best)); dots.forEach((d,i)=>d.classList.toggle('on', i === best)); };
+  const upd = ()=>{ const mid = rail.scrollLeft + rail.clientWidth / 2; let best = 0, bd = 1e9; notes.forEach((n,i)=>{ const d = Math.abs(n.offsetLeft + n.offsetWidth / 2 - mid); if(d < bd){ bd = d; best = i; } }); notes.forEach((n,i)=>{ n.classList.toggle('on', i === best); n.style.setProperty('--k', Math.min(1, Math.abs(n.offsetLeft + n.offsetWidth / 2 - mid) / n.offsetWidth).toFixed(3)); }); dots.forEach((d,i)=>d.classList.toggle('on', i === best)); };
   rail.addEventListener('scroll', ()=>requestAnimationFrame(upd), { passive:true }); upd();
 }
 function bordPageHtml(){
@@ -2936,7 +2994,7 @@ function renderKalender(){
   const tp = document.getElementById('togglePast');
   if(tp) tp.addEventListener('click', ()=>{ showPast = !showPast; render(); });
   content.querySelectorAll('.chip[data-filter]').forEach(c=>{
-    c.addEventListener('click', ()=>{ activeFilter = c.dataset.filter; render(); });
+    c.addEventListener('click', ()=>vt(()=>{ activeFilter = c.dataset.filter; render(); }));
   });
   const sw = document.getElementById('shareWeekBtn'); if(sw) sw.addEventListener('click', shareWeek);
   const sb = document.getElementById('subscribeBtn'); if(sb) sb.addEventListener('click', openSubscribeModal);
@@ -3344,11 +3402,12 @@ async function deleteEvent(id){
 async function doDeleteEvent(id){
   try{
     const b = events.find(e=>e.id===id);
+    await vou(document.querySelector('[data-card-id="' + id + '"]'));
     await remove(ref(db,'events/'+id));
     if(b) logAct('verwyder', b.title, b, [id]);
     try{ await remove(ref(db,'rsvp/'+id)); }catch(e2){}
     confirmingId = null;
-    showToast('Event verwyder');
+    showToast('Event verwyder', b ? ()=>set(ref(db,'events/'+id), b) : null);
   }catch(e){
     showToast('Kon nie verwyder nie: ' + e.message);
   }
@@ -3417,7 +3476,6 @@ async function deleteSeries(id){
   const ev = events.find(e=>e.id === id);
   if(!ev || !ev.seriesId) return;
   const all = events.filter(e=>e.seriesId === ev.seriesId);
-  if(!confirm(`Verwyder al ${all.length} events in hierdie reeks?`)) return;
   const upd = {};
   all.forEach(e=>{ upd['events/'+e.id] = null; upd['rsvp/'+e.id] = null; });
   try{ await update(ref(db), upd); logAct('reeks', ev.title + ' (' + all.length + ')', all, all.map(e=>e.id)); confirmingId = null; showToast(all.length + ' events verwyder'); }
@@ -3429,7 +3487,8 @@ async function toggleRsvp(id){
   if(!me){ openAuthModal('in', ()=>toggleRsvp(id)); return; }
   const mine = rsvp[id] && rsvp[id][me.uid];
   try{
-    if(mine){ await remove(ref(db,'rsvp/'+id+'/'+me.uid)); showToast('Jy gaan nie meer nie'); return; }
+    if(mine){ await remove(ref(db,'rsvp/'+id+'/'+me.uid)); showToast('Jy gaan nie meer nie', ()=>set(ref(db,'rsvp/'+id+'/'+me.uid), mine)); return; }
+    _net = id;
     await set(ref(db,'rsvp/'+id+'/'+me.uid), { name: myName(), at: Date.now() });
     showToast('Jy gaan');
   }catch(e){ showToast('Kon nie stoor nie: ' + e.message); }
@@ -3685,9 +3744,9 @@ function postHtml(p, mode){
     <h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.text)}</p>
     <div class="post-foot"><span>${p.name ? 'deur '+escapeHtml(p.name) : ''}</span>${(wa && mode!=='wag') ? `<a class="wa" href="${wa}" target="_blank" rel="noopener">💬 WhatsApp</a>` : ''}</div>
     <div class="row-btns" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
-      ${(unlocked && mode==='wag') ? `<button class="mini-btn" style="background:var(--sage);color:#fff;border-color:var(--sage)" data-act="bapprove" data-id="${escapeHtml(p.id)}">Keur goed</button><button class="mini-btn danger" data-act="breject" data-id="${escapeHtml(p.id)}">Wys af</button>` : ''}
-      ${(mode!=='wag' && unlocked) ? `<button class="mini-btn" data-act="brenew" data-id="${escapeHtml(p.id)}">Hernu 30 dae</button><button class="mini-btn danger" data-act="bdel" data-id="${escapeHtml(p.id)}">Verwyder</button>` : ''}
-      ${(mode==='wag' && mine && !unlocked) ? `<button class="mini-btn danger" data-act="bdel" data-id="${escapeHtml(p.id)}">Trek terug</button>` : ''}
+      ${(unlocked && mode==='wag') ? `<button class="mini-btn" style="background:var(--sage);color:#fff;border-color:var(--sage)" data-act="bapprove" data-id="${escapeHtml(p.id)}">Keur goed</button><button class="mini-btn danger" data-hold="Wys hierdie plasing af en verwyder dit?" data-act="breject" data-id="${escapeHtml(p.id)}">Hou in: wys af</button>` : ''}
+      ${(mode!=='wag' && unlocked) ? `<button class="mini-btn" data-act="brenew" data-id="${escapeHtml(p.id)}">Hernu 30 dae</button><button class="mini-btn danger" data-hold="Verwyder hierdie plasing?" data-act="bdel" data-id="${escapeHtml(p.id)}">Hou in: verwyder</button>` : ''}
+      ${(mode==='wag' && mine && !unlocked) ? `<button class="mini-btn danger" data-hold="Trek jou plasing terug?" data-act="bdel" data-id="${escapeHtml(p.id)}">Hou in: trek terug</button>` : ''}
     </div>
   </article>`;
 }
@@ -3830,7 +3889,7 @@ document.addEventListener('click', async (ev)=>{
     case 'kentinfo': kentInfo(t.dataset.id); break;
     case 'kentgee': kentGee(t); break;
     case 'kenttoeken': openKentToeken(t.dataset.uid); break;
-    case 'gbtoggle': { const c = t.closest('.gb2'); const o = c.classList.toggle('open'); t.setAttribute('aria-expanded', o); break; }
+    case 'gbtoggle': { const c = t.closest('.gb2'); const o = c.classList.toggle('open'); t.setAttribute('aria-expanded', o); if(o) gbSpeel(c); break; }
     case 'signin': openAuthModal('up'); break;
     case 'oormy': openOorMy(); break;
     case 'pootset': await pootSet(t.dataset.uid, t.dataset.t); break;
@@ -3917,9 +3976,9 @@ document.addEventListener('click', async (ev)=>{
     case 'bnew': openPostModal(); break;
     case 'bsave': savePost(); break;
     case 'bapprove': try{ await update(ref(db,'bord/'+t.dataset.id), { status:'oop', exp: Date.now()+DAY30 }); showToast('Goedgekeur'); if(modalBody.querySelector('.aand')) setTimeout(openWerk, 300); }catch(e){ showToast('Kon nie: '+e.message); } break;
-    case 'breject': if(confirm('Wys hierdie plasing af en verwyder dit?')){ try{ await remove(ref(db,'bord/'+t.dataset.id)); showToast('Afgewys'); if(modalBody.querySelector('.aand')) setTimeout(openWerk, 300); }catch(e){ showToast('Kon nie: '+e.message); } } break;
+    case 'breject': { try{ await remove(ref(db,'bord/'+t.dataset.id)); showToast('Afgewys'); if(modalBody.querySelector('.aand')) setTimeout(openWerk, 300); }catch(e){ showToast('Kon nie: '+e.message); } } break;
     case 'brenew': try{ await update(ref(db,'bord/'+t.dataset.id), { exp: Date.now()+DAY30 }); showToast('Hernu vir 30 dae'); }catch(e){ showToast('Kon nie: '+e.message); } break;
-    case 'bdel': if(confirm('Verwyder hierdie plasing?')){ try{ await remove(ref(db,'bord/'+t.dataset.id)); showToast('Verwyder'); }catch(e){ showToast('Kon nie: '+e.message); } } break;
+    case 'bdel': { try{ await vou(t.closest('.post, .bpost, .card, .hrow')); await remove(ref(db,'bord/'+t.dataset.id)); showToast('Verwyder'); }catch(e){ showToast('Kon nie: '+e.message); } } break;
   }
 });
 
@@ -4973,12 +5032,11 @@ async function openPersonModal(uid){
     <div id="medBox"><button class="btn btn-secondary" data-act="pmed" data-uid="${uid}" style="width:100%">${isPrim ? '🩺 Maak mediese lêer oop' : '🚨 Noodgeval: maak mediese lêer oop'}</button>
     ${isPrim ? '' : '<p class="hint">Dit word gelog en die Prim sien dit.</p>'}</div>
     ${(canSetHK || isStelsel) ? `<div class="sec-h">Rolle</div>${tg('hk','HK-lid',!!r.hk,canSetHK)}${tg('onderprim','Onderprim (aansoeke en oorslaap)',!!r.onderprim,canSetOP)}${isStelsel ? tg('prim','Prim',!!r.prim,true) + tg('pa','Koshuispa',!!r.pa,true) + tg('stelsel','Stelsel',!!r.stelsel,uid !== me.uid) : ''}` : ''}
-    ${(isPrim || isStelsel) && uid !== me.uid && !(r.prim || r.stelsel || r.pa) ? `<div class="sec-h">Gevaar</div><button class="btn btn-secondary" data-act="pdel" data-uid="${uid}" style="width:100%;color:#9B3B2F;border-color:#9B3B2F">🗑 Verwyder hierdie lid</button><p class="hint">Vee die profiel, nood-inligting en alles van hierdie lid uit. Dit kan nie ontdoen word nie. Gebruik dit vir dubbele of verkeerde rekeninge.</p>` : ''}
+    ${(isPrim || isStelsel) && uid !== me.uid && !(r.prim || r.stelsel || r.pa) ? `<div class="sec-h">Gevaar</div><button class="btn btn-secondary" data-act="pdel" data-uid="${uid}" data-hold="Verwyder hierdie lid vir goed?" style="width:100%;color:#9B3B2F;border-color:#9B3B2F">🗑 Hou in: verwyder hierdie lid</button><p class="hint">Vee die profiel, nood-inligting en alles van hierdie lid uit. Dit kan nie ontdoen word nie. Gebruik dit vir dubbele of verkeerde rekeninge.</p>` : ''}
     <div class="modal-actions"><button class="btn btn-secondary" data-act="ppl">Terug</button></div>`;
 }
 async function personDelete(uid){
   const p = ppl.profiles[uid]; if(!p || uid === me.uid) return;
-  if(!confirm('Verwyder ' + fullName(p) + ' vir goed? Dit kan nie ontdoen word nie.')) return;
   const upd = {};
   ['profiles','nood','medies','verjaar','kodetoets','instand','ledegids','betrokke','poot','pfoto','modules','mvnom','aansoeke','mygedagtes','rooster'].forEach(k=>{ upd[k+'/'+uid] = null; });
   try{ await update(ref(db), upd); delete ppl.profiles[uid]; showToast(fullName(p) + ' is verwyder'); openPeopleModal(); }
@@ -5548,7 +5606,7 @@ async function fillGbHome(){
   const box2 = document.getElementById('gbHome'); if(!box2) return;
   const lei = tot[rank[0][0]] > 0;
   box2.innerHTML = `<div class="gbk gb2"><button class="gb2-kop" data-act="gbtoggle" aria-expanded="false"><span class="gb2-t"><small>Gangbeker ${new Date().getFullYear()}</small><b>${lei ? rank[0][1] + ' lei' : 'Nog geen punte nie'}</b></span><span class="gb2-mini">${rank.map(g=>`<i style="--g:${g[2]}" title="${g[1]}">${tot[g[0]]}</i>`).join('')}</span><span class="gb2-chev" aria-hidden="true">›</span></button>
-    <div class="gb2-vol">${rank.map((g,i)=>`<div class="gr" style="--g:${g[2]}"><i>${i+1}</i><span>${g[1]}${GKAM[g[0]] ? `<small>${GKAM[g[0]]}</small>` : ''}</span><em>${tot[g[0]]}</em></div>`).join('')}<button class="gb2-meer" data-act="ptopen">Sien al die punte ›</button></div></div>`;
+    <div class="gb2-vol">${rank.map((g,i)=>`<div class="gr" data-g="${g[0]}" data-pt="${tot[g[0]]}" style="--g:${g[2]}"><i>${i+1}</i><span>${g[1]}${GKAM[g[0]] ? `<small>${GKAM[g[0]]}</small>` : ''}</span><em>${tot[g[0]]}</em></div>`).join('')}<button class="gb2-meer" data-act="ptopen">Sien al die punte ›</button></div></div>`;
 }
 function infBack(to){ return `<button class="link-btn" data-act="infhome" style="margin:0 0 6px">${BACK_I}Inligting</button>`; }
 async function infGet(path){ try{ const s = await get(ref(db, path)); return s.val(); }catch(e){ return null; } }
@@ -5891,8 +5949,72 @@ async function addKlas(){
   catch(e){ err.textContent = 'Kon nie stoor nie: ' + e.message; }
 }
 async function delRst(id){
-  try{ await remove(ref(db, 'rooster/' + me.uid + '/' + id)); delete myRooster[id]; openRstModal(); liveR(); }
+  const ou = myRooster[id];
+  await vou(document.querySelector('[data-act="rstdel"][data-id="' + id + '"]')?.closest('.hrow, div'));
+  try{ await remove(ref(db, 'rooster/' + me.uid + '/' + id)); delete myRooster[id]; openRstModal(); liveR();
+    if(ou) showToast('Verwyder', async ()=>{ await set(ref(db, 'rooster/' + me.uid + '/' + id), ou); myRooster[id] = ou; liveR(); if(modalOverlay.classList.contains('open')) openRstModal(); }); }
   catch(e){ showToast('Kon nie: ' + e.message); }
+}
+
+// ----- Beweging (Rondte 9): klein animasies wat wys dat 'n tik gewerk het. Alles af as die foon "Reduce Motion" aan het. -----
+document.addEventListener('touchstart', ()=>{}, { passive:true });   // sonder dit wys iPhone nie :active (knoppie sak in) nie
+
+// Syfers rol na hul nuwe waarde (odometer)
+function rol(el, van, na){
+  if(!el || !BEWEEG || van === na) return;
+  const op = na > van;
+  el.innerHTML = `<span class="odo"><span class="odo-r">${op ? `<i>${van}</i><i>${na}</i>` : `<i>${na}</i><i>${van}</i>`}</span></span>`;
+  el.querySelector('.odo-r').animate([{ transform:`translateY(${op ? '0' : '-50%'})` }, { transform:`translateY(${op ? '-50%' : '0'})` }], { duration:450, easing:'cubic-bezier(.2,.8,.2,1)' }).onfinish = ()=>{ el.textContent = na; };
+}
+const _tel = {};
+let _sk = true;
+function naRender(){
+  document.querySelectorAll('[data-tel]').forEach(el=>{ const k = el.dataset.tel, n = +el.textContent; if(k in _tel && _tel[k] !== n) rol(el, _tel[k], n); _tel[k] = n; });
+  if(document.querySelector('.link-btn.pop')) _net = null;   // die ✓ teken net een keer
+  const m = document.querySelector('.card-actions .manage'); if(m && m.getBoundingClientRect().top < 70) m.classList.add('onder');   // te hoog op die skerm: oop na onder
+  const sk = !!content.querySelector('.skelet');
+  if(_sk && !sk && BEWEEG){ document.body.classList.add('vars'); setTimeout(()=>document.body.classList.remove('vars'), 700); }   // skelet gee oor aan die regte kaarte
+  _sk = sk;
+}
+new MutationObserver(()=>requestAnimationFrame(naRender)).observe(content, { childList:true });
+
+// ⋯-kieslys: tik buite dit om dit toe te maak
+document.addEventListener('click', e=>{ if(confirmingId && !e.target.closest('.manage, [data-open-confirm]')){ confirmingId = null; render(); } });
+
+// Hou-in om te bevestig: knoppies met data-hold werk eers as jy hulle 'n sekonde inhou, sodat niks per ongeluk verdwyn nie.
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-hold]'); if(!b) return;
+  if(b._hou){ b._hou = false; return; }
+  if(e.detail === 0 && confirm(b.dataset.hold)) return;   // sleutelbord: gewone vraag
+  e.stopImmediatePropagation(); e.preventDefault();
+  if(Date.now() - (b._klaar || 0) > 1500 && e.detail !== 0) showToast('Hou die knoppie in om te bevestig');
+}, true);
+document.addEventListener('pointerdown', e=>{
+  const b = e.target.closest('[data-hold]'); if(!b) return;
+  b.classList.add('hou');
+  const t = setTimeout(()=>{ los(); b._klaar = Date.now(); b._hou = true; b.click(); }, 1000);
+  const los = ()=>{ clearTimeout(t); b.classList.remove('hou'); ['pointerup','pointerleave','pointercancel'].forEach(x=>b.removeEventListener(x, los)); };
+  ['pointerup','pointerleave','pointercancel'].forEach(x=>b.addEventListener(x, los));
+});
+
+// 'n Ry of kaart vou toe voor dit verdwyn
+function vou(el){
+  if(!el || !BEWEEG) return Promise.resolve();
+  el.style.overflow = 'hidden';
+  return el.animate([{ height: el.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0, marginTop: '0px', marginBottom: '0px', paddingTop: '0px', paddingBottom: '0px' }], { duration: 220, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.then(()=>{ el.style.display = 'none'; }, ()=>{});
+}
+
+// Gangbeker: vergelyk met wat jy laas gesien het
+function gbSpeel(box){
+  const rye = [...box.querySelectorAll('.gr[data-g]')], nou = { o: rye.map(r=>r.dataset.g), t: Object.fromEntries(rye.map(r=>[r.dataset.g, +r.dataset.pt])) };
+  let ou = null; try{ ou = JSON.parse(lsGet('hennops-gb') || 'null'); }catch(e){}
+  lsSet('hennops-gb', JSON.stringify(nou));
+  if(!ou || !BEWEEG) return;
+  rye.forEach((r, i)=>{
+    const was = ou.o.indexOf(r.dataset.g);
+    if(was >= 0 && was !== i) r.animate([{ transform:`translateY(${(was - i) * r.offsetHeight}px)` }, { transform:'none' }], { duration:650, delay:150, easing:'cubic-bezier(.2,.8,.2,1)', fill:'backwards' });
+    if(ou.t && r.dataset.g in ou.t) rol(r.querySelector('em'), ou.t[r.dataset.g], nou.t[r.dataset.g]);
+  });
 }
 
 // Foutverslag: die app onthou die laaste 20 foute op die foon, sodat iemand dit kan stuur.

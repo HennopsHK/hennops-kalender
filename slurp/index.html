@@ -291,6 +291,14 @@ a.chip:hover{background:var(--roes);transform:translateY(-3px)}
 .like[aria-pressed="true"]{background:var(--roes);border-color:var(--roes);color:#fff}
 .like[aria-pressed="true"] svg{transform:scale(1.15)}
 .like:active{transform:scale(.96)}
+/* Hartjie: druk saam, swel op en stuur 'n ring uit */
+.like{position:relative}
+@media (prefers-reduced-motion:no-preference){
+.like.klop svg{animation:hartKlop .6s cubic-bezier(.2,.8,.2,1)}
+.like.klop::before{content:"";position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:2px solid var(--roes);pointer-events:none;animation:hartRing .6s ease-out forwards}
+}
+@keyframes hartKlop{0%{transform:scale(.3)}35%{transform:scale(1.45,1.25)}55%{transform:scale(.9,1.05)}75%{transform:scale(1.12)}100%{transform:scale(1.15)}}
+@keyframes hartRing{from{transform:scale(.6);opacity:1}to{transform:scale(2.6);opacity:0}}
 .kom-tel{font-size:13px;color:var(--grys)}
 .kom-lys{list-style:none;margin:16px 0 0;padding:0}
 .kom-lys li{padding:14px 0;border-top:1px solid var(--lyn)}
@@ -1686,7 +1694,9 @@ document.addEventListener("click", async (e) => {
       const id = $("#reaksies").dataset.storie, key = id + "_" + ek.uid;
       const het = (await Stoor.alles("slurp_likes")).some((l) => l.id === key);
       if (het) await Stoor.skrap("slurp_likes", key); else await Stoor.stel("slurp_likes", key, { story: id, uid: ek.uid });
-      return vulReaksies($("#reaksies"));
+      await vulReaksies($("#reaksies"));
+      if (!het) $("#reaksies .like")?.classList.add("klop");   // die hartjie klop net as jy like, nie as jy dit weghaal nie
+      return;
     }
     if (a === "rapporteer") { await Stoor.wysig("slurp_kommentaar", b.dataset.id, { gerapporteer: true }); b.textContent = "Gerapporteer"; b.disabled = true; return; }
     if (a === "versteek") { await Stoor.wysig("slurp_kommentaar", b.dataset.id, { versteek: b.dataset.waarde === "1" }); return vulDinamies(); }
