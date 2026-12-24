@@ -1,0 +1,28 @@
+name: Kalender-skakel
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: kalender
+jobs:
+  ics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/maak-ics.mjs
+      - name: Stoor net as 'n event verander het
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add hennops.ics hennops-orientering.ics
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Kalender-skakel opgedateer"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true

@@ -4,7 +4,7 @@
 // Verhoog WEERGAWE as jy die lys hieronder verander.
 const WEERGAWE = 'hennops-v18';
 const LEERS = [
-  './', 'index.html', 'kamers.html', 'shared.js', 'brand.css', 'manifest.json',
+  './', 'index.html', 'kamers.html', 'shared.js', 'ics.js', 'brand.css', 'manifest.json',
   'icon-180.png', 'icon-192.png', 'icon-512.png',
   'assets/logo-donker.png', 'assets/logo-kop-wit.png', 'assets/huis-groep.jpg', 'assets/akademia-logo.png',
   'assets/kenteken-tetra.webp', 'assets/kenteken-forte.webp', 'assets/kenteken-sesmyl.webp',

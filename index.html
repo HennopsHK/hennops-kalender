@@ -1509,6 +1509,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getDatabase, ref, set, update, remove, onValue, get, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, deleteUser, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { firebaseConfig, lsGet, lsSet, lsDel, isHK, registerSW } from "./shared.js";
+import { isOri, maakICS } from "./ics.js";
 
 window.__hennopsBooted = true;
 registerSW();
@@ -1712,69 +1713,8 @@ function getNextEvent(){
 }
 
 // ---------- ICS EXPORT (Outlook / Apple / Google kalender) ----------
-function toICSDateOnly(dateStr){ return dateStr.split('-').join(''); }
-
-function toICSDateTime(dateStr, timeStr){
-  const t = timeStr ? timeStr.replace(':','') + '00' : '090000';
-  return dateStr.split('-').join('') + 'T' + t;
-}
-
-function computeEndDateTime(dateStr, timeStr, endTimeStr){
-  if(endTimeStr){
-    if(endTimeStr < timeStr) return { date: addDaysToDateStr(dateStr,1), time: endTimeStr };
-    return { date: dateStr, time: endTimeStr };
-  }
-  const p = parseDate(dateStr);
-  const [h,mi] = timeStr.split(':').map(Number);
-  const dt = new Date(p.y, p.m-1, p.d, h, mi);
-  dt.setHours(dt.getHours()+1);
-  return {
-    date: dt.getFullYear()+'-'+pad2(dt.getMonth()+1)+'-'+pad2(dt.getDate()),
-    time: pad2(dt.getHours())+':'+pad2(dt.getMinutes())
-  };
-}
-
-function escapeICS(str){
-  return (str||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
-}
-
 function buildICS(){
-  const now = new Date();
-  const stamp = now.getUTCFullYear()+pad2(now.getUTCMonth()+1)+pad2(now.getUTCDate())+'T'+pad2(now.getUTCHours())+pad2(now.getUTCMinutes())+pad2(now.getUTCSeconds())+'Z';
-  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Huis Hennops//Kalender//AF','CALSCALE:GREGORIAN'];
-  events.filter(e=>!e.isCancelled).forEach(e=>{
-    const cat = CATEGORIES[e.category] || CATEGORIES.hennops;
-    lines.push('BEGIN:VEVENT');
-    lines.push('UID:'+e.id+'@huishennops');
-    lines.push('DTSTAMP:'+stamp);
-    let alarmTrigger;
-    if(e.isPeriod && e.endDate){
-      lines.push('DTSTART;VALUE=DATE:'+toICSDateOnly(e.date));
-      lines.push('DTEND;VALUE=DATE:'+toICSDateOnly(addDaysToDateStr(e.endDate,1)));
-      alarmTrigger = '-P1D';
-    } else if(e.time){
-      lines.push('DTSTART:'+toICSDateTime(e.date, e.time));
-      const endInfo = computeEndDateTime(e.date, e.time, e.endTime);
-      lines.push('DTEND:'+toICSDateTime(endInfo.date, endInfo.time));
-      alarmTrigger = '-PT30M';
-    } else {
-      lines.push('DTSTART;VALUE=DATE:'+toICSDateOnly(e.date));
-      lines.push('DTEND;VALUE=DATE:'+toICSDateOnly(addDaysToDateStr(e.date,1)));
-      alarmTrigger = '-P1D';
-    }
-    lines.push('SUMMARY:'+escapeICS(e.title));
-    if(e.location) lines.push('LOCATION:'+escapeICS(e.location));
-    if(e.notes) lines.push('DESCRIPTION:'+escapeICS(e.notes));
-    lines.push('CATEGORIES:'+[cat.label].concat(getPorts(e).map(k=>PORTFOLIOS[k].label)).concat(getAudience(e)?[AUDIENCES[getAudience(e)]]:[]).map(escapeICS).join(','));
-    lines.push('BEGIN:VALARM');
-    lines.push('ACTION:DISPLAY');
-    lines.push('DESCRIPTION:Herinnering');
-    lines.push('TRIGGER:'+alarmTrigger);
-    lines.push('END:VALARM');
-    lines.push('END:VEVENT');
-  });
-  lines.push('END:VCALENDAR');
-  return lines.join('\r\n');
+  return maakICS(events, 'Huis Hennops', e=>[(CATEGORIES[e.category] || CATEGORIES.hennops).label].concat(getPorts(e).map(k=>PORTFOLIOS[k].label), getAudience(e) ? [AUDIENCES[getAudience(e)]] : []));
 }
 
 function triggerDownload(blob, filename){
@@ -1831,6 +1771,7 @@ function shareWeek(){
   const end = addDaysToDateStr(today, 6);
   const evs = events.filter(e => {
     if(e.isCancelled || e.audience === 'hk') return false;   // HK-events gaan nie na die groep nie
+    if(isOri(e) !== (activeAudience === 'eerstejaars')) return false;   // oriëntering gaan net uit as die HK op Eerstejaars filter, vir die eerstejaars se groep
     const endC = (e.isPeriod && e.endDate) ? e.endDate : e.date;
     return endC >= today && e.date <= end && (activePortfolio === 'all' || getPorts(e).includes(activePortfolio));
   }).sort((a,b)=> sortKey(a).localeCompare(sortKey(b)));
@@ -1867,7 +1808,13 @@ function todayBoxHtml(){
 // Die laaste events word op die foon onthou, sodat die kalender ook sonder sein oopmaak.
 // Events "net vir die HK" (audience 'hk') wys net vir die HK. shortcut: die data self is nog leesbaar vir almal; skuif dit na 'n eie pad as dit geheim moet wees.
 let _rawEvents = [];
-function stelEvents(){ events = _rawEvents.filter(e=>e && (e.audience !== 'hk' || unlocked)); }
+// Oriëntering wys net vir wie betrokke is: die HK, Uitvoerende Komitees (rol 'uk') en dié wat daardie jaar by Hennops begin.
+function sienOri(e){
+  if(unlocked || (myRole && myRole.uk)) return true;
+  const p = myProfile; if(!p) return false;
+  return +p.sedert ? +p.sedert === +e.date.slice(0, 4) : p.jaar === JARE[0];
+}
+function stelEvents(){ events = _rawEvents.filter(e=>e && (e.audience === 'hk' ? unlocked : !isOri(e) || sienOri(e))); }
 function initApp(){
   if(!db){
     firebaseError = firebaseError || 'Firebase kon nie begin nie.';
@@ -2133,7 +2080,7 @@ function filterBarHtml(){
 function footHtml(withPast){
   return `<div class="foot">
       ${unlocked ? `<button class="ics-btn" id="shareWeekBtn" style="border-color:var(--accent); color:var(--accent-dark);">📲 HK: deel die week as teks op WhatsApp</button>` : ''}
-      <button class="ics-btn" id="subscribeBtn">🔄 Outlook-intekening (opdateer vanself)</button>
+      <button class="ics-btn" id="subscribeBtn">🔄 Sit op my foon se kalender (opdateer vanself)</button>
       <button class="ics-btn" id="downloadIcsBtn">📥 Laai af met herinnerings (eenmalig)</button>
       ${withPast ? `<button class="toggle-past" id="togglePast">${showPast ? 'Versteek verlede events' : 'Wys verlede events'}</button>` : ''}
     </div>`;
@@ -3031,7 +2978,7 @@ function renderKalender(){
   html += calHeroHtml();
   html += vtabsHtml();
   if(view === 'lys'){
-    html += bigHtml() + todayBoxHtml() + `
+    html += bigHtml() + todayBoxHtml() + (!me && _rawEvents.some(e=>isOri(e) && !e.isCancelled && (e.endDate || e.date) >= todayStr()) ? '<div class="notice" style="margin:0 0 16px"><p style="margin:0 0 12px">Oriëntering wys net vir eerstejaars, die HK en Uitvoerende Komitees.</p><button class="btn btn-secondary" data-act="signin">Teken in om dit te sien</button></div>' : '') + `
       <div class="search"><span aria-hidden="true">🔎</span><input type="search" id="searchInput" aria-label="Soek events" placeholder="Soek events..." value="${escapeHtml(searchQuery)}" autocomplete="off"></div>
       ${filterBarHtml()}
       <div id="listArea">${buildListHtml()}</div>
@@ -3049,14 +2996,27 @@ function renderKalender(){
   afterRender();
 }
 
-// ---------- OUTLOOK-INTEKENING ----------
+// ---------- KALENDER-INTEKENING ----------
 function openSubscribeModal(){
   const base = location.href.split('#')[0].split('?')[0];
-  const feedUrl = new URL('hennops.ics', base).href;
+  const feedUrl = new URL(events.some(isOri) ? 'hennops-orientering.ics' : 'hennops.ics', base).href;   // elke uur gemaak deur .github/workflows/kalender.yml
   const webcal = feedUrl.replace(/^https?:/, 'webcal:');
   modalBody.innerHTML = `
-    <h3>Outlook-intekening</h3>
-    <p class="hint" style="margin:-8px 0 12px; font-size:13px;">Teken een keer in, dan verskyn nuwe events en veranderings vanself in jou Outlook. Dit werk ook met Google Kalender en iPhone-kalender.</p>
+    <h3>Hennops op jou foon se kalender</h3>
+    <p class="hint" style="margin:-8px 0 12px; font-size:13px;">Teken een keer in, dan kom nuwe events en veranderings vanself by.</p>
+    <div class="notice" style="margin:0 0 12px; padding:14px 16px;">
+      <p style="margin:0 0 10px;"><b>iPhone</b></p>
+      <a class="btn btn-primary" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${escapeHtml(webcal)}">Teken in op iPhone</a>
+    </div>
+    <div class="notice" style="margin:0 0 12px; padding:14px 16px;">
+      <p style="margin:0 0 6px;"><b>Android (Google Kalender)</b></p>
+      <ol style="margin:0;">
+        <li>Kopieer die skakel hieronder</li>
+        <li>Maak calendar.google.com op 'n rekenaar oop; die foon-app kan dit nie byvoeg nie</li>
+        <li><b>Ander kalenders</b> → <b>+</b> → <b>Vanaf URL</b>, en plak die skakel</li>
+      </ol>
+      <p style="margin:8px 0 0;">Daarna wys dit ook op jou foon.</p>
+    </div>
     <div class="field"><label>Kalender-skakel</label>
       <input type="text" id="feedUrl" readonly value="${escapeHtml(feedUrl)}" onclick="this.select()">
     </div>
@@ -3070,11 +3030,7 @@ function openSubscribeModal(){
       </ol>
       <p style="margin:8px 0 0;">Die Outlook-app op jou foon kry dit dan ook vanself.</p>
     </div>
-    <div class="notice" style="margin:0 0 12px; padding:14px 16px;">
-      <p style="margin:0 0 6px;"><b>iPhone-kalender</b></p>
-      <p style="margin:0;">Tik <a href="${escapeHtml(webcal)}">hier om in te teken</a> en kies <b>Teken in</b>.</p>
-    </div>
-    <p class="hint">Opdaterings kom binne ongeveer 'n uur tot 'n paar uur by (Outlook besluit self wanneer). Herinnerings werk dalk nie in 'n intekening nie, so gebruik die <b>Laai af met herinnerings</b>-knoppie as jy dit wil hê.</p>
+    <p class="hint">Opdaterings kom binne 'n paar uur by; Google vat soms 'n dag. Herinnerings werk dalk nie in 'n intekening nie, so gebruik die <b>Laai af met herinnerings</b>-knoppie as jy dit wil hê.</p>
     <div class="modal-actions"><button class="btn btn-secondary" id="subClose">Sluit</button></div>
   `;
   openModal();
@@ -3207,7 +3163,7 @@ function openAddEventModal(existingEvent, asCopy){
     <div class="field"><label for="f-kent">Kenteken vir hierdie event (opsioneel)</label><select id="f-kent"><option value="">Geen</option>${KEV.map(b=>`<option value="${b}" ${src && src.kenteken===b ? 'selected' : ''}>${escapeHtml(kBasisNaam(b))}</option>`).join('')}</select><p class="hint">Wie die event bywoon, kry die munt, of tel nader aan die mylpaal.</p></div>
     <div class="field"><label for="f-opk">Hoe teken ons opkoms aan?</label><select id="f-opk"><option value="qr" ${(!src||src.opk!=='hand')?'selected':''}>QR-kode (vir huisvergaderings)</option><option value="hand" ${src&&src.opk==='hand'?'selected':''}>Die HK teken self aan (vir sport en buite-events)</option></select></div>
     <div class="field"><label>Portefeulje (kies een of meer, opsioneel)</label><div class="port-grid">${portHtml}</div></div><div id="f-subs"></div>
-    <div class="field"><label>Vir wie</label><select id="f-aud"><option value="">Almal</option><option value="eerstejaars" ${src && getAudience(src)==='eerstejaars'?'selected':''}>🌱 Eerstejaars</option><option value="seniors" ${src && getAudience(src)==='seniors'?'selected':''}>🎓 Seniors</option><option value="hk" ${src && getAudience(src)==='hk'?'selected':''}>🔒 Net die HK (ander sien dit nie)</option></select></div>
+    <div class="field"><label>Vir wie</label><select id="f-aud"><option value="">Almal</option><option value="eerstejaars" ${src && getAudience(src)==='eerstejaars'?'selected':''}>🌱 Eerstejaars, HK en UK (ander sien dit nie)</option><option value="seniors" ${src && getAudience(src)==='seniors'?'selected':''}>🎓 Seniors</option><option value="hk" ${src && getAudience(src)==='hk'?'selected':''}>🔒 Net die HK (ander sien dit nie)</option></select></div>
     <div class="field check-row"><input type="checkbox" id="f-verpl" ${src && src.verpl ? 'checked':''}><label for="f-verpl">Verpligtend: tel in elke man se persentasie</label></div>
     <div class="field check-row"><input type="checkbox" id="f-big" ${src && src.big ? 'checked':''}><label for="f-big">Belangrik: wys 'n groot aftelling bo-aan die lys</label></div>
     <div class="field"><label>Plek (opsioneel)</label><input type="text" id="f-loc" placeholder="bv. Hennops-lapa" value="${escapeHtml(src ? (src.location||'') : '')}"></div>
@@ -4254,7 +4210,8 @@ function recalcRoles(){
   isStelsel = !!r.stelsel; isPrim = !!(r.prim || r.stelsel || r.pa); isOnder = !!r.onderprim; isAans = isPrim || isOnder;
   const was = unlocked;
   unlocked = isHK(r);
-  if(was !== unlocked){ confirmingId = null; stelEvents(); }
+  if(was !== unlocked) confirmingId = null;
+  stelEvents();
 }
 function fullName(p){ return p ? `${p.naam||''} ${p.van||''}`.trim() : ''; }
 function myName(){ return myProfile ? fullName(myProfile) : (me && me.email ? me.email.split('@')[0] : ''); }
@@ -4280,7 +4237,7 @@ function attachAuth(){
     }
     const uid = me.uid;
     _authUnsubs.push(onValue(ref(db,'roles/'+uid), s=>{ myRole = s.val() || {}; roleLoaded = true; recalcRoles(); syncStaff(); laatRender(); }, ()=>{ roleLoaded = true; }));
-    _authUnsubs.push(onValue(ref(db,'profiles/'+uid), s=>{ myProfile = s.val(); profLoaded = true; routeOnb(); tryOpk(); maybeBdPopup(); laatRender(); }, ()=>{ profLoaded = true; routeOnb(); }));
+    _authUnsubs.push(onValue(ref(db,'profiles/'+uid), s=>{ myProfile = s.val(); stelEvents(); profLoaded = true; routeOnb(); tryOpk(); maybeBdPopup(); laatRender(); }, ()=>{ profLoaded = true; routeOnb(); }));
     const live = laatRender;
     _memberUnsubs.push(onValue(ref(db,'bord'), s=>{ bord = s.val() || {}; live(); }, ()=>{}));
     _memberUnsubs.push(onValue(ref(db,'rsvp'), s=>{ rsvp = s.val() || {}; live(); }, ()=>{}));
@@ -4422,7 +4379,7 @@ function renderOnb(){
       ${fld('o-tel','Selfoonnommer',fmtPhone(d.tel),'type="tel" inputmode="tel" autocomplete="tel" placeholder="082 123 4567"')}
       ${fld('o-studie','Wat swot jy?',d.studie,'placeholder="bv. BCom Rekeningkunde"')}
       <div class="field"><label for="o-jaar">Studiejaar</label><select id="o-jaar">${JARE.map(j=>`<option ${d.jaar===j?'selected':''}>${j}</option>`).join('')}</select></div>
-      <div class="field"><label for="o-sedert">In Huis Hennops sedert</label><select id="o-sedert">${Array.from({length: new Date().getFullYear() - 2021}, (_, i)=>2022 + i).reverse().map(j=>`<option ${+d.sedert===j?'selected':''}>${j}</option>`).join('')}</select></div>
+      <div class="field"><label for="o-sedert">In Huis Hennops sedert</label><select id="o-sedert">${Array.from({length: new Date(Date.now() + 90 * 864e5).getFullYear() - 2021}, (_, i)=>2022 + i).reverse().map(j=>`<option ${+d.sedert===j?'selected':''}>${j}</option>`).join('')}</select></div>
       <div class="row2"><div class="field"><label for="o-vd">Verjaarsdag (dag)</label><input id="o-vd" type="number" min="1" max="31" inputmode="numeric" value="${d.vd||''}" placeholder="14"></div>
       <div class="field" style="flex:1.6"><label for="o-vm">Maand</label><select id="o-vm"><option value="">–</option>${AF_MAANDE.map((n,i)=>`<option value="${i+1}" ${+d.vm===i+1?'selected':''}>${n}</option>`).join('')}</select></div></div>
       <label class="port-opt" style="padding:4px 0"><input type="checkbox" id="o-wys" ${d.wys!==false?'checked':''}> Wys my verjaarsdag vir die huis</label>
@@ -4531,7 +4488,7 @@ async function saveProfile(){
   W.busy = true; renderOnb();
   try{
     await update(ref(db), upd);
-    myProfile = prof;
+    myProfile = prof; stelEvents();
     closeOnb(); render();
     showToast(wasEdit ? 'Profiel bygewerk' : 'Welkom by Hennops, ' + prof.naam);
     if(!wasEdit){ try{ const ks = await get(ref(db, 'kamers/men')); const n = nrm(fullName(prof)); if(Object.values(ks.val() || {}).some(m=>m && nrm(m.name) === n)) setTimeout(()=>{ location.href = 'kamers.html'; }, 1600); }catch(e2){} }
@@ -5082,7 +5039,7 @@ async function openPersonModal(uid){
     <div class="sec-h">Mediese lêer</div>
     <div id="medBox"><button class="btn btn-secondary" data-act="pmed" data-uid="${uid}" style="width:100%">${isPrim ? '🩺 Maak mediese lêer oop' : '🚨 Noodgeval: maak mediese lêer oop'}</button>
     ${isPrim ? '' : '<p class="hint">Dit word gelog en die Prim sien dit.</p>'}</div>
-    ${(canSetHK || isStelsel) ? `<div class="sec-h">Rolle</div>${tg('hk','HK-lid',!!r.hk,canSetHK)}${tg('onderprim','Onderprim (aansoeke en oorslaap)',!!r.onderprim,canSetOP)}${isStelsel ? tg('prim','Prim',!!r.prim,true) + tg('pa','Koshuispa',!!r.pa,true) + tg('stelsel','Stelsel',!!r.stelsel,uid !== me.uid) : ''}` : ''}
+    ${(canSetHK || isStelsel) ? `<div class="sec-h">Rolle</div>${tg('hk','HK-lid',!!r.hk,canSetHK)}${tg('onderprim','Onderprim (aansoeke en oorslaap)',!!r.onderprim,canSetOP)}${tg('uk','Uitvoerende Komitee (sien oriëntering)',!!r.uk,canSetHK)}${isStelsel ? tg('prim','Prim',!!r.prim,true) + tg('pa','Koshuispa',!!r.pa,true) + tg('stelsel','Stelsel',!!r.stelsel,uid !== me.uid) : ''}` : ''}
     ${(isPrim || isStelsel) && uid !== me.uid && !(r.prim || r.stelsel || r.pa) ? `<div class="sec-h">Gevaar</div><button class="btn btn-secondary" data-act="pdel" data-uid="${uid}" data-hold="Verwyder hierdie lid vir goed?" style="width:100%;color:#9B3B2F;border-color:#9B3B2F">🗑 Hou in: verwyder hierdie lid</button><p class="hint">Vee die profiel, nood-inligting en alles van hierdie lid uit. Dit kan nie ontdoen word nie. Gebruik dit vir dubbele of verkeerde rekeninge.</p>` : ''}
     <div class="modal-actions"><button class="btn btn-secondary" data-act="ppl">Terug</button></div>`;
 }
@@ -5964,7 +5921,7 @@ async function laaiKursRooster(){
 const myKodes = () => new Set([...(myMods && myMods.c || '').split(','), ...Object.values(myRooster || {}).map(x=>x.kode)].filter(Boolean));
 function kursAssess(){
   const kodes = myKodes();
-  return Object.values(kursRst).flatMap(r=>(r.items || []).filter(x=>kodes.has(x.k)).map(x=>({ vak: modName(x.k), soort: r.naam, datum: x.d, tyd: x.v, plek: [x.p, x.h === 'H' ? 'handgeskrewe' : x.h === 'E' ? 'elektronies' : ''].filter(Boolean).join(', ') })));
+  return Object.values(kursRst).flatMap(r=>(r.items || []).filter(x=>kodes.has(x.k)).map(x=>({ vak: modName(x.k), soort: r.naam + (/ 3$/.test(r.naam) ? ' (net as jy dit skryf)' : ''), datum: x.d, tyd: x.v, plek: [x.p, x.h === 'H' ? 'handgeskrewe' : x.h === 'E' ? 'elektronies' : ''].filter(Boolean).join(', ') })));
 }
 function klasList(){ return Object.entries(myRooster || {}).map(([id, x])=>({ id, ...x })).filter(x=>x.klas).sort((a,b)=>(a.dag - b.dag) || (a.van || '').localeCompare(b.van || '')); }
 function openRstModal(){
