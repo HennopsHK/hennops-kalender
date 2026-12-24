@@ -37,4 +37,17 @@
   --hh-roes-teks:#8A5640;   /* roes as teks op room (5:1) */
   --hh-r-kaart:20px;
   --hh-r-beheer:12px;
+  --hh-blou-teks:#174450;   /* Donkerblougroen as teks; as agtergrond bly dit --hh-blougroen */
+}
+/* Groter letters (Ek → Voorkoms): net die leesgroottes groei, nie die groot opskrifte nie */
+:root[data-letters=groot]{--ls:1.2}
+/* Donker modus (Ek → Voorkoms): dieselfde kleure, op 'n nag-weergawe van Donkerblougroen */
+:root[data-tema=donker]{
+  color-scheme:dark;
+  --hh-room:#101A1C;--hh-kaart:#1A2729;--hh-room-2:#223235;--hh-lyn:#304346;
+  --hh-ink:#F1ECE2;--hh-ink-2:#B9B4A9;
+  --hh-blougroen:#23606F;--hh-blou-teks:#A3CCD1;
+  --hh-roes-teks:#E3A88C;--hh-roes-diep:#E3A88C;--hh-gevaar:#E9998C;
+  --hh-sand:#4A5A5B;
+  --hh-skaduwee:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.25);
 }

@@ -1732,6 +1732,7 @@ function begin() {
     document.querySelector(".balk").after(st);
     wys(); naAanteken(); return;
   }
+  if (!window.firebase) { wys(); return; }   // sonder sein: die stories lees nog, net likes en kommentaar wag
   fb = { app: firebase.initializeApp(FIREBASE) };
   fb.auth = firebase.auth(); fb.db = firebase.database();
   let eerste = true;
