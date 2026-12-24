@@ -1,7 +1,7 @@
 // Toets die roosterleser met 'n nagemaakte PDF-bladsy. Die regte PDF's bly uit die repo, want dosente se name is daarop.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { kursusSleutel, kiesKlasse, leesRooster } from '../rooster-lees.js';
+import { kursusSleutel, vakkeOpRooster, leesRooster } from '../rooster-lees.js';
 
 test('kursusname op die rooster en in die app kry dieselfde sleutel', () => {
   const gelyk = [
@@ -13,20 +13,15 @@ test('kursusname op die rooster en in die app kry dieselfde sleutel', () => {
   assert.notEqual(kursusSleutel('BCom (Ekonomie)'), kursusSleutel('BCom (Ekonomie en Regte)'));
 });
 
-test('elke man sien net sy vakke en sy groep', () => {
+test('een ry per vak per groep, met al sy tye', () => {
   const items = [
-    { k: 'AAAAA100', d: 1, v: '08:00', t: '09:00', p: 'X', g: 'OB 1.1, REK 1' }, { k: 'AAAAA100', d: 2, v: '08:00', t: '09:00', p: 'X', g: 'LLB 1, OB 1.2' },
-    { k: 'BBBBB100', d: 3, v: '08:00', t: '09:00', p: 'X', g: 'OB 1.1, OB 1.2' }, { k: 'CCCCC300', d: 4, v: '08:00', t: '09:00', p: 'X', g: 'OB 3' },
-    { k: '', n: 'Fontie-welstand', d: 5, v: '08:00', t: '10:00', p: '', g: 'OB 1.1, OB 1.2' },
+    { k: 'AAAAA100', d: 1, v: '08:00', t: '09:00', g: 'OB 1.1, REK 1' }, { k: 'AAAAA100', d: 2, v: '08:00', t: '09:00', g: 'LLB 1, OB 1.2' }, { k: 'AAAAA100', d: 4, v: '10:00', t: '11:00', g: 'OB 1.1' },
+    { k: 'CCCCC300', d: 4, v: '08:00', t: '09:00', g: 'OB 3' }, { k: '', n: 'Fontie-welstand', d: 5, v: '08:00', t: '10:00', g: 'OB 1.1, OB 1.2, OB 3' },
   ];
-  const eerste = new Set(['AAAAA100', 'BBBBB100']), dae = r => r.items.map(x => x.d);
-  const geen = kiesKlasse(items, eerste, '1', []);
-  assert.deepEqual(dae(geen), [1, 2, 3, 5]);
-  assert.deepEqual(geen.vrae, [{ vlak: 'OB 1', groepe: ['OB 1.1', 'OB 1.2'], gekies: '' }]);
-  assert.deepEqual(geen.items.map(x => x.groep), ['OB 1.1', 'OB 1.2', '', '']);
-  assert.deepEqual(dae(kiesKlasse(items, eerste, '1', ['OB 1.2'])), [2, 3, 5]);
-  const derde = kiesKlasse(items, new Set(['CCCCC300']), '3', []);
-  assert.deepEqual(dae(derde), [4]); assert.deepEqual(derde.vrae, []);
+  assert.deepEqual(vakkeOpRooster(items).map(x => [x.k || x.n, x.vlak, x.groep, x.items.map(i => i.d)]), [
+    ['AAAAA100', 'OB 1', 'OB 1.1', [1, 4]], ['AAAAA100', 'OB 1', 'OB 1.2', [2]], ['Fontie-welstand', 'OB 1', 'OB 1.1, OB 1.2', [5]],
+    ['CCCCC300', 'OB 3', 'OB 3', [4]], ['Fontie-welstand', 'OB 3', 'OB 3', [5]],
+  ]);
 });
 
 test('lees dag, tyd, lokaal en groep van \'n klasrooster', async () => {
@@ -39,5 +34,5 @@ test('lees dag, tyd, lokaal en groep van \'n klasrooster', async () => {
     getOperatorList: async () => ({ fnArray: blok.flatMap(() => [OPS.constructPath, OPS.fill]), argsArray: blok.flatMap(b => [[[OPS.rectangle], b], null]) }),
   };
   const r = await leesRooster({ OPS, getDocument: () => ({ promise: Promise.resolve({ numPages: 1, getPage: async () => blad }) }) }, new Uint8Array());
-  assert.deepEqual(r, { soort: 'klas', id: 'bcomondernemingsbestuur', naam: 'BCom (Ondernemingsbestuur)', jaar: 2027, sem: 1, hersien: '2027-01-31', items: [{ k: 'EPRBS372', d: 2, v: '08:00', t: '10:00', p: 'GH117 C', g: 'OB 3' }] });
+  assert.deepEqual(r, { soort: 'klas', naam: 'BCom (Ondernemingsbestuur)', jaar: 2027, sem: 1, hersien: '2027-01-31', items: [{ k: 'EPRBS372', d: 2, v: '08:00', t: '10:00', p: 'GH117 C', g: 'OB 3' }] });
 });

@@ -1,5 +1,5 @@
 // Lees Akademia se rooster-PDF's: klasroosters (een per kursus) en assesseringsroosters (HA's).
-// Net die HK laai hierdie lêer, wanneer hulle 'n nuwe PDF oplaai. leesRooster(pdfjs, bytes) gee gewone data terug.
+// Elke man laai sy eie klasrooster; die HK laai die assesserings vir almal. leesRooster(pdfjs, bytes) gee gewone data terug.
 const MAANDE = ['januarie','februarie','maart','april','mei','junie','julie','augustus','september','oktober','november','desember'];
 const DAE = ['maandag','dinsdag','woensdag','donderdag','vrydag','saterdag'];
 const KODE = /\b[A-Z]{5}\d{3}\b/;
@@ -108,22 +108,22 @@ export async function leesRooster(pdfjs, bytes){
   if(!s || !titel) throw new Error('Dit lyk nie soos Akademia se klasrooster of assesseringsrooster nie.');
   const items = blaaie.flatMap(leesKlasse);
   if(!items.length) throw new Error('Geen klasse in die PDF gekry nie.');
-  return { soort: 'klas', id: kursusSleutel(titel.s), naam: titel.s, jaar: +s[2], sem: +s[1], hersien, items };
+  return { soort: 'klas', naam: titel.s, jaar: +s[2], sem: +s[1], hersien, items };
 }
 
-// Watter klasse is 'n man s'n? Sy vakke, en waar 'n jaargroep verdeel is (OB 1.1 / OB 1.2) net sy groep.
-// vrae: die jaargroepe waar hy nog moet kies (of kan verander). Solank hy nie gekies het nie, wys al die groepe met hul naam by.
-export function kiesKlasse(items, kodes, jaar, gekies){
-  const lys = x => (x.g || '').split(', ').filter(Boolean), vlak = g => g.split('.')[0], tel = {};
+// Die vakke op 'n klasrooster om van te kies: een ry per vak per groep, met al sy tye. Een PDF dek al die kursus se jare.
+export function vakkeOpRooster(items){
+  const lys = x => (x.g || '').split(', ').filter(Boolean), tel = {}, rye = new Map();
   items.forEach(x=>new Set(lys(x).map(g=>g.split(' ')[0])).forEach(p=>{ tel[p] = (tel[p] || 0) + 1; }));
-  const eie = Object.keys(tel).sort((a, b)=>tel[b] - tel[a])[0];   // die kursus se eie afkorting staan by byna elke klas
-  const groepe = {}; items.forEach(x=>lys(x).filter(g=>g.startsWith(eie + ' ') && g.includes('.')).forEach(g=>{ (groepe[vlak(g)] = groepe[vlak(g)] || new Set()).add(g); }));
-  const verdeel = v => groepe[v] && groepe[v].size > 1, keuse = v => gekies.find(g=>vlak(g) === v);
-  const myne = items.map(x=>({ x, g: lys(x).filter(g=>g.startsWith(eie + ' ') && (x.k || vlak(g) === eie + ' ' + jaar)) })).filter(({ x, g })=>x.k ? kodes.has(x.k) : g.length);
-  const net = (g, v) => { const n = g.filter(q=>vlak(q) === v).length; return n > 0 && n < groepe[v].size; };   // is die klas net vir 'n deel van die jaargroep?
-  const vlakke = [...new Set(myne.flatMap(({ g })=>g.map(vlak)))].filter(v=>verdeel(v) && myne.some(({ g })=>net(g, v))).sort();
-  return {
-    vrae: vlakke.map(v=>({ vlak: v, groepe: [...groepe[v]].sort(), gekies: keuse(v) || '' })),
-    items: myne.filter(({ g })=>!g.length || g.some(q=>!verdeel(vlak(q)) || !keuse(vlak(q)) || keuse(vlak(q)) === q)).map(({ x, g })=>({ ...x, groep: vlakke.some(v=>net(g, v) && !keuse(v)) ? g.join(' / ') : '' })),
-  };
+  const eie = Object.keys(tel).sort((a, b)=>tel[b] - tel[a])[0];   // die kursus se eie afkorting (OB) staan by byna elke klas
+  items.forEach(x=>{
+    const alles = lys(x).filter(g=>g.startsWith(eie + ' ')), vlakke = [...new Set(alles.map(g=>g.split('.')[0]))];
+    // Vakke bly een ry; iets sonder kode (Grootboeke) is vir almal en kry 'n ry onder elke jaar.
+    (x.k ? [vlakke[0] || ''] : vlakke).forEach(vlak=>{
+      const groep = (x.k ? alles : alles.filter(g=>g.split('.')[0] === vlak)).join(', '), sl = [x.k || x.n, vlak, groep].join('|');
+      if(!rye.has(sl)) rye.set(sl, { k: x.k, n: x.n || '', vlak, groep, items: [] });
+      rye.get(sl).items.push(x);
+    });
+  });
+  return [...rye.values()].sort((a, b)=>(!a.vlak - !b.vlak) || a.vlak.localeCompare(b.vlak) || (!a.k - !b.k) || a.k.localeCompare(b.k) || a.groep.localeCompare(b.groep));
 }

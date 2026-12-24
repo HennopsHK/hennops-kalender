@@ -2755,7 +2755,7 @@ function studyMods(y){
 async function saveStudy(){
   const p = PROGS[modSel.p]; if(!p || !modSel.y || !me) return;
   const c = [...modSel.c].join(',');
-  try{ const o = { p: p.n, y: modSel.y, c, at: Date.now() }; if(myMods && myMods.p === p.n && myMods.g) o.g = myMods.g; await set(ref(db,'modules/'+me.uid), o); myMods = o; laaiKursRooster(); closeModal(); showToast('Studie gestoor'); render(); }catch(e){ const er = document.getElementById('st-err'); if(er) er.textContent = 'Kon nie stoor nie: ' + e.message; }
+  try{ const o = { p: p.n, y: modSel.y, c, at: Date.now() }; await set(ref(db,'modules/'+me.uid), o); myMods = o; laaiKursRooster(); closeModal(); showToast('Studie gestoor'); render(); }catch(e){ const er = document.getElementById('st-err'); if(er) er.textContent = 'Kon nie stoor nie: ' + e.message; }
 }
 
 
@@ -3108,7 +3108,7 @@ function openHKMenu(){
       <button class="btn btn-secondary hkopt" id="hkBd">🎂 Verjaarsdae</button>
       <p class="menu-grp">Meer</p>
       <button class="btn btn-secondary hkopt" id="hkBulkAdd">📋 Voeg lys van datums by</button>
-      <button class="btn btn-secondary hkopt" id="hkRooster">📚 Klas- en HA-roosters</button>
+      <button class="btn btn-secondary hkopt" id="hkRooster">📚 HA-roosters</button>
       <button class="btn btn-secondary hkopt" id="hkMvdw">🐘 Man van die week</button>
       <button class="btn btn-secondary hkopt" id="hkPct">📊 Opkoms per man</button>
       <button class="btn btn-secondary hkopt" id="hkXl">🧾 Kontrole na Excel</button>
@@ -3931,9 +3931,9 @@ document.addEventListener('click', async (ev)=>{
     case 'foutskoon': lsDel(FOUT_KEY); openFoutverslag(); break;
     case 'rsttab': rstTab = t.dataset.v; openRstModal(); break;
     case 'rstklas': addKlas(); break;
-    case 'rstgroep': kiesGroep(t.dataset.v); break;
+    case 'klasstoor': klasStoor(t); break;
     case 'rhstoor': rhStoor(); break;
-    case 'rhdel': rhDel(t.dataset.k, t.dataset.v); break;
+    case 'rhdel': rhDel(t.dataset.v); break;
     case 'betopen': openBetrokke(); break;
     case 'kentopen': openKentekens(); break;
     case 'kentinfo': kentInfo(t.dataset.id); break;
@@ -4759,7 +4759,7 @@ function renderKontrole(){
   const tipeLbl = b => (BTIPE[b.tipe] || ['Ander'])[0];
   const betRow = b => {
     const hk = unlocked && !K.self;
-    const btns = hk ? (b.st !== 'bevestig' ? `<button class="mini-btn" data-act="betbev" data-id="${b.id}">✓ Bevestig</button>` : '') + `<button class="mini-btn danger" data-act="betdel" data-id="${b.id}" aria-label="Verwyder">✕</button>`
+    const btns = hk ? (b.st !== 'bevestig' ? `<button class="mini-btn" data-act="betbev" data-id="${b.id}">✓ Bevestig</button>` : '') + `<button class="mini-btn danger" data-act="betdel" data-id="${b.id}" aria-label="Verwyder">${X_I}</button>`
       : (b.st !== 'bevestig' ? `<button class="mini-btn danger" data-act="betdel" data-id="${b.id}">Haal af</button>` : '');
     return `<div class="hrow"><div class="t"><b>${escapeHtml(b.titel)}</b><small>${tipeLbl(b)} · ${b.jaar}${b.st === 'bevestig' ? ' · ✓ bevestig' : ' · wag vir HK'}</small></div>${btns}</div>`;
   };
@@ -4900,7 +4900,7 @@ async function openBetLys(){
   arr.sort((a,b)=>(a.at||0)-(b.at||0));
   const nm = uid => { const g = pootNames[uid]; return g || 'Lid'; };
   modalBody.innerHTML = `<button class="link-btn" data-act="werkopen" style="margin:0 0 6px">${BACK_I}Terug</button><h3>Betrokkenheid</h3>` +
-    (arr.length ? arr.map(x=>`<div class="hrow" style="align-items:flex-start"><div class="t"><b>${escapeHtml(x.titel)}</b><small>${escapeHtml(nm(x.uid))} · ${(BTIPE[x.tipe]||['Ander'])[0]} · ${x.jaar}</small></div><div style="display:flex;gap:6px"><button class="mini-btn" data-act="betq" data-uid="${x.uid}" data-id="${x.id}" data-v="1">✓</button><button class="mini-btn danger" data-act="betq" data-uid="${x.uid}" data-id="${x.id}" data-v="0">✕</button></div></div>`).join('') : '<p class="hint">Niks wag nie.</p>') +
+    (arr.length ? arr.map(x=>`<div class="hrow" style="align-items:flex-start"><div class="t"><b>${escapeHtml(x.titel)}</b><small>${escapeHtml(nm(x.uid))} · ${(BTIPE[x.tipe]||['Ander'])[0]} · ${x.jaar}</small></div><div style="display:flex;gap:6px"><button class="mini-btn" data-act="betq" data-uid="${x.uid}" data-id="${x.id}" data-v="1">✓</button><button class="mini-btn danger" data-act="betq" data-uid="${x.uid}" data-id="${x.id}" data-v="0" aria-label="Keur af">${X_I}</button></div></div>`).join('') : '<p class="hint">Niks wag nie.</p>') +
     `<div class="modal-actions"><button class="btn btn-secondary" data-act="mclose">Sluit</button></div>`;
   openModal();
 }
@@ -5950,47 +5950,36 @@ async function gedDel(id){
 // Rooster: 'n weeklikse klasrooster en assesserings (toetse, eksamens, opdragte). Net jy sien dit.
 let rstTab = 'klas';
 const RST_DAE = ['Ma','Di','Wo','Do','Vr','Sa'];
-// Akademia se roosters, deur die HK gelaai: info/rooster/<kursus>/klas en /ha1s1, /ha2s1 ... Elke man lees net sy eie kursus.
-let kursRst = {}, kiesKlasse = null;
+// Hoofassesserings, deur die HK gelaai: info/rooster/<kursus>/ha1s1, /ha2s1 ... Elke man lees net sy eie kursus.
+let kursRst = {};
 async function laaiKursRooster(){
   const p = myMods && myMods.p;
   if(!p){ kursRst = {}; return; }
   try{
-    const rl = await import('./rooster-lees.js'), r = await infGet('info/rooster/' + rl.kursusSleutel(p));
-    kiesKlasse = rl.kiesKlasse;
+    const { kursusSleutel } = await import('./rooster-lees.js'), r = await infGet('info/rooster/' + kursusSleutel(p));
     if(myMods && myMods.p === p){ kursRst = r || {}; liveR(); }
   }catch(e){}
 }
-const myKodes = () => new Set((myMods && myMods.c || '').split(',').filter(Boolean));
-function kursKlasse(){
-  if(!kursRst.klas || !myMods) return { klasse: [], vrae: [] };
-  const r = kiesKlasse(kursRst.klas.items || [], myKodes(), myMods.y, (myMods.g || '').split(',').filter(Boolean));
-  return { vrae: r.vrae, klasse: r.items.map(x=>({ klas: 1, vak: x.k ? modName(x.k) : x.n, dag: x.d, van: x.v, tot: x.t, plek: [x.p, x.groep].filter(Boolean).join(' · ') })) };
-}
-async function kiesGroep(g){
-  const vlak = g.split('.')[0], ou = myMods.g || '', nuut = ou.split(',').filter(x=>x && x.split('.')[0] !== vlak).concat(g).join(',');
-  try{ await update(ref(db, 'modules/' + me.uid), { g: nuut }); myMods.g = nuut; openRstModal(); liveR(); }
-  catch(e){ showToast('Kon nie stoor nie: ' + e.message); }
-}
+// 'n Man se vakkodes: dié by My studierigting, en dié wat hy op sy klasrooster gemerk het.
+const myKodes = () => new Set([...(myMods && myMods.c || '').split(','), ...Object.values(myRooster || {}).map(x=>x.kode)].filter(Boolean));
 function kursAssess(){
   const kodes = myKodes();
-  return Object.values(kursRst).filter(r=>r.soort === 'ass').flatMap(r=>(r.items || []).filter(x=>kodes.has(x.k)).map(x=>({ vak: modName(x.k), soort: r.naam, datum: x.d, tyd: x.v, plek: [x.p, x.h === 'H' ? 'handgeskrewe' : x.h === 'E' ? 'elektronies' : ''].filter(Boolean).join(', ') })));
+  return Object.values(kursRst).flatMap(r=>(r.items || []).filter(x=>kodes.has(x.k)).map(x=>({ vak: modName(x.k), soort: r.naam, datum: x.d, tyd: x.v, plek: [x.p, x.h === 'H' ? 'handgeskrewe' : x.h === 'E' ? 'elektronies' : ''].filter(Boolean).join(', ') })));
 }
-function klasList(){ return Object.entries(myRooster || {}).map(([id, x])=>({ id, ...x })).filter(x=>x.klas).concat(kursKlasse().klasse).sort((a,b)=>(a.dag - b.dag) || (a.van || '').localeCompare(b.van || '')); }
+function klasList(){ return Object.entries(myRooster || {}).map(([id, x])=>({ id, ...x })).filter(x=>x.klas).sort((a,b)=>(a.dag - b.dag) || (a.van || '').localeCompare(b.van || '')); }
 function openRstModal(){
   const t = todayStr(), list = rosterList(), klasse = klasList();
-  const vakke = [...myKodes()].map(modName), { vrae } = kursKlasse();
-  const bron = r => `Uit Akademia se rooster: ${escapeHtml(r.naam)}, semester ${r.sem} van ${r.jaar}${r.hersien ? ', hersien ' + escapeHtml(formatDateLabel(r.hersien)) : ''}.`;
-  const geen = r => myMods ? (r ? 'Geen van jou vakke is op hierdie rooster nie.' : 'Jou vakke kom vanself hier sodra die HK Akademia se rooster laai.') : 'Kies eers jou rigting en vakke, dan kom Akademia se rooster vanself hier.';
-  const kies = myMods ? '' : '<button class="btn btn-primary" style="width:100%;margin:0 0 16px" data-act="studie">Kies my rigting en vakke</button>';
+  const vakke = [...myKodes()].map(modName), uitPdf = klasse.find(x=>x.pdf);
+  const geen = !myMods ? 'Kies eers jou rigting en vakke, dan kom jou hoofassesserings vanself hier.' : Object.keys(kursRst).length ? 'Geen van jou vakke is op die HA-rooster nie.' : 'Jou hoofassesserings kom vanself hier sodra die HK die HA-rooster laai.';
+  const pdfVeld = `<div class="field"><label for="rPdf">${uitPdf ? 'Laai \'n nuwe klasrooster (PDF)' : 'Laai jou klasrooster (PDF)'}</label><input type="file" id="rPdf" accept="application/pdf,.pdf"></div><div id="rPdfP" aria-live="polite"></div>`;
   const dl = `<datalist id="rVakke">${vakke.map(v=>`<option value="${escapeHtml(v)}">`).join('')}</datalist>`;
   const tabs = `<div class="rst-tabs" role="tablist"><button class="${rstTab === 'klas' ? 'on' : ''}" data-act="rsttab" data-v="klas">Klasrooster</button><button class="${rstTab === 'ass' ? 'on' : ''}" data-act="rsttab" data-v="ass">Assesserings</button></div>`;
   let body;
   if(rstTab === 'klas'){
     const vandag = (parseDate(t).wd + 6) % 7;   // Ma = 0
-    body = (kursRst.klas ? `<p class="hint" style="margin:0 0 12px">${bron(kursRst.klas)} Kontroleer altyd by Akademia.</p>` : '') +
-      vrae.map(q=>`<div class="field"><label>In watter ${escapeHtml(q.vlak)}-groep is jy?</label><div class="fwrap">${q.groepe.map(g=>`<button class="chip${q.gekies === g ? ' active' : ''}" data-act="rstgroep" data-v="${escapeHtml(g)}" aria-pressed="${q.gekies === g}">${escapeHtml(g)}</button>`).join('')}</div></div>`).join('') +
-      (klasse.length ? RST_DAE.map((d, i)=>{ const k = klasse.filter(x=>x.dag === i + 1); return k.length ? `<div class="rst-dag${i === vandag ? ' nou' : ''}"><b>${d}</b>${k.map(x=>`<div class="hrow"><div class="t"><b>${escapeHtml(x.vak)}</b><small>${escapeHtml(x.van || '')}${x.tot ? '–' + escapeHtml(x.tot) : ''}${x.plek ? ' · ' + escapeHtml(x.plek) : ''}</small></div>${x.id ? `<button class="mini-btn danger" data-act="rstdel" data-id="${x.id}" aria-label="Verwyder">✕</button>` : ''}</div>`).join('')}</div>` : ''; }).join('') : `<p class="hint">${geen(kursRst.klas)} Jy kan ook self klasse hieronder bysit.</p>${kies}`) +
+    body = (uitPdf ? `<p class="hint" style="margin:0 0 12px">Uit jou PDF: ${escapeHtml(uitPdf.pdf)}.</p>` : pdfVeld) +
+      (klasse.length ? RST_DAE.map((d, i)=>{ const k = klasse.filter(x=>x.dag === i + 1); return k.length ? `<div class="rst-dag${i === vandag ? ' nou' : ''}"><b>${d}</b>${k.map(x=>`<div class="hrow"><div class="t"><b>${escapeHtml(x.vak)}</b><small>${escapeHtml(x.van || '')}${x.tot ? '–' + escapeHtml(x.tot) : ''}${x.plek ? ' · ' + escapeHtml(x.plek) : ''}</small></div>${x.id ? `<button class="mini-btn danger" data-act="rstdel" data-id="${x.id}" aria-label="Verwyder">${X_I}</button>` : ''}</div>`).join('')}</div>` : ''; }).join('') : `<p class="hint">Kies die rooster wat Akademia vir jou kursus stuur, dan merk jy net jou eie vakke. Jy kan ook self klasse hieronder bysit.</p>`) +
+      (uitPdf ? pdfVeld : '') +
       `<div class="sec-h">Voeg 'n klas by</div>
       <div class="field"><label for="rVak">Vak</label><input id="rVak" maxlength="60" list="rVakke" placeholder="bv. Ekonomie 1">${dl}</div>
       <div class="field"><label for="rDag">Dag</label><select id="rDag">${RST_DAE.map((d,i)=>`<option value="${i+1}">${['Maandag','Dinsdag','Woensdag','Donderdag','Vrydag','Saterdag'][i]}</option>`).join('')}</select></div>
@@ -5999,7 +5988,7 @@ function openRstModal(){
       <div id="rErr" class="error-msg"></div>
       <div class="modal-actions"><button class="btn btn-secondary" data-act="mclose">Sluit</button><button class="btn btn-primary" data-act="rstklas">Voeg klas by</button></div>`;
   } else {
-    body = (list.length ? [...list.filter(x=>x.datum >= t), ...list.filter(x=>x.datum < t)].map(x=>{ const n = daysBetween(t, x.datum), past = n < 0; return `<div class="hrow" style="${past ? 'opacity:.5' : ''}"><div class="t"><b>${escapeHtml(x.vak)}${x.soort ? ' · ' + escapeHtml(x.soort) : ''}</b><small>${formatDateLabel(x.datum)}${x.tyd ? ' · ' + escapeHtml(x.tyd) : ''}${x.plek ? ' · ' + escapeHtml(x.plek) : ''}${!past ? ' · ' + (n === 0 ? 'vandag' : n === 1 ? 'môre' : 'oor ' + n + ' dae') : ''}</small></div>${x.id ? `<button class="mini-btn danger" data-act="rstdel" data-id="${x.id}" aria-label="Verwyder">✕</button>` : ''}</div>`; }).join('') : `<p class="hint">${geen(Object.values(kursRst).some(r=>r.soort === 'ass'))} Jy kan ook self assesserings hieronder bysit.</p>${kies}`) +
+    body = (list.length ? [...list.filter(x=>x.datum >= t), ...list.filter(x=>x.datum < t)].map(x=>{ const n = daysBetween(t, x.datum), past = n < 0; return `<div class="hrow" style="${past ? 'opacity:.5' : ''}"><div class="t"><b>${escapeHtml(x.vak)}${x.soort ? ' · ' + escapeHtml(x.soort) : ''}</b><small>${formatDateLabel(x.datum)}${x.tyd ? ' · ' + escapeHtml(x.tyd) : ''}${x.plek ? ' · ' + escapeHtml(x.plek) : ''}${!past ? ' · ' + (n === 0 ? 'vandag' : n === 1 ? 'môre' : 'oor ' + n + ' dae') : ''}</small></div>${x.id ? `<button class="mini-btn danger" data-act="rstdel" data-id="${x.id}" aria-label="Verwyder">${X_I}</button>` : ''}</div>`; }).join('') : `<p class="hint">${geen} Jy kan ook self assesserings hieronder bysit.</p>${myMods ? '' : '<button class="btn btn-primary" style="width:100%;margin:0 0 16px" data-act="studie">Kies my rigting en vakke</button>'}`) +
       `<div class="sec-h">Voeg 'n assessering by</div>
       <div class="field"><label for="rVak">Vak</label><input id="rVak" maxlength="60" list="rVakke" placeholder="bv. Ekonomie 1">${dl}</div>
       <div class="field"><label for="rSoort">Soort</label><select id="rSoort"><option>Toets</option><option>Eksamen</option><option>Opdrag</option><option>Semestertoets</option><option>Ander</option></select></div>
@@ -6010,13 +5999,57 @@ function openRstModal(){
   }
   modalBody.innerHTML = `<h3>📚 My rooster</h3><p class="hint" style="margin:-8px 0 12px">Net jy sien dit.</p>${tabs}${body}`;
   openModal();
+  document.getElementById('rPdf')?.addEventListener('change', e=>{ if(e.target.files[0]) klasLees(e.target.files[0]); });
 }
-// HK: laai Akademia se PDF's. Die foon lees die PDF self; net vak, dag, tyd, plek en groep word gestoor, nooit dosente se name nie.
-const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/';   // vaste weergawe: rooster-lees.js ken net v4 se tekenopdragte
+// Akademia se PDF's word op die foon self gelees; die PDF word nêrens gelaai nie en dosente se name word nie gestoor nie.
+const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/';   // vaste weergawe: rooster-lees.js ken net v4 se tekenopdragte; legacy vir ouer fone
+async function pdfLeser(){
+  try{
+    const [rl, pdfjs] = await Promise.all([import('./rooster-lees.js'), import(PDFJS + 'pdf.min.mjs')]);
+    pdfjs.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs';
+    return { rl, lees: async f => rl.leesRooster(pdfjs, new Uint8Array(await f.arrayBuffer())) };
+  }catch(e){ throw new Error('Kon nie die PDF-leser laai nie. Kyk of jy internet het en probeer weer.'); }
+}
+// Een klasrooster het al die jare en groepe op. Die man merk self watter vakke syne is; wat die app van hom weet, is klaar gemerk.
+let klasPdf = null;
+async function klasLees(f){
+  const P = document.getElementById('rPdfP'); P.innerHTML = '<p class="hint">Lees die PDF…</p>';
+  try{
+    const { rl, lees } = await pdfLeser(), r = await lees(f);
+    if(r.soort !== 'klas') throw new Error('Dit is die HA-rooster. Die HK laai dit; kies hier jou klasrooster.');
+    if(P.isConnected) klasKies(r, rl.vakkeOpRooster(r.items));
+  }catch(e){ P.innerHTML = `<p class="error-msg">${escapeHtml(e.message)}</p>`; }
+}
+function klasKies(r, rye){
+  const kodes = new Set((myMods && myMods.c || '').split(',').filter(Boolean)), jaar = myMods ? myMods.y : '';
+  const een = x => !x.k || rye.filter(y=>y.k === x.k).length === 1, myJaar = x => jaar && x.vlak.endsWith(' ' + jaar);
+  // Vakke wat die app nie ken nie, maar in sy jaar val, is waarskynlik ook syne.
+  rye.forEach(x=>{ x.myne = x.k ? kodes.has(x.k) || (modName(x.k) === x.k && myJaar(x)) : myJaar(x); });
+  klasPdf = { r, rye };
+  const vlakke = [...new Set(rye.map(x=>x.vlak))];
+  modalBody.innerHTML = `<h3>Watter vakke is joune?</h3><p class="hint" style="margin:-8px 0 12px">${escapeHtml(r.naam)}, semester ${r.sem} van ${r.jaar}. Merk elke vak wat jy het. Is 'n vak in groepe verdeel, merk net jou groep.</p>
+    ${vlakke.map(v=>`<details class="modyr" ${!rye.some(x=>x.myne) || rye.some(x=>x.vlak === v && x.myne) ? 'open' : ''}><summary>${escapeHtml(v || 'Ander')}</summary>${rye.map((x, i)=>x.vlak !== v ? '' : `<label class="modrow"><input type="checkbox" data-i="${i}" ${x.myne && een(x) ? 'checked' : ''}><span><b>${escapeHtml(x.k ? modName(x.k) : x.n)}${een(x) ? '' : ' · ' + escapeHtml(x.groep.replace(/ (?=\d)/g, '\u00a0'))}</b><small>${x.k && modName(x.k) !== x.k ? x.k + ' · ' : ''}${x.items.map(y=>RST_DAE[y.d - 1] + ' ' + y.v + '–' + y.t).join(', ')}</small></span></label>`).join('')}</details>`).join('')}
+    <div id="rErr" class="error-msg" role="alert"></div>
+    <div class="modal-actions"><button class="btn btn-secondary" data-act="rstopen">Kanselleer</button><button class="btn btn-primary" data-act="klasstoor">Stoor</button></div>`;
+  modalBody.scrollTop = 0; modalBody.parentElement.scrollTop = 0;
+}
+async function klasStoor(knop){
+  const { r, rye } = klasPdf, err = document.getElementById('rErr'), gekies = [...modalBody.querySelectorAll('input[data-i]:checked')].map(el=>rye[el.dataset.i]);
+  if(!gekies.length){ err.textContent = 'Merk ten minste een vak.'; return; }
+  const kort = [...new Set(rye.filter(x=>x.myne && x.k && !gekies.some(y=>y.k === x.k)).map(x=>modName(x.k)))];
+  if(kort.length && !knop.dataset.seker){ err.textContent = 'Nog nie gemerk nie: ' + kort.join(', ') + '. Druk weer Stoor as dit reg is.'; knop.dataset.seker = 1; return; }
+  const upd = {}, bron = 'semester ' + r.sem + ' van ' + r.jaar + (r.hersien ? ', hersien ' + formatDateLabel(r.hersien) : '');
+  Object.entries(myRooster || {}).forEach(([id, x])=>{ if(x.pdf) upd[id] = null; });   // die nuwe PDF vervang die vorige een; klasse wat hy self getik het, bly
+  gekies.flatMap(x=>x.items).forEach((x, i)=>{ upd[newId('k_') + i] = { klas: 1, pdf: bron, kode: x.k, vak: x.k ? modName(x.k) : x.n, dag: x.d, van: x.v, tot: x.t, plek: x.p }; });
+  knop.disabled = true;
+  try{ await update(ref(db, 'rooster/' + me.uid), upd); Object.entries(upd).forEach(([id, x])=>{ if(x) myRooster[id] = x; else delete myRooster[id]; }); openRstModal(); liveR(); showToast('Klasrooster gestoor'); }
+  catch(e){ knop.disabled = false; err.textContent = 'Kon nie stoor nie: ' + e.message; }
+}
+// HK: laai die assesseringsroosters vir almal. Klasroosters laai elke man self by My rooster.
 let rhGelees = [];
 async function openRstHK(){
   rhGelees = [];
-  modalBody.innerHTML = `<h3>Klas- en HA-roosters</h3><p class="hint" style="margin:-8px 0 12px">Kies die PDF's soos Akademia dit stuur. Elke man sien dan net sy eie vakke en groep. 'n Nuwe weergawe vervang die oue.</p>
+  modalBody.innerHTML = `<h3>HA-roosters</h3><p class="hint" style="margin:-8px 0 12px">Kies die assesseringsroosters soos Akademia dit stuur. Elke man sien dan net sy eie vakke. 'n Nuwe weergawe vervang die oue. Klasroosters laai elke man self by My rooster.</p>
     <div class="field"><label for="rhF">PDF's</label><input type="file" id="rhF" accept="application/pdf,.pdf" multiple></div>
     <div id="rhP" aria-live="polite"></div>
     <div class="modal-actions"><button class="btn btn-secondary" data-act="mclose">Sluit</button><button class="btn btn-primary" data-act="rhstoor" id="rhS" disabled>Stoor</button></div>
@@ -6027,26 +6060,25 @@ async function openRstHK(){
 }
 async function rhLys(){
   const al = await infGet('info/rooster') || {}, ry = new Map();
-  Object.entries(al).forEach(([k, rs])=>Object.entries(rs).forEach(([id, r])=>ry.set(r.soort === 'klas' ? k : id, { k, id, r })));
+  Object.values(al).forEach(rs=>Object.entries(rs).forEach(([id, r])=>ry.set(id, r)));
   const el = document.getElementById('rhL'); if(!el) return;
-  el.innerHTML = [...ry.values()].map(({ k, id, r })=>`<div class="hrow"><div class="t"><b>${escapeHtml(r.naam)}</b><small>${r.soort === 'klas' ? 'Klasrooster' : 'Assesserings'} · semester ${r.sem} van ${r.jaar}</small></div><button class="mini-btn danger" data-act="rhdel" data-k="${escapeHtml(k)}" data-v="${escapeHtml(id)}" aria-label="Verwyder ${escapeHtml(r.naam)}">✕</button></div>`).join('') || '<p class="hint">Nog niks nie.</p>';
+  el.innerHTML = [...ry].map(([id, r])=>`<div class="hrow"><div class="t"><b>${escapeHtml(r.naam)}</b><small>Semester ${r.sem} van ${r.jaar}</small></div><button class="mini-btn danger" data-act="rhdel" data-v="${escapeHtml(id)}" aria-label="Verwyder ${escapeHtml(r.naam)}">${X_I}</button></div>`).join('') || '<p class="hint">Nog niks nie.</p>';
 }
 async function rhLees(files){
   const P = document.getElementById('rhP'), knop = document.getElementById('rhS'), ry = [];
   rhGelees = []; knop.disabled = true; P.innerHTML = '<p class="hint">Lees die PDF\'s…</p>';
-  let rl, pdfjs;
-  try{ [rl, pdfjs] = await Promise.all([import('./rooster-lees.js'), import(PDFJS + 'pdf.min.mjs')]); pdfjs.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs'; }
-  catch(e){ P.innerHTML = '<p class="error-msg">Kon nie die PDF-leser laai nie. Kyk of jy internet het en probeer weer.</p>'; return; }
-  const kurs = {}; PROGS.forEach(p=>{ const k = rl.kursusSleutel(p.n); kurs[k] = kurs[k] || new Set(); Object.values(p.y).flat().forEach(m=>kurs[k].add(m[1])); });
+  let leser;
+  try{ leser = await pdfLeser(); }catch(e){ P.innerHTML = `<p class="error-msg">${escapeHtml(e.message)}</p>`; return; }
+  const kurs = {}; PROGS.forEach(p=>{ const k = leser.rl.kursusSleutel(p.n); kurs[k] = kurs[k] || new Set(); Object.values(p.y).flat().forEach(m=>kurs[k].add(m[1])); });
   for(const f of files){
     try{
-      const r = await rl.leesRooster(pdfjs, new Uint8Array(await f.arrayBuffer()));
-      if(r.soort === 'klas' && !kurs[r.id]) throw new Error('Die app ken nie die kursus "' + r.naam + '" nie.');
+      const r = await leser.lees(f);
+      if(r.soort !== 'ass') throw new Error('Dit is \'n klasrooster. Elke man laai sy eie by My rooster.');
       // Staan 'n vak op die PDF by 'n kursus wat dit nie aanbied nie, en net een ander kursus doen dit wel, dan hoort dit daar.
-      if(r.soort === 'ass') r.items.forEach(x=>{ if(!kurs[x.r]?.has(x.k)){ const b = Object.keys(kurs).filter(k=>kurs[k].has(x.k)); if(b.length === 1) x.r = b[0]; } });
+      r.items.forEach(x=>{ if(!kurs[x.r]?.has(x.k)){ const b = Object.keys(kurs).filter(k=>kurs[k].has(x.k)); if(b.length === 1) x.r = b[0]; } });
       const vreemd = [...new Set(r.items.filter(x=>x.k && !Object.values(kurs).some(s=>s.has(x.k))).map(x=>x.k))];
       rhGelees.push({ ...r, kursusse: Object.keys(kurs) });
-      ry.push(`<div class="hrow"><div class="t"><b>${escapeHtml(r.naam)}</b><small>Semester ${r.sem} van ${r.jaar} · ${r.items.length} ${r.soort === 'klas' ? 'klasse' : 'assesserings'}${r.jaar < parseDate(todayStr()).y ? '<br><b>Let op: dit is \'n ou rooster (' + r.jaar + ').</b>' : ''}${vreemd.length ? '<br>Nie in die app se vakkelys nie, so niemand sien dit nie: ' + escapeHtml(vreemd.join(', ')) : ''}</small></div></div>`);
+      ry.push(`<div class="hrow"><div class="t"><b>${escapeHtml(r.naam)}</b><small>Semester ${r.sem} van ${r.jaar} · ${r.items.length} assesserings${r.jaar < parseDate(todayStr()).y ? '<br><b>Let op: dit is \'n ou rooster (' + r.jaar + ').</b>' : ''}${vreemd.length ? '<br>Nie in die app se vakkelys nie. Net manne wat dit op hul klasrooster gemerk het, sien dit: ' + escapeHtml(vreemd.join(', ')) : ''}</small></div></div>`);
     }catch(e){ ry.push(`<div class="hrow"><div class="t"><b>${escapeHtml(f.name)}</b><small class="error-msg">${escapeHtml(e.message)}</small></div></div>`); }
   }
   if(!P.isConnected) return;
@@ -6055,16 +6087,15 @@ async function rhLees(files){
 async function rhStoor(){
   const upd = {}, knop = document.getElementById('rhS');
   rhGelees.forEach(({ kursusse, items, id, ...r })=>{
-    if(r.soort === 'klas'){ upd['info/rooster/' + id + '/klas'] = { ...r, at: Date.now(), items }; return; }
     kursusse.forEach(k=>{ const myne = items.filter(x=>x.r === k).map(({ r, ...x })=>x); upd['info/rooster/' + k + '/' + id] = myne.length ? { ...r, at: Date.now(), items: myne } : null; });
   });
   knop.disabled = true;
   try{ await update(ref(db), upd); showToast('Roosters gestoor'); laaiKursRooster(); openRstHK(); }
   catch(e){ knop.disabled = false; showToast('Kon nie stoor nie: ' + e.message); }
 }
-async function rhDel(k, id){
+async function rhDel(id){
   const al = await infGet('info/rooster') || {}, ou = {}, weg = {};
-  (id === 'klas' ? [k] : Object.keys(al)).forEach(x=>{ if(al[x] && al[x][id]){ ou['info/rooster/' + x + '/' + id] = al[x][id]; weg['info/rooster/' + x + '/' + id] = null; } });
+  Object.keys(al).forEach(x=>{ if(al[x] && al[x][id]){ ou['info/rooster/' + x + '/' + id] = al[x][id]; weg['info/rooster/' + x + '/' + id] = null; } });
   try{ await update(ref(db), weg); laaiKursRooster(); rhLys(); showToast('Verwyder', async ()=>{ await update(ref(db), ou); laaiKursRooster(); rhLys(); }); }
   catch(e){ showToast('Kon nie: ' + e.message); }
 }
