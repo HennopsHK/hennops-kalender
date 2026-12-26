@@ -453,6 +453,7 @@ el.innerHTML='<div class="notice bad"><h3>Die kamerkaart kon nie begin nie</h3><
 </script>
 <script type="module">
 import { firebaseConfig, lsGet, lsSet, lsDel, isHK, registerSW } from "./shared.js";
+import { siftData } from "./veilig.js";
 registerSW();
 // =====================================================================
 // 3D-WÊRELD (WebGL, sonder biblioteke): Leriba-terrein → gang → kamer → bed
@@ -2229,7 +2230,7 @@ async function boot(){
 }
   else{try{const FB='https://www.gstatic.com/firebasejs/10.12.2/';
       const [A,D,AU]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-database.js'),import(FB+'firebase-auth.js')]);
-      ({ref,set,update,remove,onValue,get,runTransaction}=D);const fbApp=A.initializeApp(firebaseConfig);db=D.getDatabase(fbApp);auth=AU.getAuth(fbApp);AUm=AU;}
+      ({ref,set,update,remove,onValue,get,runTransaction}=D);siftData(D.DataSnapshot);const fbApp=A.initializeApp(firebaseConfig);db=D.getDatabase(fbApp);auth=AU.getAuth(fbApp);AUm=AU;}
     catch(e){fbErr="Dit gebeur gewoonlik as die lêer in 'n voorskou oopgemaak word, soos in WhatsApp, Lêers of die Claude-app. Maak die kamerkies se webskakel oop in Safari of Chrome. Gebruik jy reeds die skakel, kyk of jy aanlyn is en probeer weer.";}}
   start();
 }

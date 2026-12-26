@@ -14,6 +14,7 @@ Twee bladsye wat op GitHub Pages loop en Firebase (Realtime Database + Auth) geb
 | `tools/maak-ics.mjs` | Maak `hennops.ics` en `hennops-orientering.ics` vir die foon se kalender. Loop elke uur op GitHub (`.github/workflows/kalender.yml`). |
 | `rooster-lees.js` | Lees Akademia se klas- en HA-roosters uit die PDF's. |
 | `tema.js` | Donker modus en groter letters: stel dit voor die bladsy teken. Kleure staan in `brand.css`. |
+| `veilig.js` | Sif vir data uit die databasis: gooi HTML-kode weg wat iemand in sy eie rekords versteek. |
 | `brand.css` | Die Hennops-handelsmerk: kleure (Sand, Roes, Groen, Diepgroen, Donkerblougroen) en Futura/Jost. Verander kleure net hier. |
 | `sw.js` | Service worker: hou die app se lêers op die foon sodat dit vinnig en sonder sein oopmaak. Verhoog `WEERGAWE` as jy die lêerlys verander. |
 | `manifest.json` | Laat mense die app op hul tuisskerm sit. |

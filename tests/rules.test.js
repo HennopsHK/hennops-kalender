@@ -141,7 +141,101 @@ test('Die Slurp: lede like en lewer kommentaar net as hulself; net die HK skrap 
   await assertFails(db('lid2').ref('slurplees/lid1').once('value'));
 });
 
-test('nie-lede sien nie die ledelys nie', async () => {
+test('ander se profiel (selfoon, kamer, verjaardag) is net vir die HK', async () => {
   await assertFails(db('vreemd').ref('profiles').once('value'));
-  await assertSucceeds(db('lid1').ref('profiles').once('value'));
+  await assertFails(db('lid1').ref('profiles').once('value'));
+  await assertFails(db('lid1').ref('profiles/lid2').once('value'));
+  await assertSucceeds(db('lid1').ref('profiles/lid1').once('value'));
+  await assertSucceeds(db('hk1').ref('profiles').once('value'));
+});
+
+const PROFIEL = { naam: 'Jan', van: 'Botha', tel: '27821234567', studie: 'BCom', jaar: '1e jaar', sedert: 2027, vd: 3, vm: 4, wys: true, kamer: '', status: 'lid', bevestig: 2027, at: 1, consent: { at: 1, v: 1 } };
+const nuweMan = uid => ({ ['profiles/' + uid]: PROFIEL, ['nood/' + uid]: { k1: { naam: 'Ma', verw: '', tel: '27821234567' } },
+  ['medies/' + uid]: { allergie: '', toestande: '', medikasie: '', dokter: '', fonds: '', plan: '', fondsnr: '', at: 1 },
+  ['verjaar/' + uid]: { id: uid, name: 'Jan Botha', d: 3, m: 4, type: 'lid', yr: '' } });
+
+test('\'n vreemdeling sonder die huiskode kan niks stoor nie', async () => {
+  await assertFails(db(null).ref('rsvp/e1/d1234567').set({ name: 'x', at: 1 }));
+  await assertFails(db('vreemd').ref('rsvp/e1/vreemd').set({ name: 'x', at: 1 }));
+  await assertFails(db('vreemd').ref().update(nuweMan('vreemd')));
+  for (const p of ['rooster/vreemd/k1', 'modules/vreemd', 'mvnom/vreemd', 'ledegids/vreemd', 'slurplees/vreemd/s1', 'mygedagtes/vreemd/g1', 'instand/vreemd/i1'])
+    await assertFails(db('vreemd').ref(p).set({ teks: 'x', status: 'oop' }));
+  await assertSucceeds(db('vreemd').ref('kodetoets/vreemd').set({ kode: KODE }));
+  await assertSucceeds(db('vreemd').ref().update(nuweMan('vreemd')));
+});
+
+test('wat die app vandag stoor, werk nog', async () => {
+  const l = db('lid1'), h = db('hk1'), goed = async (d, p, v) => assertSucceeds(d.ref(p).set(v));
+  await goed(l, 'rsvp/e1/lid1', { name: 'Jan Botha', at: 1 });
+  await goed(l, 'pfoto/lid1', 'data:image/jpeg;base64,/9j/4AAQ+Sk==');
+  await goed(l, 'albumfoto/a1/p1', { d: 'data:image/jpeg;base64,/9j/4AAQ+Sk==', by: 'Jan', uid: 'lid1', at: 1 });
+  await goed(l, 'ledegids/lid1', { naam: 'Jan', van: 'Botha', at: 1, jaar: '1e jaar', gang: 'tetra', oor: 'Hallo', stok: 'braai' });
+  await goed(l, 'modules/lid1', { p: 'BCom', y: '1', c: 'EFIRK150,EKON151', at: 1 });
+  await assertSucceeds(l.ref('rooster/lid1').update({ k_a0: { klas: 1, pdf: 'semester 1 van 2027', kode: '', vak: 'Ekonomie', dag: 1, van: '08:00', tot: '09:00', plek: 'VTM 1' } }));
+  await goed(l, 'rooster/lid1/r_a', { vak: 'Ekonomie', soort: 'Toets', datum: '2027-03-01', tyd: '', plek: '' });
+  await goed(l, 'mvnom/lid1', { name: 'Piet', why: 'help', by: 'Jan', at: 1 });
+  await goed(l, 'betrokke/lid1/b1', { titel: 'Sport', tipe: 'komitee', jaar: 2027, st: 'voorgestel', at: 1 });
+  await assertSucceeds(h.ref('betrokke/lid1/b1').set({ titel: 'Sport', tipe: 'komitee', jaar: 2027, st: 'bevestig', by: 'HK', at: 1 }));
+  await goed(l, 'instand/lid1/i1', { teks: 'Kraan lek', kamer: '27', naam: 'Jan', status: 'oop', at: 1 });
+  await assertSucceeds(h.ref('instand/lid1/i1').update({ status: 'klaar' }));
+  await assertSucceeds(l.ref().update({ 'gedagtes/g1': { soort: 'Idee', teks: 'Meer braai', status: 'ontvang', at: 1, uid: 'lid1', name: 'Jan' }, 'mygedagtes/lid1/g1': { soort: 'Idee', teks: 'Meer braai', status: 'ontvang', at: 1 } }));
+  await assertSucceeds(h.ref().update({ 'gedagtes/g1/status': 'besig', 'mygedagtes/lid1/g1/status': 'besig' }));
+  await goed(l, 'bord/b_1', { id: 'b_1', cat: 'koop', title: 'Fiets', text: 'Amper nuut', name: 'Jan', phone: '27821234567', at: 1, status: 'wag', exp: 0, uid: 'lid1' });
+  await assertSucceeds(h.ref('bord/b_1').update({ status: 'oop', exp: 5 }));
+  await goed(h, 'verjaar/vj_1_0', { id: 'vj_1_0', name: 'Oom Koos', d: 1, m: 2, type: 'alumnus', yr: 2024 });
+  await goed(h, 'poot/lid1', { t: 'groot', at: 1 });
+  await goed(l, 'slurplees/lid1/derby-karoo', { uid: 'lid1', story: 'derby-karoo', seksie: 'sport', at: 1 });
+  await assertSucceeds(l.ref('profiles/lid1').set(PROFIEL));
+  await assertSucceeds(l.ref().update({ 'profiles/lid1/bevestig': 2028, 'medies/lid1/at': 2 }));
+  await assertSucceeds(l.ref().update({ 'profiles/lid1/status': 'alumnus', 'nood/lid1': null, 'medies/lid1': null }));
+});
+
+test('net die Prim besluit oor \'n aansoek', async () => {
+  const wag = { type: 'oorslaap', date: '2027-02-01', gast: 'Piet', kamer: '', rede: '', status: 'wag', naam: 'Jan', at: 1 };
+  await assertFails(db('lid1').ref('aansoeke/lid1/a_1').set({ ...wag, status: 'goedgekeur' }));
+  await assertSucceeds(db('lid1').ref('aansoeke/lid1/a_1').set(wag));
+  await assertFails(db('lid1').ref('aansoeke/lid1/a_1').update({ status: 'goedgekeur' }));
+  await assertFails(db('lid1').ref('aansoeke/lid1').set({ a_1: { ...wag, status: 'goedgekeur' } }));
+  await assertSucceeds(db('prim1').ref('aansoeke/lid1/a_1').set({ ...wag, status: 'goedgekeur', besluit: '', deur: 'Prim', bat: 2 }));
+  await assertFails(db('lid1').ref('aansoeke/lid1/a_1/gast').set('Iemand anders'));
+  await assertSucceeds(db('lid1').ref('aansoeke/lid1/a_1').remove());
+});
+
+test('kode kan nie in foto\'s, id\'s of status-velde versteek word nie', async () => {
+  const kwaad = '"><img src=x onerror=alert(1)>', l = db('lid1');
+  await assertFails(l.ref('pfoto/lid1').set('data:image/png;base64,' + kwaad));
+  await assertFails(l.ref('pfoto/lid1').set('javascript:alert(1)'));
+  await assertFails(l.ref('albumfoto/a1/p1').set({ d: 'data:image/png' + kwaad, uid: 'lid1', at: 1 }));
+  await assertFails(l.ref('aansoeke/lid1/<b>').set({ type: 'kuier', date: '2027-02-01', gast: 'x', status: 'wag', at: 1 }));
+  await assertFails(l.ref('aansoeke/lid1/a_1').set({ type: 'kuier', date: kwaad, gast: 'x', status: 'wag', at: 1 }));
+  await assertFails(l.ref('betrokke/lid1/b1').set({ titel: 'x', tipe: 'rol', jaar: kwaad, st: 'voorgestel', at: 1 }));
+  await assertFails(l.ref('bord/b1').set({ id: 'b1', cat: 'koop', title: 'x', text: 'x', phone: kwaad, status: 'wag', uid: 'lid1', at: 1 }));
+  await assertFails(l.ref('poot/lid1').set({ t: 'ou', at: 1 }));
+});
+
+test('rekords het \'n grootste grootte', async () => {
+  const groot = 'x'.repeat(5000), l = db('lid1');
+  await assertFails(l.ref('profiles/lid1').set({ ...PROFIEL, studie: groot }));
+  await assertFails(l.ref('rooster/lid1/k1').set({ vak: groot }));
+  await assertFails(l.ref('modules/lid1').set({ c: groot }));
+  await assertFails(l.ref('rsvp/e1/lid1').set({ name: 'Jan', at: 1, ekstra: groot }));
+  await assertFails(l.ref('rsvp/bestaan-nie/lid1').set({ name: 'Jan', at: 1 }));
+  await assertFails(l.ref('mvnom/lid1').set({ name: { diep: groot } }));
+});
+
+const VAN_MY = ['profiles', 'nood', 'medies', 'verjaar', 'kodetoets', 'instand', 'ledegids', 'betrokke', 'poot', 'pfoto', 'modules', 'mvnom', 'aansoeke', 'mygedagtes', 'rooster'];
+const vee = (uid, ...x) => Object.fromEntries([...VAN_MY, ...x].map(k => [k + '/' + uid, null]));
+
+test('\'n man kan sy eie rekening uitvee, maar nie iemand anders s\'n nie', async () => {
+  await assertFails(db('lid2').ref().update(vee('lid1')));
+  await assertFails(db('hk1').ref().update(vee('lid1')));
+  await assertSucceeds(db('lid1').ref().update({ ...vee('lid1'), 'opkoms/e1/lid1': null, 'rsvp/e1/lid1': null }));
+});
+
+test('as die Prim iemand verwyder, is sy toegang weg', async () => {
+  await assertSucceeds(db('hk1').ref('rsvp').once('value'));
+  await assertSucceeds(db('prim1').ref().update(vee('hk1', 'roles')));
+  await assertFails(db('hk1').ref('rsvp').once('value'));
+  await assertFails(db('hk1').ref('profiles').once('value'));
+  await assertFails(db('prim1').ref('kodetoets/lid1').set({ kode: 'iets anders' }));
 });
